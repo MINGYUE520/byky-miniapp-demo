@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F2EB">
+  <title>百医可依 · 会议演示</title>
+  <link rel="stylesheet" href="../shared/fonts.css">
+  <link rel="stylesheet" href="meeting.css">
+  <script defer src="../shared/layout.js"></script>
+  <script defer src="meeting.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a href="../" class="brand">百医可依</a>
+    <span>会议演示</span>
+  </header>
+  <main class="workspace">
+    <section class="preview" aria-labelledby="previewTitle">
+      <div class="preview-header">
+        <h1 id="previewTitle">首页预览</h1>
+        <button id="backHome" class="text-button" type="button" disabled>返回首页</button>
+      </div>
+      <div class="preview-window">
+        <iframe id="previewFrame" title="绿色版手机首页" src="about:blank"></iframe>
+      </div>
+    </section>
+    <section class="controls" aria-label="演示操作">
+      <fieldset class="version-switch">
+        <legend>演示版本</legend>
+        <label class="version-yellow"><input type="radio" name="version" value="yellow">黄色版</label>
+        <label class="version-green"><input type="radio" name="version" value="green" checked>绿色版</label>
+      </fieldset>
+      <div class="pane">
+        <div class="pane-heading">
+          <h2>首页模块</h2>
+          <label class="sort-mode"><input id="sortMode" type="checkbox" disabled>开启模块排序</label>
+        </div>
+        <ul id="modules" class="module-list" aria-label="首页模块顺序"></ul>
+        <div class="actions">
+          <button id="reset" type="button" disabled>恢复默认</button>
+          <button id="save" class="primary" type="button" disabled>保存演示布局</button>
+        </div>
+        <p id="layoutStatus" class="status" role="status">正在载入首页预览…</p>
+      </div>
+      <div class="pane">
+        <h2>访问与分享</h2>
+        <label class="sr-only" for="urlValue">访问链接</label>
+        <input id="urlValue" class="url-field" type="url" readonly>
+        <div class="actions">
+          <button id="copyVersion" type="button">复制版本链接</button>
+          <button id="copyLayout" type="button" disabled>复制布局链接</button>
+        </div>
+        <p id="copyStatus" class="status" role="status"></p>
+        <details>
+          <summary>两个版本的访问二维码</summary>
+          <div class="qr-grid">
+            <a href="../yellow/" aria-label="打开黄色版"><img src="../shared/qr-yellow.png" width="132" height="132" alt="黄色版 GitHub Pages 二维码">黄色版</a>
+            <a href="../green/" aria-label="打开绿色版"><img src="../shared/qr-green.png" width="132" height="132" alt="绿色版 GitHub Pages 二维码">绿色版</a>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

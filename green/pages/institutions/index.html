@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="../../../shared/fonts.css">
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#FFFFFF"/>
+<title>百医可依 · 民族医机构</title>
+<style>
+:root{
+  --brand:#1E6049;
+  --brand-dark:#1E3E34;
+  --brand-soft:#EDF4F1;
+  --mist-card:#F5F8F6;
+  --accent:#C48248;
+  --bg:#F6F7F5;
+  --paper:#FFFFFF;
+  --ink:#1F2622;
+  --sub:#5A6861;
+  --muted:#8C9590;
+  --line:rgba(30,62,52,.08);
+  --line-soft:rgba(30,62,52,.05);
+  --shadow-card:0 2px 14px rgba(30,62,52,.04);
+  --font-sans:"Baiyi Sans SC",sans-serif;
+  --font-serif:"Baiyi Serif SC",serif;
+  --safe-top:0px;--safe-bottom:0px;--safe-left:0px;--safe-right:0px;
+  --demo-safe-top:0px;--demo-safe-bottom:0px;
+  --eff-safe-top:max(var(--safe-top),var(--demo-safe-top));
+  --eff-safe-bottom:max(var(--safe-bottom),var(--demo-safe-bottom));
+}
+@supports (padding-top:constant(safe-area-inset-top)){:root{--safe-top:constant(safe-area-inset-top);--safe-bottom:constant(safe-area-inset-bottom);--safe-left:constant(safe-area-inset-left);--safe-right:constant(safe-area-inset-right)}}
+@supports (padding-top:env(safe-area-inset-top)){:root{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px)}}
+@media(min-width:760px) and (any-pointer:fine){:root{--demo-safe-top:59px;--demo-safe-bottom:34px}}
+*{box-sizing:border-box}
+html{background:#EBEEEB;color:var(--ink);font-family:var(--font-sans);font-size:15px;-webkit-font-smoothing:antialiased}
+body{margin:0}
+@media(max-width:599px){html,body{background:var(--bg)}}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+
+.app{width:100%;max-width:430px;margin:auto;min-height:100dvh;background:var(--bg);position:relative;overflow-x:clip;padding-bottom:calc(28px + var(--eff-safe-bottom))}
+
+/* 顶栏与吸顶分类筛选条 */
+.top-wrap{position:sticky;top:0;z-index:20;background:var(--paper);padding-top:var(--eff-safe-top);box-shadow:0 4px 12px rgba(30,62,52,.035)}
+.top-nav{height:48px;display:grid;grid-template-columns:108px 1fr 86px;align-items:center;padding:0 calc(12px + var(--safe-right)) 0 calc(6px + var(--safe-left))}
+.nav-left{display:flex;align-items:center;gap:2px;min-width:0}
+.nav-back{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;color:var(--brand-dark);border-radius:10px;flex:none}
+.nav-back svg{width:21px;height:21px}
+.nav-city{display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 8px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--brand-dark);white-space:nowrap}
+.nav-city svg{width:13px;height:13px;color:var(--brand)}
+.nav-title{text-align:center;font-family:var(--font-serif);font-size:17.5px;font-weight:700;letter-spacing:.04em;color:var(--brand-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-right{display:flex;justify-content:flex-end}
+.capsule{height:30px;border:1px solid rgba(30,62,52,.09);border-radius:999px;background:rgba(255,255,255,.92);display:inline-flex;align-items:center;gap:8px;padding:0 10px;color:var(--brand-dark)}
+.capsule svg{width:16px;height:16px}
+.capsule i{height:13px;border-left:1px solid rgba(30,62,52,.12)}
+
+/* 民族医横向分类筛选条（使用正式医学分类名称，含「维吾尔医」） */
+.cat-strip{display:flex;align-items:center;gap:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 14px;height:40px;border-top:1px solid var(--line-soft)}
+.cat-strip::-webkit-scrollbar{display:none}
+.cat-tab{position:relative;flex:none;height:40px;display:inline-flex;align-items:center;font-size:14.5px;font-weight:500;color:var(--sub);white-space:nowrap}
+.cat-tab.is-active{color:var(--brand);font-weight:700}
+.cat-tab.is-active::after{content:"";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:18px;height:2.5px;border-radius:999px;background:var(--brand)}
+
+/* 主内容区 */
+.list-main{padding:12px 12px 0;display:flex;flex-direction:column;gap:12px}
+.context-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;font-size:12.5px;color:var(--sub)}
+.context-bar strong{color:var(--brand-dark);font-weight:600}
+
+/* 有机构状态：复用已核验医疗机构卡片视觉 */
+.inst-list{display:flex;flex-direction:column;gap:12px}
+.inst-card{background:var(--paper);border-radius:16px;padding:14px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:11px}
+.inst-top{display:flex;gap:12px;align-items:flex-start}
+.inst-cover{position:relative;width:96px;height:74px;border-radius:11px;overflow:hidden;flex:none;background:var(--mist-card)}
+.inst-cover img{width:100%;height:100%;object-fit:cover}
+.inst-verified{position:absolute;left:5px;bottom:5px;display:inline-flex;align-items:center;gap:2px;padding:1.5px 5.5px;border-radius:5px;background:rgba(255,255,255,.94);color:var(--brand);font-size:10.5px;font-weight:600;line-height:1.25}
+.inst-verified svg{width:10.5px;height:10.5px}
+.inst-info{min-width:0;flex:1}
+.inst-name{font-size:16px;font-weight:700;line-height:1.35;color:var(--ink)}
+.inst-meta{margin-top:4px;font-size:12.5px;color:var(--sub);line-height:1.45}
+.inst-addr{margin-top:3px;font-size:12px;color:var(--muted);line-height:1.4}
+.inst-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.inst-slot{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--brand)}
+.inst-slot::before{content:"";width:5.5px;height:5.5px;border-radius:50%;background:var(--brand);flex:none}
+.inst-cta{height:34px;padding:0 15px;border-radius:999px;background:var(--brand);color:#FFFFFF;font-size:13px;font-weight:600;white-space:nowrap}
+.inst-cta:active{background:var(--brand-dark)}
+
+/* 空状态 / 异常状态 / 未接通状态（清晰区分，严禁混为一谈） */
+.state-card{background:var(--paper);border-radius:18px;padding:34px 20px 26px;box-shadow:var(--shadow-card);text-align:center}
+.state-icon{width:52px;height:52px;margin:0 auto 14px;border-radius:16px;background:var(--mist-card);color:var(--brand);display:flex;align-items:center;justify-content:center}
+.state-icon.is-warn{background:#FBF4EC;color:#A86830}
+.state-icon svg{width:26px;height:26px}
+.state-title{font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.4}
+.state-desc{margin-top:7px;font-size:13.5px;color:var(--sub);line-height:1.6;max-width:280px;margin-left:auto;margin-right:auto}
+.state-tag{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;background:var(--mist-card);color:var(--sub);font-size:11.5px}
+.state-actions{margin-top:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.btn-primary{height:40px;padding:0 18px;border-radius:10px;background:var(--brand);color:#FFFFFF;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.btn-secondary{height:40px;padding:0 16px;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+
+.proto-note{margin-top:4px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.55;padding:0 8px}
+
+/* 底部城市切换与预约说明弹层 */
+.overlay{position:fixed;inset:0;background:rgba(30,62,52,.36);display:flex;align-items:flex-end;justify-content:center;z-index:40}
+.sheet{width:100%;max-width:430px;background:var(--paper);border-radius:20px 20px 0 0;padding:16px 16px calc(20px + var(--eff-safe-bottom));max-height:78dvh;overflow:auto}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet-head h2{font-size:17px;font-weight:700;color:var(--ink)}
+.sheet-close{width:34px;height:34px;border-radius:50%;background:var(--mist-card);color:var(--sub);display:inline-flex;align-items:center;justify-content:center}
+.sheet-close svg{width:18px;height:18px}
+.city-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.city-opt{height:38px;border-radius:10px;background:var(--mist-card);color:var(--ink);font-size:13.5px;font-weight:500}
+.city-opt.is-selected{background:var(--brand-soft);color:var(--brand);font-weight:700}
+
+@media(max-width:360px){
+  .top-nav{grid-template-columns:96px 1fr 80px}
+  .inst-cover{width:84px;height:66px}
+  .inst-name{font-size:15px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="ic-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
+    <symbol id="ic-mini" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3.3" fill="currentColor"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="ic-empty" viewBox="0 0 24 24"><path d="M4 20h16M6 20V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12M10 11h4M12 9v4M10 20v-4h4v4" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.65"/><path d="M12 8v5M12 16.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <header class="top-wrap">
+    <div class="top-nav">
+      <div class="nav-left">
+        <button class="nav-back" id="btnBack" type="button" aria-label="返回上一页">
+          <svg aria-hidden="true"><use href="#ic-back"/></svg>
+        </button>
+        <button class="nav-city" id="btnCity" type="button" aria-label="切换城市">
+          <span id="cityLabel">成都</span>
+          <svg aria-hidden="true"><use href="#ic-down"/></svg>
+        </button>
+      </div>
+      <h1 class="nav-title" id="pageTitle">民族医机构</h1>
+      <div class="nav-right">
+        <div class="capsule" data-proto-capsule="true" aria-label="小程序系统菜单示意">
+          <svg aria-hidden="true"><use href="#ic-dots"/></svg>
+          <i></i>
+          <svg aria-hidden="true"><use href="#ic-mini"/></svg>
+        </div>
+      </div>
+    </div>
+    <nav class="cat-strip" id="catStrip" aria-label="民族医分类筛选"></nav>
+  </header>
+
+  <main class="list-main">
+    <div class="context-bar" id="contextBar">
+      <span id="contextSummary">当前筛选：<strong>全部民族医</strong></span>
+      <span id="contextCity">城市：成都</span>
+    </div>
+    <div id="resultRoot" aria-live="polite"></div>
+    <p class="proto-note" id="protoNote">演示原型提示：本页机构筛选已接入统一民族医配置数据层；真实机构及排班信息须接入后端资质核验接口。</p>
+  </main>
+</div>
+
+<div class="overlay" id="cityOverlay" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="citySheetTitle">
+    <div class="sheet-head">
+      <h2 id="citySheetTitle">选择城市</h2>
+      <button class="sheet-close" id="btnCloseCity" type="button" aria-label="关闭">
+        <svg aria-hidden="true"><use href="#ic-close"/></svg>
+      </button>
+    </div>
+    <div class="city-grid" id="cityGrid"></div>
+  </section>
+</div>
+
+<script src="../../assets/js/ethnic-medicine-data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var store = window.BYKY_ETHNIC_MEDICINE;
+  var params = new URLSearchParams(location.search);
+  var currentCity = params.get('city') || '';
+  if (!currentCity) {
+    try { currentCity = sessionStorage.getItem('byky_selected_city_v1') || '成都'; } catch (e) { currentCity = '成都'; }
+  }
+  var initialCat = store.findCategory(params.get('ethnic'));
+  var currentEthnicId = initialCat ? initialCat.id : 'all';
+  var simState = params.get('simState') || '';
+
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  };
+
+  function renderTabs() {
+    var strip = document.getElementById('catStrip');
+    var allCats = store.getAllCategories();
+    var html = '<button class="cat-tab' + (currentEthnicId === 'all' ? ' is-active' : '') + '" type="button" data-ethnic-id="all">全部民族医</button>';
+    html += allCats.map(function (c) {
+      return '<button class="cat-tab' + (currentEthnicId === c.id ? ' is-active' : '') + '" type="button" data-ethnic-id="' + c.id + '">' + esc(c.categoryName) + '</button>';
+    }).join('');
+    strip.innerHTML = html;
+    var active = strip.querySelector('.cat-tab.is-active');
+    if (active && active.scrollIntoView) active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
+  }
+
+  function openOnboarding(ethnicId) {
+    var qs = '?from=institutions&city=' + encodeURIComponent(currentCity);
+    if (ethnicId && ethnicId !== 'all') qs += '&ethnic=' + encodeURIComponent(ethnicId);
+    location.href = '../institution-onboarding/index.html' + qs;
+  }
+
+  function renderResult() {
+    var catObj = currentEthnicId === 'all' ? null : store.findCategory(currentEthnicId);
+    var formalName = catObj ? catObj.categoryName : '全部民族医';
+    document.getElementById('cityLabel').textContent = currentCity;
+    document.getElementById('pageTitle').textContent = catObj ? (formalName + '机构') : '民族医机构';
+    document.getElementById('contextSummary').innerHTML = '当前筛选：<strong>' + esc(formalName) + '</strong>';
+    document.getElementById('contextCity').textContent = '城市：' + currentCity;
+
+    store.queryPrototypeInstitutions({
+      ethnic: currentEthnicId === 'all' ? '' : currentEthnicId,
+      city: currentCity,
+      simState: simState
+    }).then(function (res) {
+      var root = document.getElementById('resultRoot');
+      if (res.status === 'network_error') {
+        root.innerHTML =
+          '<section class="state-card" data-state="network_error">' +
+            '<div class="state-icon is-warn"><svg aria-hidden="true"><use href="#ic-alert"/></svg></div>' +
+            '<h2 class="state-title">机构信息加载失败</h2>' +
+            '<p class="state-desc">当前网络异常或服务暂不可用，未能获取机构列表，请稍后重试。</p>' +
+            '<span class="state-tag">状态区分：网络异常 / 数据加载失败</span>' +
+            '<div class="state-actions">' +
+              '<button class="btn-primary" type="button" id="btnRetryLoad">重新加载</button>' +
+              '<button class="btn-secondary" type="button" id="btnBackTopic">返回民族医专题</button>' +
+            '</div>' +
+          '</section>';
+        document.getElementById('btnRetryLoad').onclick = function () { simState = ''; renderResult(); };
+        document.getElementById('btnBackTopic').onclick = function () { location.href = '../ethnic-medicine/index.html?city=' + encodeURIComponent(currentCity); };
+        return;
+      }
+
+      if (res.status === 'backend_unsupported') {
+        root.innerHTML =
+          '<section class="state-card" data-state="backend_unsupported">' +
+            '<div class="state-icon is-warn"><svg aria-hidden="true"><use href="#ic-alert"/></svg></div>' +
+            '<h2 class="state-title">「' + esc(formalName) + '」分类暂未接通正式检索</h2>' +
+            '<p class="state-desc">当前版本已完成「' + esc(formalName) + '」前端原型分类映射，待后端机构目录与资质库接入后将开放查询。</p>' +
+            '<span class="state-tag">状态区分：后台尚未支持该分类（非无机构）</span>' +
+            '<div class="state-actions">' +
+              '<button class="btn-secondary" type="button" id="btnBackTopic">返回民族医专题</button>' +
+              '<button class="btn-primary" type="button" id="btnApplyFromUnsupported">申请机构入驻</button>' +
+            '</div>' +
+          '</section>';
+        document.getElementById('btnBackTopic').onclick = function () { location.href = '../ethnic-medicine/index.html?city=' + encodeURIComponent(currentCity); };
+        document.getElementById('btnApplyFromUnsupported').onclick = function () { openOnboarding(currentEthnicId); };
+        return;
+      }
+
+      if (res.status === 'ok_empty') {
+        root.innerHTML =
+          '<section class="state-card" data-state="ok_empty">' +
+            '<div class="state-icon"><svg aria-hidden="true"><use href="#ic-empty"/></svg></div>' +
+            '<h2 class="state-title">当前城市暂无相关机构</h2>' +
+            '<p class="state-desc">民族医医疗机构持续收录中</p>' +
+            '<div class="state-actions">' +
+              '<button class="btn-secondary" type="button" id="btnSwitchCityEmpty">查看其他城市</button>' +
+              '<button class="btn-primary" type="button" id="btnApplyEmpty">申请机构入驻</button>' +
+            '</div>' +
+          '</section>';
+        document.getElementById('btnSwitchCityEmpty').onclick = openCitySheet;
+        document.getElementById('btnApplyEmpty').onclick = function () { openOnboarding(currentEthnicId); };
+        return;
+      }
+
+      root.innerHTML = '<div class="inst-list" data-state="ok_data">' + res.items.map(function (inst) {
+        var cover = store.resolveInstitutionCover('../../', inst.coverPhotoFile);
+        return (
+          '<article class="inst-card">' +
+            '<div class="inst-top">' +
+              '<div class="inst-cover">' +
+                '<img src="' + cover + '" alt="' + esc(inst.name) + '"/>' +
+                (inst.verified ? '<span class="inst-verified"><svg aria-hidden="true"><use href="#ic-check"/></svg>已核验</span>' : '') +
+              '</div>' +
+              '<div class="inst-info">' +
+                '<h2 class="inst-name">' + esc(inst.name) + '</h2>' +
+                '<p class="inst-meta">' + esc(inst.formalCategories.join(' / ')) + ' · ' + esc(inst.serviceScope) + '</p>' +
+                '<p class="inst-addr">' + esc(inst.address) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="inst-foot">' +
+              '<span class="inst-slot">' + esc(inst.nextSlotText) + '</span>' +
+              '<button class="inst-cta" type="button" data-book-inst="' + esc(inst.id) + '">查看排班与预约</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('') + '</div>';
+
+      root.querySelectorAll('[data-book-inst]').forEach(function (btn) {
+        btn.onclick = function () {
+          location.href = '../preventive-care/index.html?city=' + encodeURIComponent(currentCity);
+        };
+      });
+    });
+  }
+
+  function openCitySheet() {
+    var grid = document.getElementById('cityGrid');
+    grid.innerHTML = store.cities.map(function (c) {
+      return '<button class="city-opt' + (c === currentCity ? ' is-selected' : '') + '" type="button" data-city="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+    document.getElementById('cityOverlay').hidden = false;
+  }
+
+  function closeCitySheet() {
+    document.getElementById('cityOverlay').hidden = true;
+  }
+
+  document.getElementById('catStrip').addEventListener('click', function (e) {
+    var tab = e.target.closest('.cat-tab[data-ethnic-id]');
+    if (!tab) return;
+    currentEthnicId = tab.getAttribute('data-ethnic-id');
+    simState = '';
+    renderTabs();
+    renderResult();
+  });
+
+  document.getElementById('btnCity').onclick = openCitySheet;
+  document.getElementById('btnCloseCity').onclick = closeCitySheet;
+  document.getElementById('cityOverlay').onclick = function (e) {
+    if (e.target === document.getElementById('cityOverlay')) closeCitySheet();
+  };
+  document.getElementById('cityGrid').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-city]');
+    if (!btn) return;
+    currentCity = btn.getAttribute('data-city');
+    try { sessionStorage.setItem('byky_selected_city_v1', currentCity); } catch (err) {}
+    closeCitySheet();
+    renderResult();
+  });
+
+  document.getElementById('btnBack').onclick = function () {
+    if (document.referrer && document.referrer.indexOf(location.origin) === 0 && location.protocol !== 'file:') {
+      history.back();
+    } else {
+      location.href = '../ethnic-medicine/index.html?city=' + encodeURIComponent(currentCity);
+    }
+  };
+
+  renderTabs();
+  renderResult();
+})();
+</script>
+<script src="../../assets/js/safe-area-demo.js"></script>
+</body>
+</html>
+

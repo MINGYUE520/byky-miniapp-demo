@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="hbEmoHeart" x1="10" y1="9" x2="38" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFAE90"/>
+      <stop offset="50%" stop-color="#F28260"/>
+      <stop offset="100%" stop-color="#DA5C3D"/>
+    </linearGradient>
+    <linearGradient id="hbEmoStar" x1="32" y1="7" x2="42" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCE08F"/>
+      <stop offset="100%" stop-color="#E39735"/>
+    </linearGradient>
+  </defs>
+  <!-- 柔和落地投影 -->
+  <ellipse cx="23.5" cy="42.2" rx="13.8" ry="2.3" fill="#DA5C3D" fill-opacity=".14"/>
+  <!-- 饱满柔珊瑚杏金温润心形主体 -->
+  <path d="M23.5 39.2c-.85 0-1.65-.32-2.32-.85C14.8 33.4 7.8 27.3 7.8 19.6c0-5.45 4.18-9.55 9.35-9.55 2.95 0 5.5 1.38 6.35 3.4.85-2.02 3.4-3.4 6.35-3.4 5.17 0 9.35 4.1 9.35 9.55 0 7.7-7 13.8-13.38 18.75-.67.53-1.47.85-2.32.85Z" fill="url(#hbEmoHeart)"/>
+  <!-- 左上角柔珠光高光 -->
+  <path d="M12.3 18.6c0-3.15 2.18-5.35 4.95-5.45 1.05-.04 1.6.95.92 1.68-1.65 1.75-2.52 3.85-2.42 6.45.05 1.05-1.15 1.55-1.95.88-.95-.82-1.5-2.1-1.5-3.56Z" fill="#FFFFFF" fill-opacity=".38"/>
+  <!-- 心内极轻柔白舒心弧线 -->
+  <path d="M18.6 24.4c1.35 1.85 3.1 2.75 4.9 2.75s3.55-.9 4.9-2.75" stroke="#FFFFFF" stroke-opacity=".86" stroke-width="2.15" stroke-linecap="round"/>
+  <!-- 右上温润金星微光点缀 -->
+  <path d="M37.4 7.6l1.15 3.05 3.05 1.15-3.05 1.15-1.15 3.05-1.15-3.05-3.05-1.15 3.05-1.15 1.15-3.05Z" fill="url(#hbEmoStar)"/>
+  <circle cx="40.8" cy="18.2" r="1.45" fill="#F9C974"/>
+</svg>
+

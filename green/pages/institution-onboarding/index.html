@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="../../../shared/fonts.css">
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#FFFFFF"/>
+<title>百医可依 · 民族医医疗机构入驻申请</title>
+<style>
+:root{
+  --brand:#1E6049;
+  --brand-dark:#1E3E34;
+  --brand-soft:#EDF4F1;
+  --mist-card:#F5F8F6;
+  --bg:#F6F7F5;
+  --paper:#FFFFFF;
+  --ink:#1F2622;
+  --sub:#5A6861;
+  --muted:#8C9590;
+  --line:rgba(30,62,52,.10);
+  --line-soft:rgba(30,62,52,.06);
+  --shadow-card:0 2px 14px rgba(30,62,52,.04);
+  --font-sans:"Baiyi Sans SC",sans-serif;
+  --font-serif:"Baiyi Serif SC",serif;
+  --safe-top:0px;--safe-bottom:0px;--safe-left:0px;--safe-right:0px;
+  --demo-safe-top:0px;--demo-safe-bottom:0px;
+  --eff-safe-top:max(var(--safe-top),var(--demo-safe-top));
+  --eff-safe-bottom:max(var(--safe-bottom),var(--demo-safe-bottom));
+}
+@supports (padding-top:constant(safe-area-inset-top)){:root{--safe-top:constant(safe-area-inset-top);--safe-bottom:constant(safe-area-inset-bottom);--safe-left:constant(safe-area-inset-left);--safe-right:constant(safe-area-inset-right)}}
+@supports (padding-top:env(safe-area-inset-top)){:root{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px)}}
+@media(min-width:760px) and (any-pointer:fine){:root{--demo-safe-top:59px;--demo-safe-bottom:34px}}
+*{box-sizing:border-box}
+html{background:#EBEEEB;color:var(--ink);font-family:var(--font-sans);font-size:15px;-webkit-font-smoothing:antialiased}
+body{margin:0}
+@media(max-width:599px){html,body{background:var(--bg)}}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+
+.app{width:100%;max-width:430px;margin:auto;min-height:100dvh;background:var(--bg);position:relative;overflow-x:clip;padding-bottom:calc(28px + var(--eff-safe-bottom))}
+.top-nav-wrap{position:sticky;top:0;z-index:20;background:var(--paper);padding-top:var(--eff-safe-top);border-bottom:1px solid var(--line-soft)}
+.top-nav{height:48px;display:grid;grid-template-columns:86px 1fr 86px;align-items:center;padding:0 calc(12px + var(--safe-right)) 0 calc(6px + var(--safe-left))}
+.nav-back{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;color:var(--brand-dark);border-radius:10px}
+.nav-back svg{width:22px;height:22px}
+.nav-title{text-align:center;font-family:var(--font-serif);font-size:17.5px;font-weight:700;letter-spacing:.04em;color:var(--brand-dark);white-space:nowrap}
+.nav-right{display:flex;justify-content:flex-end}
+.capsule{height:30px;border:1px solid rgba(30,62,52,.09);border-radius:999px;background:rgba(255,255,255,.92);display:inline-flex;align-items:center;gap:8px;padding:0 10px;color:var(--brand-dark)}
+.capsule svg{width:16px;height:16px}
+.capsule i{height:13px;border-left:1px solid rgba(30,62,52,.12)}
+
+.page-main{padding:12px 12px 0;display:flex;flex-direction:column;gap:12px}
+
+.notice-card{background:var(--brand-soft);border-radius:16px;padding:15px 15px 14px}
+.notice-badge{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(30,96,73,.10);color:var(--brand);font-size:11.5px;font-weight:600}
+.notice-title{margin-top:7px;font-size:16px;font-weight:700;color:var(--brand-dark);line-height:1.4}
+.notice-list{margin:8px 0 0;padding-left:16px;font-size:12.5px;color:#475A51;line-height:1.65}
+
+.form-card{background:var(--paper);border-radius:18px;padding:18px 16px 20px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13.5px;font-weight:600;color:var(--ink)}
+.field label .req{color:#A86830;margin-left:2px}
+.field-hint{font-size:12px;color:var(--muted);line-height:1.45}
+.input,.select{width:100%;height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--mist-card);color:var(--ink);font-size:14px}
+.input:focus,.select:focus{background:var(--paper);border-color:var(--brand);outline:none}
+
+.cat-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cat-chip{height:34px;padding:0 12px;border-radius:10px;background:var(--mist-card);color:var(--sub);font-size:13px;font-weight:500;border:1px solid transparent;transition:all .15s ease}
+.cat-chip.is-selected{background:var(--brand-soft);color:var(--brand);border-color:rgba(30,96,73,.28);font-weight:600}
+
+.agree-row{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--sub);line-height:1.55;margin-top:2px}
+.agree-row input{margin-top:3px;accent-color:var(--brand);width:16px;height:16px;flex:none}
+
+.form-err{font-size:12.5px;color:#A86830;background:#FBF4EC;padding:9px 12px;border-radius:10px}
+.submit-btn{width:100%;height:44px;border-radius:12px;background:var(--brand);color:#FFFFFF;font-size:15px;font-weight:600;letter-spacing:.02em}
+.submit-btn:active{background:var(--brand-dark)}
+
+.proto-result{background:var(--paper);border-radius:18px;padding:24px 18px;box-shadow:var(--shadow-card);text-align:center}
+.proto-result-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#FBF4EC;color:#A86830;font-size:12px;font-weight:600}
+.proto-result h2{margin-top:10px;font-size:17px;font-weight:700;color:var(--brand-dark)}
+.proto-result p{margin-top:8px;font-size:13px;color:var(--sub);line-height:1.65;text-align:left}
+.proto-summary{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--mist-card);text-align:left;font-size:12.5px;color:var(--ink);line-height:1.7}
+.proto-actions{margin-top:16px;display:flex;gap:10px;justify-content:center}
+.btn-soft{height:40px;padding:0 16px;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-size:14px;font-weight:600}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="ic-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
+    <symbol id="ic-mini" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3.3" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <header class="top-nav-wrap">
+    <div class="top-nav">
+      <div>
+        <button class="nav-back" id="btnBack" type="button" aria-label="返回上一页">
+          <svg aria-hidden="true"><use href="#ic-back"/></svg>
+        </button>
+      </div>
+      <h1 class="nav-title">医疗机构入驻</h1>
+      <div class="nav-right">
+        <div class="capsule" data-proto-capsule="true" aria-label="小程序系统菜单示意">
+          <svg aria-hidden="true"><use href="#ic-dots"/></svg>
+          <i></i>
+          <svg aria-hidden="true"><use href="#ic-mini"/></svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="notice-card" aria-label="入驻资质与业务边界说明">
+      <span class="notice-badge">入驻前端原型 · 须经资质核验</span>
+      <h2 class="notice-title">民族医医疗机构自助入驻申请</h2>
+      <ul class="notice-list">
+        <li>仅面向依法取得《医疗机构执业许可证》或《中医诊所备案证》的医疗机构。</li>
+        <li>不开放个人医师独立入驻；非医疗养生保健机构不纳入民族医医疗机构分类。</li>
+        <li>提交申请不代表审核通过或正式上线，须经平台资质核验后开通展示与预约服务；本平台不提供互联网诊疗服务。</li>
+      </ul>
+    </section>
+
+    <form class="form-card" id="onboardingForm" novalidate>
+      <div class="field">
+        <label for="instName">医疗机构全称<span class="req">*</span></label>
+        <input class="input" id="instName" type="text" placeholder="与执业许可证或备案证一致的机构全称" required/>
+      </div>
+
+      <div class="field">
+        <label for="instType">机构类型<span class="req">*</span></label>
+        <select class="select" id="instType">
+          <option value="民族医医院">民族医医院</option>
+          <option value="民族医门诊部">民族医门诊部</option>
+          <option value="民族医诊所" selected>民族医诊所</option>
+          <option value="综合或中医医疗机构民族医科室">综合或中医医疗机构民族医科室</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="licenseNo">执业许可证号 / 诊所备案证号<span class="req">*</span></label>
+        <input class="input" id="licenseNo" type="text" placeholder="请输入登记号或备案编号（正式上线将同步上传证照）" required/>
+      </div>
+
+      <div class="field">
+        <label>开展的民族医医学分类（可多选，支持自主修改）<span class="req">*</span></label>
+        <div class="cat-chips" id="ethnicChips" role="group" aria-label="民族医分类多选"></div>
+        <span class="field-hint">使用正式医学分类名称（如「维吾尔医」）；提交后仍需核验机构核准诊疗科目。</span>
+      </div>
+
+      <div class="field">
+        <label for="instCity">所在城市<span class="req">*</span></label>
+        <select class="select" id="instCity"></select>
+      </div>
+
+      <div class="field">
+        <label for="contactName">机构联系人与联系电话<span class="req">*</span></label>
+        <input class="input" id="contactName" type="text" placeholder="联系人姓名及 11 位联系电话" required/>
+      </div>
+
+      <label class="agree-row">
+        <input id="agreeBox" type="checkbox"/>
+        <span>本机构确认已依法取得医疗机构执业资质，不属于非医疗养生保健机构，且理解提交申请后须经人工资质核验通过方可上线。</span>
+      </label>
+
+      <div class="form-err" id="formErr" hidden role="alert"></div>
+      <button class="submit-btn" type="submit">提交入驻申请（原型校验）</button>
+    </form>
+
+    <section class="proto-result" id="protoResult" hidden>
+      <span class="proto-result-badge">原型流程演示 · 尚未接入后端提交接口</span>
+      <h2>前端入驻表单校验通过</h2>
+      <p>当前环境为独立 HTML 演示原型，本操作<strong>未向正式服务器提交数据</strong>，亦不代表资质审核通过或机构已上线。正式生产环境需接入机构入驻建档接口、证照 OCR/人工审核后台及短信核验服务。</p>
+      <div class="proto-summary" id="protoSummary"></div>
+      <div class="proto-actions">
+        <button class="btn-soft" type="button" id="btnEditAgain">返回修改表单</button>
+        <button class="btn-soft" type="button" id="btnBackEthnic">返回民族医专题</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="../../assets/js/ethnic-medicine-data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var store = window.BYKY_ETHNIC_MEDICINE;
+  var params = new URLSearchParams(location.search);
+  var city = params.get('city') || '';
+  if (!city) {
+    try { city = sessionStorage.getItem('byky_selected_city_v1') || '成都'; } catch (e) { city = '成都'; }
+  }
+  var preCat = store.findCategory(params.get('ethnic'));
+  var selectedIds = new Set(preCat ? [preCat.id] : []);
+
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  };
+
+  var citySelect = document.getElementById('instCity');
+  citySelect.innerHTML = store.cities.map(function (c) {
+    return '<option value="' + esc(c) + '"' + (c === city ? ' selected' : '') + '>' + esc(c) + '</option>';
+  }).join('');
+
+  var chipsEl = document.getElementById('ethnicChips');
+  function renderChips() {
+    chipsEl.innerHTML = store.getAllCategories().map(function (c) {
+      var on = selectedIds.has(c.id);
+      return '<button class="cat-chip' + (on ? ' is-selected' : '') + '" type="button" data-cid="' + c.id + '" aria-pressed="' + on + '">' + esc(c.categoryName) + '</button>';
+    }).join('');
+  }
+  renderChips();
+
+  chipsEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-cid]');
+    if (!btn) return;
+    var cid = btn.getAttribute('data-cid');
+    if (selectedIds.has(cid)) selectedIds.delete(cid);
+    else selectedIds.add(cid);
+    renderChips();
+  });
+
+  var form = document.getElementById('onboardingForm');
+  var errEl = document.getElementById('formErr');
+  var resEl = document.getElementById('protoResult');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('instName').value.trim();
+    var type = document.getElementById('instType').value;
+    var license = document.getElementById('licenseNo').value.trim();
+    var contact = document.getElementById('contactName').value.trim();
+    var chosenCity = citySelect.value;
+    var agreed = document.getElementById('agreeBox').checked;
+
+    var errMsg = '';
+    if (!name) errMsg = '请填写医疗机构全称。';
+    else if (!license) errMsg = '请填写执业许可证号或诊所备案证号。';
+    else if (selectedIds.size === 0) errMsg = '请至少选择一项开展的民族医医学分类。';
+    else if (!contact) errMsg = '请填写联系人与联系电话。';
+    else if (!agreed) errMsg = '请先确认医疗机构执业资质与审核边界声明。';
+
+    if (errMsg) {
+      errEl.textContent = errMsg;
+      errEl.hidden = false;
+      return;
+    }
+    errEl.hidden = true;
+
+    var catNames = store.getAllCategories()
+      .filter(function (c) { return selectedIds.has(c.id); })
+      .map(function (c) { return c.categoryName; });
+
+    document.getElementById('protoSummary').innerHTML =
+      '<div><strong>机构全称：</strong>' + esc(name) + '</div>' +
+      '<div><strong>机构类型：</strong>' + esc(type) + '</div>' +
+      '<div><strong>资质证号：</strong>' + esc(license) + '</div>' +
+      '<div><strong>申请分类：</strong>' + esc(catNames.join('、')) + '</div>' +
+      '<div><strong>所在城市：</strong>' + esc(chosenCity) + '</div>' +
+      '<div><strong>联系方式：</strong>' + esc(contact) + '</div>';
+
+    form.hidden = true;
+    resEl.hidden = false;
+  });
+
+  document.getElementById('btnEditAgain').onclick = function () {
+    resEl.hidden = true;
+    form.hidden = false;
+  };
+  document.getElementById('btnBackEthnic').onclick = function () {
+    location.href = '../ethnic-medicine/index.html?city=' + encodeURIComponent(city);
+  };
+  document.getElementById('btnBack').onclick = function () {
+    if (document.referrer && document.referrer.indexOf(location.origin) === 0 && location.protocol !== 'file:') {
+      history.back();
+    } else {
+      location.href = '../ethnic-medicine/index.html?city=' + encodeURIComponent(city);
+    }
+  };
+})();
+</script>
+<script src="../../assets/js/safe-area-demo.js"></script>
+</body>
+</html>
+

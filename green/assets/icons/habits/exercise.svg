@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 运动：极简导引舒展身姿（东方极简细线双色风） -->
+  <circle cx="14.2" cy="14.6" r="6.6" fill="rgba(30,96,73,.12)"/>
+  <circle cx="15.4" cy="6.6" r="2.05" fill="rgba(30,96,73,.12)" stroke="#4A5D54" stroke-width="1.65"/>
+  <path d="M7.4 12.6c2.25-1.2 4.6-1.6 7.05-1.05 2.25.5 4.45.25 6.45-1.15" stroke="#4A5D54" stroke-width="1.65"/>
+  <path d="M14.2 11.55l-1.5 5.45" stroke="#4A5D54" stroke-width="1.65"/>
+  <path d="M12.7 17l-4.2 4.65M12.7 17l4.65 1.85 1.85 4.0" stroke="#4A5D54" stroke-width="1.65"/>
+</svg>

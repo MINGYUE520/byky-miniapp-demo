@@ -1,0 +1,253 @@
+{
+  "version": "2.3.0",
+  "schema": "byky-legacy-id-migration-v2",
+  "updatedAt": "2026-12-08",
+  "policy": {
+    "keepDeprecatedIds": true,
+    "allowAiGuessedMapping": false,
+    "unmappedFallbackStatus": "pending_manual_review",
+    "historicalRecordCompatibility": "preserve_order_snapshot_without_overwriting_project_id",
+    "multiHopResolution": "follow_replaced_by_with_cycle_and_domain_guards",
+    "oldIdForNavigationOnlyNotProjectApproval": true
+  },
+  "categoryMigrations": [
+    { "domain": "medical", "legacyId": "spleen_stomach", "legacyName": "脾胃疾病", "targetId": "digestive", "targetLevel": 1, "status": "migrated" },
+    { "domain": "medical", "legacyId": "liver_gall", "legacyName": "肝胆疾病", "targetId": "digestive", "targetLevel": 1, "status": "migrated" },
+    { "domain": "medical", "legacyId": "proctology", "legacyName": "肛肠", "targetId": "digestive", "targetLevel": 1, "status": "migrated" },
+    { "domain": "medical", "legacyId": "musculoskeletal", "legacyName": "骨关节疾病", "targetId": "musculoskeletal", "targetLevel": 1, "status": "kept" },
+    { "domain": "medical", "legacyId": "gynecology", "legacyName": "妇科疾病", "targetId": "gynecology", "targetLevel": 1, "status": "kept" },
+    { "domain": "medical", "legacyId": "pediatrics", "legacyName": "儿科", "targetId": "pediatrics", "targetLevel": 1, "status": "kept" },
+    { "domain": "medical", "legacyId": "sleep_emotion", "legacyName": "睡眠与情志", "targetId": "sleep_emotion", "targetLevel": 1, "status": "kept" },
+    { "domain": "medical", "legacyId": "respiratory", "legacyName": "呼吸系统疾病", "targetId": "respiratory", "targetLevel": 1, "status": "kept" },
+    { "domain": "medical", "legacyId": "cardiovascular", "legacyName": "心脑血管疾病", "targetId": "cardiovascular", "targetLevel": 1, "status": "kept" },
+    { "domain": "medical", "legacyId": "endocrine", "legacyName": "内分泌与代谢", "targetId": "endocrine", "targetLevel": 1, "status": "kept" },
+    { "domain": "medical", "legacyId": "dermatology", "legacyName": "皮肤疾病", "targetId": "dermatology", "targetLevel": 1, "status": "kept" },
+    { "domain": "medical", "legacyId": "kidney_urology", "legacyName": "肾脏与泌尿疾病", "targetId": "urology_andrology", "targetLevel": 1, "status": "migrated" },
+    { "domain": "medical", "legacyId": "andrology", "legacyName": "男科", "targetId": "urology_andrology", "targetLevel": 1, "status": "migrated" },
+    { "domain": "medical", "legacyId": "ent", "legacyName": "耳鼻咽喉疾病", "targetId": "ent_sensory", "targetLevel": 1, "status": "migrated" },
+    { "domain": "medical", "legacyId": "ophthalmology", "legacyName": "眼科", "targetId": "ent_sensory", "targetLevel": 1, "status": "migrated" },
+    { "domain": "medical", "legacyId": "stomatology", "legacyName": "口腔", "targetId": "ent_sensory", "targetLevel": 1, "status": "migrated" },
+    { "domain": "medical", "legacyId": "medical_rehab", "legacyName": "医疗康复", "targetId": "medical_rehab", "targetLevel": 1, "status": "kept" },
+    { "domain": "medical", "legacyId": "preventive", "legacyName": "治未病", "targetId": "preventive", "targetLevel": 1, "status": "kept" },
+    { "domain": "medical", "legacyId": "preventive", "legacyName": "治未病与康复", "targetId": "preventive", "targetLevel": 1, "status": "kept" },
+    { "domain": "medical", "legacyId": "other", "legacyName": "其他", "targetId": "medical_other", "targetLevel": 1, "status": "migrated" },
+
+    { "domain": "wellness", "legacyId": "tuina", "legacyName": "保健推拿", "targetId": "wellness_tuina", "targetLevel": 1, "status": "migrated" },
+    { "domain": "wellness", "legacyId": "moxibustion", "legacyName": "养生艾灸", "targetId": "wellness_moxibustion", "targetLevel": 1, "status": "migrated" },
+    { "domain": "wellness", "legacyId": "meridian", "legacyName": "经络保健", "targetId": "wellness_tuina", "targetLevel": 1, "chain": ["meridian", "wellness_meridian", "wellness_tuina"], "status": "migrated" },
+    { "domain": "wellness", "legacyId": "wellness_meridian", "legacyName": "经络保健", "targetId": "wellness_tuina", "targetLevel": 1, "status": "migrated" },
+    { "domain": "wellness", "legacyId": "guasha", "legacyName": "保健刮痧", "targetId": "wellness_guasha_cupping", "targetLevel": 1, "searchIntent": "刮痧", "chain": ["guasha", "wellness_guasha", "wellness_guasha_cupping"], "status": "migrated" },
+    { "domain": "wellness", "legacyId": "wellness_guasha", "legacyName": "保健刮痧", "targetId": "wellness_guasha_cupping", "targetLevel": 1, "searchIntent": "刮痧", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "cupping", "legacyName": "保健拔罐", "targetId": "wellness_guasha_cupping", "targetLevel": 1, "searchIntent": "拔罐", "chain": ["cupping", "wellness_cupping", "wellness_guasha_cupping"], "status": "migrated" },
+    { "domain": "wellness", "legacyId": "wellness_cupping", "legacyName": "保健拔罐", "targetId": "wellness_guasha_cupping", "targetLevel": 1, "searchIntent": "拔罐", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "foot", "legacyName": "足部保健", "targetId": "wellness_foot", "targetLevel": 1, "status": "migrated" },
+    { "domain": "wellness", "legacyId": "head", "legacyName": "头部保健", "targetId": "wellness_head", "targetLevel": 1, "status": "migrated" },
+    { "domain": "wellness", "legacyId": "neck_shoulder", "legacyName": "肩颈放松", "targetId": "wellness_tuina", "targetLevel": 1, "searchIntent": "肩颈放松", "chain": ["neck_shoulder", "shoulder_neck_relaxation", "wellness_tuina"], "status": "migrated" },
+    { "domain": "wellness", "legacyId": "back_waist", "legacyName": "腰背放松", "targetId": "wellness_tuina", "targetLevel": 1, "searchIntent": "腰背放松", "chain": ["back_waist", "waist_back_relaxation", "wellness_tuina"], "status": "migrated" },
+    { "domain": "wellness", "legacyId": "herbal_care", "legacyName": "草本养护", "targetId": "wellness_herbal_care", "targetLevel": 1, "status": "migrated" },
+    { "domain": "wellness", "legacyId": "traditional", "legacyName": "传统养生", "targetId": "wellness_traditional", "targetLevel": 1, "status": "migrated" },
+    { "domain": "wellness", "legacyId": "other_wellness", "legacyName": "其他项目", "targetId": "wellness_other", "targetLevel": 1, "status": "migrated" }
+  ],
+  "directionMigrations": [
+    { "domain": "medical", "legacyName": "慢性胃炎", "targetId": "chronic_gastritis", "targetParentId": "digestive", "status": "migrated" },
+    { "domain": "medical", "legacyName": "胃食管反流病", "targetId": "gastroesophageal_reflux", "targetParentId": "digestive", "status": "migrated" },
+    { "domain": "medical", "legacyName": "功能性消化不良", "targetId": "stomach_discomfort", "targetParentId": "digestive", "status": "migrated" },
+    { "domain": "medical", "legacyName": "肠易激综合征", "targetId": "diarrhea_ibs", "targetParentId": "digestive", "status": "migrated" },
+    { "domain": "medical", "legacyName": "功能性便秘", "targetId": "functional_constipation", "targetParentId": "digestive", "status": "migrated" },
+    { "domain": "medical", "legacyName": "消化性溃疡", "targetId": "peptic_ulcer", "targetParentId": "digestive", "status": "migrated" },
+    { "domain": "medical", "legacyName": "脂肪性肝病", "targetId": "fatty_liver", "targetParentId": "digestive", "status": "migrated" },
+    { "domain": "medical", "legacyName": "慢性乙型肝炎", "targetId": "chronic_hepatitis_b", "targetParentId": "digestive", "status": "migrated" },
+    { "domain": "medical", "legacyName": "胆囊炎", "targetId": "cholecystitis_gallstones", "targetParentId": "digestive", "status": "migrated" },
+    { "domain": "medical", "legacyName": "胆石症", "targetId": "cholecystitis_gallstones", "targetParentId": "digestive", "status": "migrated" },
+    { "domain": "medical", "legacyName": "痔", "targetId": "hemorrhoids_anorectal", "targetParentId": "digestive", "status": "migrated" },
+    { "domain": "medical", "legacyName": "肛裂", "targetId": "hemorrhoids_anorectal", "targetParentId": "digestive", "status": "migrated" },
+
+    { "domain": "medical", "legacyName": "颈椎病", "targetId": "cervical_spondylosis", "targetParentId": "musculoskeletal", "status": "migrated" },
+    { "domain": "medical", "legacyName": "腰椎间盘突出症", "targetId": "lumbar_disc_herniation", "targetParentId": "musculoskeletal", "status": "migrated" },
+    { "domain": "medical", "legacyName": "肩周炎", "targetId": "frozen_shoulder", "targetParentId": "musculoskeletal", "status": "migrated" },
+    { "domain": "medical", "legacyName": "膝骨关节炎", "targetId": "knee_osteoarthritis", "targetParentId": "musculoskeletal", "status": "migrated" },
+    { "domain": "medical", "legacyName": "腰肌劳损", "targetId": "lumbar_muscle_strain", "targetParentId": "musculoskeletal", "status": "migrated" },
+    { "domain": "medical", "legacyName": "腱鞘炎", "targetId": "tenosynovitis", "targetParentId": "musculoskeletal", "status": "migrated" },
+
+    { "domain": "medical", "legacyName": "痛经", "targetId": "dysmenorrhea", "targetParentId": "gynecology", "status": "migrated" },
+    { "domain": "medical", "legacyName": "月经失调", "targetId": "menstrual_irregularity", "targetParentId": "gynecology", "status": "migrated" },
+    { "domain": "medical", "legacyName": "多囊卵巢综合征", "targetId": "pcos", "targetParentId": "gynecology", "status": "migrated" },
+    { "domain": "medical", "legacyName": "子宫内膜异位症", "targetId": "endometriosis", "targetParentId": "gynecology", "status": "migrated" },
+    { "domain": "medical", "legacyName": "围绝经期综合征", "targetId": "perimenopausal_syndrome", "targetParentId": "gynecology", "status": "migrated" },
+
+    { "domain": "medical", "legacyName": "儿童功能性消化不良", "targetId": "pediatric_indigestion", "targetParentId": "pediatrics", "status": "migrated" },
+    { "domain": "medical", "legacyName": "儿童功能性便秘", "targetId": "pediatric_constipation", "targetParentId": "pediatrics", "status": "migrated" },
+    { "domain": "medical", "legacyName": "儿童反复呼吸道调护", "targetId": "pediatric_respiratory_care", "targetParentId": "pediatrics", "status": "migrated" },
+
+    { "domain": "medical", "legacyName": "失眠障碍", "targetId": "insomnia", "targetParentId": "sleep_emotion", "status": "migrated" },
+    { "domain": "medical", "legacyName": "焦虑障碍", "targetId": "anxiety_state", "targetParentId": "sleep_emotion", "status": "migrated" },
+    { "domain": "medical", "legacyName": "抑郁障碍", "targetId": "depressive_mood", "targetParentId": "sleep_emotion", "status": "migrated" },
+
+    { "domain": "medical", "legacyName": "支气管炎", "targetId": "chronic_bronchitis", "targetParentId": "respiratory", "status": "migrated" },
+    { "domain": "medical", "legacyName": "支气管哮喘", "targetId": "bronchial_asthma", "targetParentId": "respiratory", "status": "migrated" },
+    { "domain": "medical", "legacyName": "慢性阻塞性肺疾病", "targetId": "copd", "targetParentId": "respiratory", "status": "migrated" },
+
+    { "domain": "medical", "legacyName": "高血压", "targetId": "hypertension", "targetParentId": "cardiovascular", "status": "migrated" },
+    { "domain": "medical", "legacyName": "冠心病", "targetId": "coronary_heart_disease", "targetParentId": "cardiovascular", "status": "migrated" },
+    { "domain": "medical", "legacyName": "脑卒中后遗症", "targetId": "stroke_sequelae", "targetParentId": "cardiovascular", "status": "migrated" },
+
+    { "domain": "medical", "legacyName": "2型糖尿病", "targetId": "type2_diabetes", "targetParentId": "endocrine", "status": "migrated" },
+    { "domain": "medical", "legacyName": "高脂血症", "targetId": "hyperlipidemia", "targetParentId": "endocrine", "status": "migrated" },
+    { "domain": "medical", "legacyName": "高尿酸血症", "targetId": "hyperuricemia_gout", "targetParentId": "endocrine", "status": "migrated" },
+    { "domain": "medical", "legacyName": "痛风", "targetId": "hyperuricemia_gout", "targetParentId": "endocrine", "status": "migrated" },
+    { "domain": "medical", "legacyName": "肥胖症", "targetId": "obesity_metabolic", "targetParentId": "endocrine", "status": "migrated" },
+
+    { "domain": "medical", "legacyName": "湿疹", "targetId": "eczema", "targetParentId": "dermatology", "status": "migrated" },
+    { "domain": "medical", "legacyName": "痤疮", "targetId": "acne", "targetParentId": "dermatology", "status": "migrated" },
+    { "domain": "medical", "legacyName": "荨麻疹", "targetId": "urticaria", "targetParentId": "dermatology", "status": "migrated" },
+    { "domain": "medical", "legacyName": "银屑病", "targetId": "psoriasis_dermatitis", "targetParentId": "dermatology", "status": "migrated" },
+    { "domain": "medical", "legacyName": "特应性皮炎", "targetId": "psoriasis_dermatitis", "targetParentId": "dermatology", "status": "migrated" },
+    { "domain": "medical", "legacyName": "斑秃", "targetId": "alopecia_hair_loss", "targetParentId": "dermatology", "status": "migrated" },
+
+    { "domain": "medical", "legacyName": "慢性肾脏病", "targetId": "chronic_kidney_disease", "targetParentId": "urology_andrology", "status": "migrated" },
+    { "domain": "medical", "legacyName": "慢性前列腺炎", "targetId": "chronic_prostatitis", "targetParentId": "urology_andrology", "status": "migrated" },
+    { "domain": "medical", "legacyName": "前列腺增生", "targetId": "bph_urinary", "targetParentId": "urology_andrology", "status": "migrated" },
+    { "domain": "medical", "legacyName": "尿失禁", "targetId": "bph_urinary", "targetParentId": "urology_andrology", "status": "migrated" },
+    { "domain": "medical", "legacyName": "男性不育", "targetId": "male_reproductive_health", "targetParentId": "urology_andrology", "status": "migrated" },
+    { "domain": "medical", "legacyName": "勃起功能障碍", "targetId": "male_reproductive_health", "targetParentId": "urology_andrology", "status": "migrated" },
+
+    { "domain": "medical", "legacyName": "过敏性鼻炎", "targetId": "allergic_rhinitis", "targetParentId": "ent_sensory", "status": "migrated" },
+    { "domain": "medical", "legacyName": "慢性鼻炎", "targetId": "allergic_rhinitis", "targetParentId": "ent_sensory", "status": "migrated" },
+    { "domain": "medical", "legacyName": "鼻窦炎", "targetId": "allergic_rhinitis", "targetParentId": "ent_sensory", "status": "migrated" },
+    { "domain": "medical", "legacyName": "慢性咽炎", "targetId": "chronic_pharyngitis", "targetParentId": "ent_sensory", "status": "migrated" },
+    { "domain": "medical", "legacyName": "干眼", "targetId": "dry_eye_blepharitis", "targetParentId": "ent_sensory", "status": "migrated" },
+    { "domain": "medical", "legacyName": "睑缘炎", "targetId": "dry_eye_blepharitis", "targetParentId": "ent_sensory", "status": "migrated" },
+    { "domain": "medical", "legacyName": "复发性阿弗他溃疡", "targetId": "recurrent_oral_ulcer", "targetParentId": "ent_sensory", "status": "migrated" },
+
+    { "domain": "medical", "legacyName": "骨科术后康复", "targetId": "orthopedic_sports_rehab", "targetParentId": "medical_rehab", "status": "migrated" },
+    { "domain": "medical", "legacyName": "运动损伤康复", "targetId": "orthopedic_sports_rehab", "targetParentId": "medical_rehab", "status": "migrated" },
+    { "domain": "medical", "legacyName": "脑卒中康复", "targetId": "neuro_stroke_rehab", "targetParentId": "medical_rehab", "status": "migrated" },
+    { "domain": "medical", "legacyName": "体质辨识", "targetId": "constitution_identification", "targetParentId": "preventive", "status": "migrated" },
+    { "domain": "medical", "legacyName": "健康评估", "targetId": "constitution_identification", "targetParentId": "preventive", "status": "migrated" },
+    { "domain": "medical", "legacyName": "节气调养咨询", "targetId": "solar_term_conditioning", "targetParentId": "preventive", "status": "migrated" },
+
+    { "domain": "wellness", "legacyId": "full_body_tuina", "legacyName": "全身保健推拿", "targetId": "wellness_tuina", "targetLevel": 1, "searchIntent": "全身推拿", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "shoulder_neck_relaxation", "legacyName": "肩颈放松", "targetId": "wellness_tuina", "targetLevel": 1, "searchIntent": "肩颈放松", "status": "migrated" },
+    { "domain": "wellness", "legacyName": "肩部放松", "targetId": "wellness_tuina", "targetLevel": 1, "searchIntent": "肩颈放松", "status": "migrated" },
+    { "domain": "wellness", "legacyName": "颈部非医疗保健按摩", "targetId": "wellness_tuina", "targetLevel": 1, "searchIntent": "肩颈放松", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "waist_back_relaxation", "legacyName": "腰背放松", "targetId": "wellness_tuina", "targetLevel": 1, "searchIntent": "腰背放松", "status": "migrated" },
+    { "domain": "wellness", "legacyName": "腰部放松", "targetId": "wellness_tuina", "targetLevel": 1, "searchIntent": "腰背放松", "status": "migrated" },
+    { "domain": "wellness", "legacyName": "背部舒缓放松", "targetId": "wellness_tuina", "targetLevel": 1, "searchIntent": "腰背放松", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "limbs_relaxation", "legacyName": "四肢舒缓放松", "targetId": "wellness_tuina", "targetLevel": 1, "searchIntent": "四肢放松", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "mild_moxibustion", "legacyName": "温和灸", "targetId": "wellness_moxibustion", "targetLevel": 1, "searchIntent": "温和灸", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "abdomen_back_moxibustion", "legacyName": "腹背温灸", "targetId": "wellness_moxibustion", "targetLevel": 1, "searchIntent": "腹背温灸", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "solar_term_moxibustion", "legacyName": "节气温养灸", "targetId": "wellness_moxibustion", "targetLevel": 1, "searchIntent": "节气艾灸", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "meridian_manual_care", "legacyName": "循经手法保健", "targetId": "wellness_tuina", "targetLevel": 1, "searchIntent": "循经舒缓", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "back_meridian_relax", "legacyName": "背部经络舒缓", "targetId": "wellness_tuina", "targetLevel": 1, "searchIntent": "开背", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "shoulder_back_guasha", "legacyName": "肩背保健刮痧", "targetId": "wellness_guasha_cupping", "targetLevel": 1, "searchIntent": "刮痧", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "gentle_back_guasha", "legacyName": "背部轻柔刮痧", "targetId": "wellness_guasha_cupping", "targetLevel": 1, "searchIntent": "刮痧", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "back_cupping", "legacyName": "背部保健拔罐", "targetId": "wellness_guasha_cupping", "targetLevel": 1, "searchIntent": "拔罐", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "moving_cupping_relax", "legacyName": "肩背走罐放松", "targetId": "wellness_guasha_cupping", "targetLevel": 1, "searchIntent": "走罐", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "herbal_foot_soak", "legacyName": "足浴", "targetId": "wellness_foot", "targetLevel": 1, "searchIntent": "足浴", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "foot_massage_care", "legacyName": "足部保健按摩", "targetId": "wellness_foot", "targetLevel": 1, "searchIntent": "足底按摩", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "head_relaxation", "legacyName": "头部放松", "targetId": "wellness_head", "targetLevel": 1, "searchIntent": "头部放松", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "head_massage_care", "legacyName": "头部保健按摩", "targetId": "wellness_head", "targetLevel": 1, "searchIntent": "头部按摩", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "herbal_warm_compress", "legacyName": "草本温敷养护", "targetId": "wellness_herbal_care", "targetLevel": 1, "searchIntent": "草本温敷", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "herbal_soothing_bath", "legacyName": "草本舒缓浴养", "targetId": "wellness_herbal_care", "targetLevel": 1, "searchIntent": "草本浴", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "baduanjin", "legacyName": "八段锦", "targetId": "wellness_traditional", "targetLevel": 1, "searchIntent": "八段锦", "status": "migrated" },
+    { "domain": "wellness", "legacyId": "taiji_wellness", "legacyName": "太极养生", "targetId": "wellness_traditional", "targetLevel": 1, "searchIntent": "太极", "status": "migrated" }
+  ],
+  "recordMigrationAudit": {
+    "medicalDoctorSites": [
+      {
+        "doctor_id": "doc-1001",
+        "practice_site_id": "site-1001-jn",
+        "migratedDirectionIds": ["chronic_gastritis", "stomach_discomfort", "fatty_liver", "chronic_hepatitis_b"]
+      },
+      {
+        "doctor_id": "doc-1001",
+        "practice_site_id": "site-1001-wh",
+        "migratedDirectionIds": ["stomach_discomfort", "diarrhea_ibs", "constitution_identification"],
+        "note": "多点执业分院独立维护接诊方向，不继承主院肝胆方向"
+      },
+      {
+        "doctor_id": "doc-1002",
+        "practice_site_id": "site-1002-qy",
+        "migratedDirectionIds": ["chronic_gastritis", "gastroesophageal_reflux", "functional_constipation", "hypertension", "coronary_heart_disease"]
+      },
+      {
+        "doctor_id": "doc-1003",
+        "practice_site_id": "site-1003-jj",
+        "migratedDirectionIds": ["cervical_spondylosis", "lumbar_disc_herniation", "frozen_shoulder", "lumbar_muscle_strain", "stiff_neck_soft_tissue"]
+      },
+      {
+        "doctor_id": "doc-1004",
+        "practice_site_id": "site-1004-qy",
+        "migratedDirectionIds": ["dysmenorrhea", "menstrual_irregularity", "perimenopausal_syndrome", "insomnia"]
+      },
+      {
+        "doctor_id": "doc-1005",
+        "practice_site_id": "site-1005-wh",
+        "migratedDirectionIds": ["chronic_bronchitis", "bronchial_asthma", "allergic_rhinitis", "chronic_pharyngitis"]
+      },
+      {
+        "doctor_id": "doc-1006",
+        "practice_site_id": "site-1006-gx",
+        "migratedDirectionIds": ["type2_diabetes", "hyperuricemia_gout", "hyperlipidemia"]
+      }
+    ],
+    "wellnessProjects": [
+      {
+        "project_id": "wp-2001",
+        "primaryCategoryId": "wellness_tuina",
+        "categoryIds": ["wellness_tuina"],
+        "searchAliases": ["肩颈放松", "肩颈按摩", "肩部放松", "肩颈推拿"],
+        "auditNote": "真实肩颈及上背推拿，主分类 wellness_tuina"
+      },
+      {
+        "project_id": "wp-2002",
+        "primaryCategoryId": "wellness_moxibustion",
+        "categoryIds": ["wellness_moxibustion"],
+        "searchAliases": ["温和灸", "腹背温灸", "背部艾灸"],
+        "auditNote": "仅提供温和艾灸与背部保暖敷理，不提供推拿手法，已从推拿放松移除"
+      },
+      {
+        "project_id": "wp-2003",
+        "primaryCategoryId": "wellness_foot",
+        "categoryIds": ["wellness_foot"],
+        "searchAliases": ["足浴", "泡脚", "草本泡脚", "足底按摩"],
+        "auditNote": "包含温水草本浴足与足底按压"
+      },
+      {
+        "project_id": "wp-2004",
+        "primaryCategoryId": "wellness_tuina",
+        "categoryIds": ["wellness_tuina"],
+        "searchAliases": ["全身推拿", "腰背放松", "腰部放松", "背部放松", "四肢放松"],
+        "auditNote": "全身及腰背四肢柔和推拿，无肩颈专项别名避免误命中肩颈专项检索"
+      },
+      {
+        "project_id": "wp-2005",
+        "primaryCategoryId": "wellness_herbal_care",
+        "categoryIds": ["wellness_herbal_care", "wellness_tuina"],
+        "searchAliases": ["开背", "背部经络", "循经舒缓", "草本温敷", "腰背放松"],
+        "auditNote": "真实组合项目：草本包温敷 + 背部循经轻柔推抚，合法挂载草本养护与推拿放松"
+      },
+      {
+        "project_id": "wp-2006",
+        "primaryCategoryId": "wellness_traditional",
+        "categoryIds": ["wellness_traditional"],
+        "searchAliases": ["八段锦", "八段锦带练", "传统功法"],
+        "auditNote": "传统功法带练，主分类 wellness_traditional"
+      },
+      {
+        "project_id": "wp-2007",
+        "primaryCategoryId": "wellness_foot",
+        "categoryIds": ["wellness_foot"],
+        "searchAliases": ["足底按摩", "小腿放松", "足部按摩"],
+        "auditNote": "仅提供足底与小腿按摩，无浴足泡脚服务，用于正向/反向项目级检索验证"
+      },
+      {
+        "project_id": "wp-2008",
+        "primaryCategoryId": "wellness_guasha_cupping",
+        "categoryIds": ["wellness_guasha_cupping"],
+        "searchAliases": ["背部拔罐", "拔罐放松", "走罐放松"],
+        "auditNote": "仅提供轻柔拔罐/走罐，不含刮痧，用于正向/反向项目级检索验证"
+      }
+    ]
+  }
+}

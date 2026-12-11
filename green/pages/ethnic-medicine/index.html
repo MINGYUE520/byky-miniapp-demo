@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="../../../shared/fonts.css">
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#FFFFFF"/>
+<title>百医可依 · 民族医</title>
+<style>
+:root{
+  /* 继承百医可依居民端设计系统（纯白主画布 + 极浅中性底色 + 松烟青品牌主色 + 浅雾绿承托） */
+  --brand:#1E6049;
+  --brand-dark:#1E3E34;
+  --brand-soft:#EDF4F1;
+  --mist-card:#F5F8F6;
+  --bg:#F6F7F5;
+  --paper:#FFFFFF;
+  --ink:#1F2622;
+  --sub:#5A6861;
+  --muted:#8C9590;
+  --line:rgba(30,62,52,.08);
+  --line-soft:rgba(30,62,52,.05);
+  --shadow-card:0 2px 14px rgba(30,62,52,.04);
+  --font-sans:"Baiyi Sans SC",sans-serif;
+  --font-serif:"Baiyi Serif SC",serif;
+  --safe-top:0px;
+  --safe-bottom:0px;
+  --safe-left:0px;
+  --safe-right:0px;
+  --demo-safe-top:0px;
+  --demo-safe-bottom:0px;
+  --eff-safe-top:max(var(--safe-top),var(--demo-safe-top));
+  --eff-safe-bottom:max(var(--safe-bottom),var(--demo-safe-bottom));
+}
+@supports (padding-top:constant(safe-area-inset-top)){
+  :root{
+    --safe-top:constant(safe-area-inset-top);
+    --safe-bottom:constant(safe-area-inset-bottom);
+    --safe-left:constant(safe-area-inset-left);
+    --safe-right:constant(safe-area-inset-right);
+  }
+}
+@supports (padding-top:env(safe-area-inset-top)){
+  :root{
+    --safe-top:env(safe-area-inset-top,0px);
+    --safe-bottom:env(safe-area-inset-bottom,0px);
+    --safe-left:env(safe-area-inset-left,0px);
+    --safe-right:env(safe-area-inset-right,0px);
+  }
+}
+@media(min-width:760px) and (any-pointer:fine){
+  :root{--demo-safe-top:59px;--demo-safe-bottom:34px}
+}
+*{box-sizing:border-box}
+html{background:#EBEEEB;color:var(--ink);font-family:var(--font-sans);font-size:15px;-webkit-font-smoothing:antialiased}
+body{margin:0}
+@media(max-width:599px){html,body{background:var(--bg)}}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+img{display:block;max-width:100%}
+
+.app{width:100%;max-width:430px;margin:auto;min-height:100dvh;background:var(--bg);position:relative;overflow-x:clip;padding-bottom:calc(28px + var(--eff-safe-bottom))}
+
+/* 1. 小程序顶部导航（纯白通透，与其他二级页一致，无底部 TabBar） */
+.top-nav-wrap{position:sticky;top:0;z-index:20;background:var(--paper);padding-top:var(--eff-safe-top);border-bottom:1px solid var(--line-soft)}
+.top-nav{height:48px;display:grid;grid-template-columns:86px 1fr 86px;align-items:center;padding:0 calc(12px + var(--safe-right)) 0 calc(6px + var(--safe-left))}
+.nav-back{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;color:var(--brand-dark);border-radius:10px}
+.nav-back:active{background:var(--brand-soft)}
+.nav-back svg{width:22px;height:22px}
+.nav-title{text-align:center;font-family:var(--font-serif);font-size:18px;font-weight:700;letter-spacing:.05em;color:var(--brand-dark);white-space:nowrap}
+.nav-right{display:flex;justify-content:flex-end}
+.capsule{height:30px;border:1px solid rgba(30,62,52,.09);border-radius:999px;background:rgba(255,255,255,.92);display:inline-flex;align-items:center;gap:8px;padding:0 10px;color:var(--brand-dark)}
+.capsule svg{width:16px;height:16px}
+.capsule i{height:13px;border-left:1px solid rgba(30,62,52,.12)}
+
+/* 主内容容器 */
+.page-main{padding:12px 12px 0;display:flex;flex-direction:column;gap:12px}
+
+/* 2. 品牌主题区（东方编辑式克制排版，极浅松烟青底 + 极细抽象医学文化线条，120–140px 克制高度） */
+.ethnic-hero{position:relative;overflow:hidden;border-radius:18px;background:#EEF5F1;padding:16px 16px 15px;min-height:126px;display:flex;flex-direction:column;justify-content:center}
+.ethnic-hero-lines{position:absolute;right:-6px;top:0;bottom:0;width:158px;color:var(--brand);opacity:.13;pointer-events:none}
+.ethnic-hero-eyebrow{position:relative;z-index:1;font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--brand);line-height:1.3}
+.ethnic-hero-title{position:relative;z-index:1;margin-top:6px;font-family:var(--font-serif);font-size:22px;font-weight:700;line-height:1.3;letter-spacing:.06em;color:var(--brand-dark)}
+.ethnic-hero-title span{display:block}
+.ethnic-hero-desc{position:relative;z-index:1;margin-top:7px;font-size:12.5px;line-height:1.5;color:#4F6359}
+
+/* 3. 核心模块：探索民族医（纯白主画布 + 3×4 统一文化字标网格） */
+.topic-panel{background:var(--paper);border-radius:18px;padding:18px 14px 16px;box-shadow:var(--shadow-card)}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:14px}
+.panel-head h2{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:.01em;color:#1A231E}
+.panel-head-sub{font-size:12.5px;color:var(--muted);white-space:nowrap}
+
+.topic-grid{--wm-scale:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.topic-card{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:74px;padding:8px;border:0;border-radius:14px;background:var(--mist-card);overflow:hidden;text-align:center;transition:background-color .15s ease,transform .15s ease}
+.topic-card:active{background:#E8F1EC;transform:scale(.985)}
+.topic-wordmark{display:block;width:calc(var(--wm-w,62px) * var(--wm-scale,1));max-width:calc(100% - 12px);height:auto;max-height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.topic-fallback{display:none;font-family:var(--font-serif);font-size:16px;font-weight:700;line-height:1.25;letter-spacing:.04em;color:var(--brand-dark);white-space:nowrap}
+.topic-card.is-fallback .topic-wordmark{display:none}
+.topic-card.is-fallback .topic-fallback{display:inline-block}
+
+/* 第 12 格：展示性状态「持续收录中」（不可点击，轻柔弱化） */
+.topic-coming{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:74px;padding:8px;border-radius:14px;background:#FAFBF9;border:1px dashed rgba(30,62,52,.11);color:var(--muted);user-select:none;cursor:default}
+.topic-coming-dots{display:inline-flex;align-items:center;gap:4px;height:14px}
+.topic-coming-dots i{width:3.5px;height:3.5px;border-radius:50%;background:rgba(30,96,73,.30);display:block}
+.topic-coming-text{font-size:12px;line-height:1.25;color:#8D9792;letter-spacing:.02em;white-space:nowrap}
+
+.topic-footnote{margin-top:13px;text-align:center;font-size:12px;color:var(--muted);line-height:1.4;letter-spacing:.02em}
+
+/* 4. 机构入驻区（独立品牌合作卡，专业可信医疗平台气质） */
+.partner-card{background:var(--brand-soft);border-radius:18px;padding:20px 18px 18px}
+.partner-eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--brand);line-height:1.3}
+.partner-title{margin-top:7px;font-family:var(--font-serif);font-size:20px;font-weight:700;line-height:1.38;letter-spacing:.03em;color:var(--brand-dark)}
+.partner-title span{display:block}
+.partner-desc{margin-top:9px;font-size:13.5px;line-height:1.62;color:#485B52}
+
+.partner-pillars{margin-top:15px;padding:11px 6px;border-radius:12px;background:rgba(255,255,255,.76);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+.partner-pillar{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:500;color:var(--brand-dark);white-space:nowrap;position:relative}
+.partner-pillar + .partner-pillar::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:1px;height:13px;background:rgba(30,62,52,.12)}
+.partner-pillar svg{width:15px;height:15px;color:var(--brand);flex:none}
+
+.partner-cta{margin-top:16px;width:100%;height:44px;border-radius:12px;background:var(--brand);color:#FFFFFF;font-size:15px;font-weight:600;letter-spacing:.03em;display:flex;align-items:center;justify-content:center;gap:6px;transition:background-color .15s ease,transform .15s ease}
+.partner-cta:active{background:var(--brand-dark);transform:scale(.99)}
+.partner-cta svg{width:16px;height:16px}
+
+.page-footer{padding:6px 12px 4px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.5}
+
+/* 超窄屏 320px 适配 */
+@media(max-width:360px){
+  .page-main{padding:10px 10px 0;gap:10px}
+  .ethnic-hero{padding:15px 14px 14px;min-height:120px}
+  .ethnic-hero-title{font-size:20.5px}
+  .ethnic-hero-desc{font-size:12.5px}
+  .topic-panel{padding:15px 11px 14px}
+  .topic-grid{--wm-scale:.84;gap:8px}
+  .topic-card,.topic-coming{height:68px;border-radius:12px}
+  .topic-coming-text{font-size:11px}
+  .partner-card{padding:17px 14px 16px}
+  .partner-title{font-size:18.5px}
+  .partner-desc{font-size:13px}
+  .partner-pillar{font-size:12px;gap:3px}
+  .partner-pillar svg{width:13.5px;height:13.5px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="ic-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
+    <symbol id="ic-mini" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3.3" fill="currentColor"/></symbol>
+    <symbol id="ic-clinic" viewBox="0 0 24 24"><path d="M4 20h16M6 20V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13M10 11h4M12 9v4M10 20v-4h4v4" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.65"/><path d="M8 3.5V7M16 3.5V7M3.5 10h17M9.5 14.5l2 2 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-manage" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.65"/><path d="M8.5 9.5h7M8.5 13h7M8.5 16.5h4.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></symbol>
+    <symbol id="ic-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <!-- 1. 小程序顶部导航 -->
+  <header class="top-nav-wrap">
+    <div class="top-nav">
+      <div>
+        <button class="nav-back" id="btnBack" type="button" aria-label="返回上一页">
+          <svg aria-hidden="true"><use href="#ic-back"/></svg>
+        </button>
+      </div>
+      <h1 class="nav-title">民族医</h1>
+      <div class="nav-right">
+        <div class="capsule" data-proto-capsule="true" aria-label="小程序系统菜单示意">
+          <svg aria-hidden="true"><use href="#ic-dots"/></svg>
+          <i></i>
+          <svg aria-hidden="true"><use href="#ic-mini"/></svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- 2. 民族医品牌主题区 -->
+    <section class="ethnic-hero" aria-labelledby="heroTitle">
+      <svg class="ethnic-hero-lines" viewBox="0 0 160 140" fill="none" aria-hidden="true">
+        <path d="M168 18C128 24 106 54 96 86C88 112 66 130 34 136" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+        <path d="M168 42C136 48 118 72 108 100C102 117 88 130 68 138" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".75"/>
+        <circle cx="122" cy="46" r="24" stroke="currentColor" stroke-width=".95" opacity=".55"/>
+        <circle cx="122" cy="46" r="42" stroke="currentColor" stroke-width=".85" opacity=".32"/>
+      </svg>
+      <p class="ethnic-hero-eyebrow">百医可依 · 民族医专题</p>
+      <h2 class="ethnic-hero-title" id="heroTitle">
+        <span>百医各有源</span>
+        <span>健康共传承</span>
+      </h2>
+      <p class="ethnic-hero-desc">了解不同民族医学，发现身边的民族医医疗服务。</p>
+    </section>
+
+    <!-- 3. 核心模块：探索民族医（3列×4行：11枚文化字标 + 第12格「持续收录中」） -->
+    <section class="topic-panel" aria-labelledby="exploreTitle">
+      <div class="panel-head">
+        <h2 id="exploreTitle">探索民族医</h2>
+        <span class="panel-head-sub">持续收录中</span>
+      </div>
+      <div class="topic-grid" id="topicEthnicGrid"></div>
+      <p class="topic-footnote">更多民族医持续收录中</p>
+    </section>
+
+    <!-- 4. 民族医机构入驻区 -->
+    <section class="partner-card" aria-labelledby="partnerTitle">
+      <p class="partner-eyebrow">民族医机构合作</p>
+      <h2 class="partner-title" id="partnerTitle">
+        <span>让更多居民认识民族医</span>
+        <span>找到您 预约您</span>
+      </h2>
+      <p class="partner-desc">面向依法取得相应资质的民族医医疗机构，提供机构展示、医生排班、预约及到诊管理服务。</p>
+      <div class="partner-pillars" role="list" aria-label="核心服务">
+        <span class="partner-pillar" role="listitem"><svg aria-hidden="true"><use href="#ic-clinic"/></svg>机构展示</span>
+        <span class="partner-pillar" role="listitem"><svg aria-hidden="true"><use href="#ic-calendar"/></svg>预约服务</span>
+        <span class="partner-pillar" role="listitem"><svg aria-hidden="true"><use href="#ic-manage"/></svg>门诊管理</span>
+      </div>
+      <button class="partner-cta" id="btnApplyOnboarding" type="button">
+        <span>申请机构入驻</span>
+        <svg aria-hidden="true"><use href="#ic-arrow-r"/></svg>
+      </button>
+    </section>
+
+    <p class="page-footer">医疗服务由依法执业的医疗机构提供</p>
+  </main>
+</div>
+
+<script src="../../assets/js/ethnic-medicine-data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var store = window.BYKY_ETHNIC_MEDICINE;
+  var params = new URLSearchParams(location.search);
+  var city = params.get('city') || '';
+  if (!city) {
+    try { city = sessionStorage.getItem('byky_selected_city_v1') || '成都'; } catch (e) { city = '成都'; }
+  } else {
+    try { sessionStorage.setItem('byky_selected_city_v1', city); } catch (e) {}
+  }
+
+  var grid = document.getElementById('topicEthnicGrid');
+  var categories = store ? store.getAllCategories() : [];
+
+  var cardsHtml = categories.map(function (c) {
+    var src = store.resolveAssetUrl('../../', c.wordmarkFile);
+    return (
+      '<button class="topic-card" type="button" data-ethnic-id="' + c.id + '" data-value="' + c.categoryName + '" aria-label="' + c.categoryName + '" style="--wm-w:' + c.opticalWidthTopic + 'px">' +
+        '<img class="topic-wordmark" src="' + src + '" width="' + c.wordmarkWidth + '" height="' + c.wordmarkHeight + '" alt="' + c.categoryName + '" decoding="async"/>' +
+        '<span class="topic-fallback" aria-hidden="true">' + c.displayName + '</span>' +
+      '</button>'
+    );
+  }).join('');
+
+  /* 第 12 格：展示性状态（非可点击入口，后续新增民族医自动向后顺延） */
+  var comingHtml =
+    '<div class="topic-coming" role="status" aria-label="持续收录中">' +
+      '<span class="topic-coming-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      '<span class="topic-coming-text">持续收录中</span>' +
+    '</div>';
+
+  grid.innerHTML = cardsHtml + comingHtml;
+
+  grid.querySelectorAll('img.topic-wordmark').forEach(function (img) {
+    var activateFallback = function () {
+      var card = img.closest('.topic-card');
+      if (card) card.classList.add('is-fallback');
+    };
+    img.addEventListener('error', activateFallback, { once: true });
+    if (img.complete && img.naturalWidth === 0) activateFallback();
+  });
+
+  grid.addEventListener('click', function (e) {
+    var btn = e.target.closest('.topic-card[data-ethnic-id]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-ethnic-id');
+    location.href = '../institutions/index.html?ethnic=' + encodeURIComponent(id) + '&city=' + encodeURIComponent(city);
+  });
+
+  document.getElementById('btnApplyOnboarding').addEventListener('click', function () {
+    location.href = '../institution-onboarding/index.html?from=ethnic-topic&city=' + encodeURIComponent(city);
+  });
+
+  document.getElementById('btnBack').addEventListener('click', function () {
+    if (document.referrer && document.referrer.indexOf(location.origin) === 0 && location.protocol !== 'file:') {
+      history.back();
+    } else {
+      location.href = '../../index.html';
+    }
+  });
+})();
+</script>
+<script src="../../assets/js/safe-area-demo.js"></script>
+</body>
+</html>
+

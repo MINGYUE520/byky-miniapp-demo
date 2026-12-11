@@ -1,0 +1,2507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="../shared/fonts.css">
+
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="#E8F3EE" name="theme-color"/>
+<title>百医可依 · 居民端首页</title>
+<style>
+:root{
+  /* 百医可依 V2.4 全站统一松烟青品牌色彩系统 */
+  --brand:#1E6049;
+  --brand-dark:#1E3E34;
+  --brand-soft:#EDF4F1;
+  --brand-tint:#F3F8F6;
+  --accent:#C48248;
+  --accent-ink:#A86830;
+  --accent-soft:#FBF4EC;
+  --bg:#F6F7F5;
+  --paper:#FFFFFF;
+  --surface-soft:#F4F6F5;
+  --celadon-bg:linear-gradient(112deg,#F1F6F3 0%,#E8F1EC 100%);
+  --celadon-soft:#EDF4F1;
+  --celadon-line:rgba(30,96,73,.16);
+  --celadon-accent:#1E6049;
+  --celadon-ink:#183E31;
+  --sage:#EDF4F1;
+  --sage-line:rgba(30,96,73,.16);
+  --sage-ink:#1E6049;
+  --ink:#1F2622;
+  --sub:#5A6861;
+  --muted:#8C9590;
+  --line:rgba(30,62,52,.08);
+  --line-soft:rgba(30,62,52,.05);
+  --font-sans:"Baiyi Sans SC",sans-serif;
+  --font-serif:"Baiyi Serif SC",serif;
+  --radius-xl:20px;
+  --radius-lg:18px;
+  --radius-md:14px;
+  --gap-page:14px;
+  --gap-mod:12px;
+  --shadow-card:0 2px 14px rgba(30,62,52,.045);
+  --shadow-hero:0 4px 18px rgba(30,62,52,.055);
+  /* 全面屏安全区域 Token：真实设备仅取系统 env()，桌面预览通过 --demo-safe-* 默认呈灵动岛且绝不叠加 */
+  --safe-top:0px;
+  --safe-bottom:0px;
+  --safe-left:0px;
+  --safe-right:0px;
+  --demo-safe-top:0px;
+  --demo-safe-bottom:0px;
+  --eff-safe-top:max(var(--safe-top),var(--demo-safe-top));
+  --eff-safe-bottom:max(var(--safe-bottom),var(--demo-safe-bottom));
+}
+@supports (padding-top:constant(safe-area-inset-top)){
+  :root{
+    --safe-top:constant(safe-area-inset-top);
+    --safe-bottom:constant(safe-area-inset-bottom);
+    --safe-left:constant(safe-area-inset-left);
+    --safe-right:constant(safe-area-inset-right);
+  }
+}
+@supports (padding-top:env(safe-area-inset-top)){
+  :root{
+    --safe-top:env(safe-area-inset-top,0px);
+    --safe-bottom:env(safe-area-inset-bottom,0px);
+    --safe-left:env(safe-area-inset-left,0px);
+    --safe-right:env(safe-area-inset-right,0px);
+  }
+}
+/* 桌面精细指针预览首帧默认按 iPhone 灵动岛预留安全区，避免闪烁；真实触屏手机永不命中 */
+@media(min-width:760px) and (any-pointer:fine){
+  :root{--demo-safe-top:59px;--demo-safe-bottom:34px}
+}
+*{box-sizing:border-box}
+html{background:#EBEEEB;color:var(--ink);font-family:var(--font-sans);font-size:15px;-webkit-font-smoothing:antialiased}
+body{margin:0}
+@media(max-width:599px){html,body{background:var(--bg)}}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+button:active{opacity:.82}
+svg{width:24px;height:24px;flex:none;vertical-align:middle}
+img{display:block;max-width:100%;object-fit:cover}
+h1,h2,h3,p{margin:0}
+h2{font-size:19px;font-weight:700;line-height:1.32;letter-spacing:.01em;color:#1A231E}
+h3{font-size:16px;color:var(--ink)}
+small{font-size:12px;color:var(--muted)}
+
+.app{width:100%;max-width:430px;margin:auto;min-height:100dvh;background:var(--bg);padding-bottom:calc(78px + var(--eff-safe-bottom));position:relative;isolation:isolate;overflow-x:clip}
+/* 顶部清透松烟青微雾背景（品牌区至搜索区形成连续空间，自然过渡至 #F6F7F5 页面中性浅灰白） */
+.app::before{content:"";position:absolute;top:0;left:0;right:0;height:calc(var(--eff-safe-top) + 236px);background:linear-gradient(180deg,#E8F3EE 0%,#E8F3EE var(--eff-safe-top),#F1F6F3 calc(var(--eff-safe-top) + 128px),#F6F7F5 100%);pointer-events:none;z-index:0}
+
+/* 全面屏滚动时顶部状态栏安全区衬底 */
+.safe-top-guard{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:var(--eff-safe-top);background:rgba(232,243,238,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:22;pointer-events:none;opacity:0;transition:opacity .18s ease}
+.safe-top-guard.is-scrolled{opacity:1}
+
+/* 1. 顶部品牌区、城市定位与轻盈搜索框 */
+.top{position:relative;z-index:1;padding:calc(12px + var(--eff-safe-top)) calc(var(--gap-page) + var(--safe-right)) 0 calc(var(--gap-page) + var(--safe-left));background:transparent}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px}
+.brand{min-width:0}
+.brand-logo{font-family:var(--font-serif);font-size:28px;font-weight:800;line-height:1.15;letter-spacing:.04em;color:var(--brand-dark);display:inline-flex;align-items:flex-start;white-space:nowrap}
+.brand-reg{font-family:var(--font-sans);font-size:11px;font-weight:500;line-height:1;margin-left:2px;margin-top:2px;color:var(--brand-dark);opacity:.54}
+.brand p{font-size:13px;color:#56635C;font-weight:400;margin-top:4px;white-space:nowrap;letter-spacing:.01em}
+.brand-onboarding{margin-left:7px;padding-left:7px;border-left:1px solid rgba(30,62,52,.2);color:var(--brand);font-size:11px;text-decoration:none}
+.brand-onboarding:hover,.brand-onboarding:focus-visible{text-decoration:underline;text-underline-offset:2px}
+.topright{display:flex;gap:8px;align-items:center;flex:none}
+.city{display:inline-flex;align-items:center;gap:4px;color:var(--brand);background:rgba(255,255,255,.88);border:0;border-radius:999px;padding:0 12px;height:32px;min-height:32px;font-size:14px;font-weight:600;box-shadow:0 2px 8px rgba(30,62,52,.06)}
+.city svg{width:14px;height:14px;color:var(--brand)}
+.capsule{height:32px;border:1px solid rgba(30,62,52,.09);border-radius:999px;background:rgba(255,255,255,.88);display:flex;align-items:center;gap:9px;padding:0 10px;color:var(--brand-dark)}
+.capsule svg{width:17px;height:17px}
+.capsule i{height:14px;border-left:1px solid rgba(30,62,52,.12)}
+.search{display:flex;align-items:center;gap:8px;background:var(--paper);border:0;border-radius:999px;padding:4px 4px 4px 14px;margin-top:12px;height:45px;box-shadow:0 1px 6px rgba(30,62,52,.045)}
+.search svg{width:18px;height:18px;color:var(--muted);flex:none}
+.search input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-size:14.5px;padding:0}
+.search input::placeholder{color:var(--muted);font-size:14px}
+.search button{background:var(--brand);color:#FFFFFF;border-radius:999px;font-weight:600;font-size:14px;padding:0 18px;height:37px;flex:none;letter-spacing:.03em;transition:background-color .15s ease}
+.search button:active{background:var(--brand-dark);opacity:1}
+@media(max-width:414px){.topright{align-self:flex-start}}
+
+/* 主内容区统一模块间距 */
+.main{position:relative;z-index:1;padding:0 var(--gap-page);display:flex;flex-direction:column;gap:var(--gap-mod)}
+.sort-block{position:relative;min-width:0;transition:box-shadow .18s,transform .18s}
+
+/* 2. 首屏核心双宫格（最终定稿：极微差右上大/左下小半圆背景 + 东方衬线大标题 + 去挂号优先白胶囊 + 放大透明人物与清晰可见CSS镜面倒影） */
+.hero-pair{margin:12px 0 0;padding:0;background:transparent;border:0;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.hero-card{position:relative;height:152px;padding:14px 12px 14px;border-radius:15px;border:0;box-shadow:none;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;transition:transform .16s ease,opacity .16s ease}
+.hero-card:active{transform:scale(.988);opacity:.93}
+/* 第1层：清透浅色主体背景 */
+.hero-card.is-tcm{background:#E9F3ED}
+.hero-card.is-wellness{background:#FCF3E8}
+/* 第2层：右上角大圆局部舒展弧面（直径约 190% 卡宽、圆心外移至右上方，仅截大圆柔和浅弧，全屏宽等比例稳定） */
+.hero-card::after{content:"";position:absolute;right:0;top:0;width:190%;height:auto;aspect-ratio:1/1;border-radius:50%;transform:translate(65%,-72%);pointer-events:none;z-index:0}
+.hero-card.is-tcm::after{background:#E3EFE8}
+.hero-card.is-wellness::after{background:#F9EFE3}
+/* 第3层：左下角大圆局部轻量弧面（直径约 108% 卡宽、圆心外移至左下方，可见面积严格小于右上角） */
+.hero-card::before{content:"";position:absolute;left:0;bottom:0;width:108%;height:auto;aspect-ratio:1/1;border-radius:50%;transform:translate(-57%,75%);pointer-events:none;z-index:1}
+.hero-card.is-tcm::before{background:#E5F0E9}
+.hero-card.is-wellness::before{background:#FAF0E5}
+/* 第6层：标题、副文案、行动按钮 */
+.hero-copy{position:relative;z-index:4;display:flex;flex-direction:column;align-items:flex-start;width:100%;height:100%;min-width:0}
+.hero-title-row{display:flex;align-items:center;gap:5px;max-width:100%;min-width:0;flex-wrap:nowrap}
+.hero-title{font-family:var(--font-serif);font-size:20.5px;font-weight:700;line-height:1.22;letter-spacing:.01em;white-space:nowrap}
+.hero-card.is-tcm .hero-title{color:#205640}
+.hero-card.is-wellness .hero-title{color:#87562E}
+.hero-badge-nonmed{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:10px;font-weight:500;color:#9A683B;background:rgba(196,130,72,.13);padding:1.5px 5px;border-radius:4px;line-height:1.2;white-space:nowrap;flex:none}
+.hero-sub{margin-top:4px;font-family:var(--font-sans);font-size:12px;font-weight:400;line-height:1.35;white-space:nowrap}
+.hero-card.is-tcm .hero-sub{color:#46695B}
+.hero-card.is-wellness .hero-sub{color:#8A6849}
+/* 行动按钮：左卡「去挂号 →」为视觉第一焦点，右卡「约项目」无箭头克制对齐 */
+.hero-action{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:31px;border-radius:999px;border:0;box-shadow:none;font-family:var(--font-sans);line-height:1;white-space:nowrap;letter-spacing:.01em}
+.hero-action svg{width:13px;height:13px;flex:none}
+.hero-card.is-tcm .hero-action{background:#FFFFFF;color:#1C543D;padding:0 11px 0 12px;font-size:13.5px;font-weight:700}
+.hero-card.is-wellness .hero-action{background:rgba(255,255,255,.92);color:#8C5B30;padding:0 12px;font-size:13px;font-weight:500}
+/* 第4-5层：放大透明人物插画（底层清晰可见独立 CSS 镜面倒影，统一底部镜面基线） */
+.hero-art-stage{position:absolute;z-index:2;width:var(--art-w);height:var(--art-h);pointer-events:none;user-select:none}
+.hero-art-stage.is-tcm-stage{--art-w:78px;--art-h:76.5px;right:4px;bottom:20px}
+.hero-art-stage.is-well-stage{--art-w:88px;--art-h:80px;right:2px;bottom:19px}
+.hero-art-main{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:contain;opacity:1;filter:none;box-shadow:none;background:transparent}
+.hero-art-reflect-wrap{position:absolute;left:0;top:calc(100% - 1px);z-index:1;width:100%;height:30%;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,1) 0%,rgba(0,0,0,.52) 44%,rgba(0,0,0,0) 94%);mask-image:linear-gradient(to bottom,rgba(0,0,0,1) 0%,rgba(0,0,0,.52) 44%,rgba(0,0,0,0) 94%)}
+.hero-art-stage.is-well-stage .hero-art-reflect-wrap{top:calc(100% - 2.5px)}
+.hero-art-reflect{display:block;width:100%;height:var(--art-h);object-fit:contain;transform:scaleY(-1);opacity:.38;filter:blur(.3px);pointer-events:none}
+
+@media(min-width:414px){
+  .hero-pair{gap:12px}
+  .hero-card{height:154px;padding:15px 14px 15px}
+  .hero-title{font-size:21.5px}
+  .hero-sub{font-size:12.5px}
+  .hero-action{height:32px}
+  .hero-card.is-tcm .hero-action{font-size:14px;padding:0 12px 0 13px}
+  .hero-card.is-wellness .hero-action{font-size:13.5px;padding:0 13px}
+  .hero-art-stage.is-tcm-stage{--art-w:84px;--art-h:82.5px;right:6px;bottom:20px}
+  .hero-art-stage.is-well-stage{--art-w:95px;--art-h:86px;right:3px;bottom:19px}
+}
+@media(max-width:380px){
+  .search{gap:6px;padding:4px 4px 4px 12px}
+  .search input,.search input::placeholder{font-size:13.5px}
+  .search button{padding:0 15px}
+}
+@media(max-width:376px){
+  .hero-card{height:148px;padding:14px 11px 13px}
+  .hero-title{font-size:19.5px}
+  .hero-sub{font-size:11.5px}
+  .hero-action{height:30px}
+  .hero-card.is-tcm .hero-action{padding:0 10px 0 11px;font-size:13px}
+  .hero-card.is-wellness .hero-action{padding:0 11px;font-size:12.5px}
+  .hero-art-stage.is-tcm-stage{--art-w:75px;--art-h:73.5px;right:3px;bottom:19px}
+  .hero-art-stage.is-well-stage{--art-w:84px;--art-h:76px;right:1px;bottom:18px}
+}
+
+/* 一级内容容器统一规范（纯白无边框 + 柔和微投影） */
+.section{background:var(--paper);border:0;box-shadow:var(--shadow-card);border-radius:var(--radius-lg);padding:16px 14px;min-width:0}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.section-hint{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.more{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:2px;white-space:nowrap;min-height:28px}
+.more svg{width:15px;height:15px}
+
+/* 3. 热门机构（左图右文基础信息 + 出诊预约通栏 + 卡片底部分页指示器） */
+.clinic-module{margin:10px 0;padding:0;background:transparent;border:0;box-shadow:none;min-width:0}
+.clinic-module .heading{margin-bottom:12px;padding:0 1px}
+.clinic-shell{position:relative;background:var(--paper);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden}
+.clinic-track{display:flex;align-items:stretch;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:100%;margin:0;padding:0}
+.clinic-track::-webkit-scrollbar{display:none}
+body.is-sorting .clinic-track{overflow-x:hidden;touch-action:none}
+.clinic-card{flex:0 0 100%;width:100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding:12px 12px 0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.clinic-shell.is-single .clinic-card{padding-bottom:12px}
+/* 第一层：左图右文机构基础信息区（整块可点击进入机构详情） */
+.clinic-card-main{display:flex;flex-direction:row;align-items:stretch;gap:11px;width:100%;min-width:0;flex:1;text-align:left;padding:0}
+.clinic-cover{position:relative;flex:0 0 34%;width:34%;min-width:96px;max-width:126px;min-height:98px;border-radius:10px;overflow:hidden;background:linear-gradient(150deg,#EEF5F1 0%,#E3EEE8 100%);display:flex;align-items:center;justify-content:center;align-self:stretch}
+.clinic-cover-photo{width:100%;height:100%;object-fit:cover;object-position:center}
+.clinic-cover-logo{width:44px;height:44px;border-radius:9px;object-fit:contain}
+.clinic-cover-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:14px 6px 6px;background:linear-gradient(180deg,rgba(30,62,52,0) 0%,rgba(30,62,52,.46) 100%);pointer-events:none}
+.clinic-verified{display:inline-flex;align-items:center;gap:2px;padding:2px 5.5px;border-radius:5px;background:rgba(255,255,255,.94);color:var(--brand);font-size:10.5px;font-weight:600;line-height:1.22;white-space:nowrap}
+.clinic-verified svg{width:10.5px;height:10.5px;color:var(--brand);flex:none}
+.clinic-distance{margin-left:auto;padding:2px 5.5px;border-radius:5px;background:rgba(30,62,52,.64);color:#FFFFFF;font-size:10.5px;font-weight:500;line-height:1.22;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 右侧紧凑四行信息：机构名称 -> 地址 -> 营业时间 -> 接诊方向标签 */
+.clinic-info-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:1px 0}
+.clinic-name-row{display:flex;align-items:center;gap:6px;min-width:0}
+.clinic-card-name{font-size:15.5px;font-weight:600;line-height:1.3;color:var(--ink);width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.clinic-card-name:not(:only-child){flex:1;min-width:0;width:auto;display:block;white-space:nowrap;text-overflow:ellipsis}
+.clinic-type{flex:none;padding:2px 5px;border-radius:4px;background:var(--brand-soft);color:var(--brand);font-size:10px;font-weight:600;line-height:12px;white-space:nowrap}
+.clinic-type.is-demo{margin-block:-2px;padding:2px 7px;border-radius:4px;background:#EEF3EF;color:#456B59;font-family:var(--font-sans);font-size:12px;font-weight:400;line-height:1.4}
+.clinic-meta-row{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:400;line-height:1.35;color:var(--sub);min-width:0;width:100%}
+.clinic-meta-row svg{width:12.5px;height:12.5px;color:var(--muted);flex:none}
+.clinic-meta-text{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clinic-hours-text{font-variant-numeric:tabular-nums}
+.clinic-hours-text.is-rest{color:var(--muted)}
+.clinic-tier-dirs{display:flex;align-items:center;flex-wrap:nowrap;gap:5px;width:100%;min-width:0;overflow:hidden;margin-top:1px}
+.clinic-dir-tag{display:inline-flex;align-items:center;height:22px;padding:0 6.5px;border-radius:5px;background:var(--brand-soft);color:var(--brand);font-size:11.5px;font-weight:500;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto;max-width:100%}
+/* 第二层：极浅雾绿色出诊预约通栏（头像组+真实出诊人数+预约主按钮同一水平线垂直居中） */
+.clinic-duty-bar{margin-top:9px;height:42px;min-height:42px;padding:0 8px 0 10px;border-radius:10px;background:#F3F7F4;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;overflow:hidden}
+.clinic-duty-left{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;overflow:hidden}
+.doc-avatar-group{display:inline-flex;align-items:center;flex:0 0 auto}
+.doc-avatar{width:24px;height:24px;border-radius:50%;overflow:hidden;border:1.5px solid #FFFFFF;box-shadow:0 0 0 .5px rgba(30,62,52,.08);background:#E5EFEA;color:#6E8479;display:grid;place-items:center;flex:none;position:relative}
+.doc-avatar + .doc-avatar{margin-left:-7.5px}
+.doc-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.doc-avatar svg{width:14px;height:14px}
+.doc-avatar-ellipsis{display:inline-flex;align-items:center;justify-content:center;margin-left:3px;font-size:13px;font-weight:700;line-height:1;color:var(--muted);flex:none;user-select:none}
+.clinic-doc-text{font-size:12px;font-weight:500;line-height:1.3;color:#3A5045;white-space:nowrap;flex:0 0 auto}
+.clinic-doc-text.is-empty{color:var(--sub);font-weight:400}
+.clinic-doc-text.is-warn{color:#8A6B4C;font-weight:400}
+.clinic-duty-tag{display:inline-flex;align-items:center;height:18px;padding:0 5px;border-radius:4px;background:rgba(196,130,72,.14);color:var(--accent-ink);font-size:10.5px;font-weight:600;line-height:1;white-space:nowrap;flex:0 0 auto}
+.clinic-btn-book{flex:none;height:30px;padding:0 11px 0 13px;border-radius:999px;background:var(--brand);border:0;color:#FFFFFF;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:1.5px;white-space:nowrap;letter-spacing:.01em;transition:background-color .15s ease}
+.clinic-btn-book:active{background:var(--brand-dark);opacity:1}
+.clinic-btn-book svg{width:13px;height:13px;flex:none}
+.clinic-btn-book.is-secondary{background:#FFFFFF;color:var(--brand);border:1px solid rgba(30,96,73,.28);padding:0 9.5px 0 11px}
+.clinic-btn-book.is-secondary:active{background:var(--brand-soft)}
+.clinic-btn-book.is-muted{background:#E5ECE8;color:#73837B;border:0;padding:0 11px;cursor:default;pointer-events:none}
+/* 第三层：独立位于白色卡片内部底部的居中轮播分页指示器 */
+.clinic-dots{position:static;transform:none;margin:0;padding:8px 0 10px;display:flex;justify-content:center;align-items:center;gap:6px}
+.clinic-dot{width:6px;height:6px;padding:0;border-radius:999px;background:rgba(30,96,73,.18);transition:width .24s ease,background-color .24s ease;flex:none}
+.clinic-dot.is-active{width:16px;height:6px;background:var(--brand)}
+.clinic-state{text-align:center;padding:18px 12px;font-size:13px;color:var(--sub);line-height:1.6}
+@media(min-width:410px){
+  .clinic-card-name{font-size:16px}
+  .clinic-dir-tag{font-size:12px;padding:0 7.5px}
+  .clinic-btn-book{height:31px}
+}
+/* 机构详情弹层内联系与接诊方向展示样式 */
+.sheet-clinic-row{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.6;color:var(--sub);margin:8px 0}
+.sheet-clinic-key{flex:none;width:76px;color:var(--muted);font-size:12.5px}
+.sheet-clinic-val{flex:1;min-width:0;color:var(--ink)}
+.sheet-tel-link{display:inline-flex;align-items:center;gap:5px;color:var(--brand);font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums}
+.sheet-tel-link svg{width:14px;height:14px;flex:none}
+.sheet-dir-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.sheet-dir-chip{display:inline-flex;align-items:center;padding:3px 8px;border-radius:5px;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:500;line-height:1.3}
+.sheet .action-secondary{display:block;width:100%;background:#FFFFFF;color:var(--brand);border:1px solid rgba(30,96,73,.28);padding:11px;border-radius:12px;margin-top:10px;font-weight:600;text-align:center}
+
+/* 4. 民族医（严格 4×2 网格，八大民族医统一文化字标组件：浅雾绿宣纸底 + 居中无损透明 WebP 艺术字 + 光学尺寸微调 + 失败纯文字回退） */
+.ethnic-grid{--wm-scale:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow:visible;margin:0;padding:0}
+.ethnic-card{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:58px;padding:6px;border:0;border-radius:12px;overflow:hidden;background:#F5F8F6;box-shadow:none;text-align:center;transition:background-color .15s ease,transform .15s ease}
+.ethnic-card:active{background:#EAF2EE;transform:scale(.985);opacity:1}
+.ethnic-wordmark{display:block;width:calc(var(--wm-w,50px) * var(--wm-scale,1));max-width:calc(100% - 8px);height:auto;max-height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.ethnic-fallback{display:none;font-family:var(--font-serif);font-size:14.5px;font-weight:700;line-height:1.25;letter-spacing:.03em;color:#1E3E34;white-space:nowrap}
+.ethnic-card.is-fallback .ethnic-wordmark{display:none}
+.ethnic-card.is-fallback .ethnic-fallback{display:inline-block}
+@media(max-width:376px){
+  .ethnic-card{height:56px;padding:5px}
+}
+
+/* 5. 健康自测（全页唯一 2.5D 轻彩层级，免责上移精简，底部收紧无横线） */
+.selftest-card{padding:16px 14px 16px}
+.selftest-card .heading{margin-bottom:0}
+.selftest-note{font-size:11.5px;color:#8C9590;font-weight:400;white-space:nowrap}
+.selftest-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px;align-items:start}
+.selftest-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;min-width:0;padding:2px 0 0}
+.selftest-icon-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}
+.selftest-icon-img{width:44px;height:44px;object-fit:contain;display:block;flex:none}
+.selftest-std-badge{position:absolute;top:-4px;right:-12px;z-index:2;background:linear-gradient(135deg,#D08D4F,#B56E31);color:#FFFFFF;font-size:10.5px;font-weight:600;line-height:1.15;padding:1.5px 5.5px;border-radius:999px 999px 999px 2px;box-shadow:0 2px 5px rgba(181,110,49,.26);white-space:nowrap;pointer-events:none}
+.selftest-title{margin-top:7px;font-size:14px;font-weight:600;line-height:1.28;color:#1F2622;white-space:nowrap}
+.selftest-sub{margin-top:2px;font-size:12px;line-height:1.25;color:#8C9590;white-space:nowrap}
+
+/* 6. 节气养生（无框水墨画卷 + 无硬框柔雾好习惯卡 + 东方极简细线双色图标） */
+.season-main{position:relative;width:100%;aspect-ratio:3/1;min-height:118px;display:flex;align-items:center;text-align:left;background:var(--season-bg,linear-gradient(108deg,#F1F6F3 0%,#EBF2EE 52%,#E3EEE8 100%));border:0;border-radius:14px;overflow:hidden;padding:14px 16px;color:var(--brand-dark)}
+.season-bg{position:absolute;top:0;right:0;width:54%;height:100%;object-fit:cover;object-position:right center;pointer-events:none;user-select:none;-webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.65) 28%,#000 58%);mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.65) 28%,#000 58%)}
+.season-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:56%;max-width:65%}
+.season-title-row{display:flex;align-items:center;gap:8px}
+.season-main h3{font-family:var(--font-serif);font-size:26px;line-height:1.15;font-weight:700;letter-spacing:.04em;color:var(--season-title,#1E3E34)}
+.season-seal{display:inline-flex;align-items:center;justify-content:center;background:#B45D47;color:#FFFFFF;font-family:var(--font-serif);font-size:10.5px;line-height:1.1;letter-spacing:.08em;font-weight:500;writing-mode:vertical-rl;text-orientation:upright;border-radius:4px;padding:4px 2.5px;flex:none;pointer-events:none;user-select:none}
+.season-main p{font-size:14.5px;line-height:1.4;letter-spacing:.03em;margin-top:7px;color:#3E554B;white-space:nowrap}
+.season-main .go{display:inline-flex;align-items:center;gap:2px;font-size:13.5px;line-height:1.3;margin-top:6px;color:var(--brand);font-weight:600}
+.season-main .go svg{width:14px;height:14px}
+.habit-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 10px;font-size:15.5px;color:var(--ink)}
+.habit-heading > span{font-size:15.5px;font-weight:700;color:#1A231E;white-space:nowrap}
+.habit-pill{display:inline-flex;align-items:center;gap:2px;padding:4px 9px 4px 11px;border-radius:999px;font-size:12.5px;font-weight:600;line-height:1.25;min-height:28px;white-space:nowrap;border:1px solid rgba(30,96,73,.14);background:#F3F7F5;color:var(--brand);transition:background-color .22s ease,color .22s ease,border-color .22s ease}
+.habit-pill svg{width:14px;height:14px;flex:none}
+.habit-pill[data-state=progress]{background:var(--brand-soft);border-color:rgba(30,96,73,.22);color:var(--brand)}
+.habit-pill[data-state=full]{background:var(--accent-soft);border-color:rgba(196,130,72,.30);color:var(--accent-ink)}
+.habits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.habit{position:relative;overflow:hidden;background:#F5F7F6;color:var(--ink);border:1px solid transparent;border-radius:12px;padding:12px 6px 11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:94px;text-align:center;--habit-stroke:#4A5D54;--habit-tint:rgba(30,96,73,.12);transition:background-color .22s ease,border-color .22s ease,color .22s ease}
+.habit:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,246,232,0) 18%,rgba(196,130,72,.28) 50%,rgba(255,246,232,0) 82%);transform:translateX(-125%);pointer-events:none;opacity:0}
+.habit-icon{width:28px;height:28px;display:block;margin-bottom:3px;flex:none;transition:transform .22s ease;pointer-events:none}
+.habit-title{font-size:14.5px;font-weight:700;line-height:1.25;color:#1F2622;white-space:nowrap;transition:color .2s ease}
+.habit-desc{font-size:12px;line-height:1.25;color:var(--muted);white-space:nowrap;transition:color .2s ease}
+.habit-badge{position:absolute;right:6px;top:6px;width:15px;height:15px;border-radius:50%;border:1.4px solid rgba(30,62,52,.18);background:rgba(255,255,255,.85);display:grid;place-items:center;pointer-events:none;transition:background-color .2s ease,border-color .2s ease,transform .2s ease}
+.habit-badge svg{width:9.5px;height:9.5px;color:#FFFFFF;opacity:0;transform:scale(.45);transition:opacity .18s ease,transform .2s cubic-bezier(.22,1,.36,1)}
+.habit[aria-pressed=true]{background:#EAF4EF;border-color:rgba(30,96,73,.22);color:#183E31;--habit-stroke:#1E6049;--habit-tint:rgba(196,130,72,.22)}
+.habit[aria-pressed=true] .habit-icon{transform:scale(1.04)}
+.habit[aria-pressed=true] .habit-title{color:#183E31}
+.habit[aria-pressed=true] .habit-desc{color:#4A6A5D}
+.habit[aria-pressed=true] .habit-badge{background:var(--brand);border-color:var(--brand)}
+.habit[aria-pressed=true] .habit-badge svg{opacity:1;transform:scale(1)}
+.habit.is-pop{animation:habitPop 240ms cubic-bezier(.22,1,.36,1)}
+.habit.is-pop .habit-badge{animation:badgePop 240ms cubic-bezier(.22,1,.36,1)}
+.habit.is-celebrate{animation:habitWave 420ms cubic-bezier(.22,1,.36,1) var(--wave-delay,0ms)}
+.habit.is-celebrate:after{animation:habitShimmer 620ms ease-out var(--wave-delay,0ms)}
+@keyframes habitPop{0%{transform:scale(1)}32%{transform:scale(.95)}68%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes badgePop{0%{transform:scale(.62)}62%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes habitWave{0%{transform:scale(1) translateY(0)}42%{transform:scale(1.04) translateY(-2px)}100%{transform:scale(1) translateY(0)}}
+@keyframes habitShimmer{0%{opacity:0;transform:translateX(-125%)}22%{opacity:1}80%{opacity:.95}100%{opacity:0;transform:translateX(125%)}}
+.habit-guide{margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--muted);text-align:center}
+.habit-fortune-wrap{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;transition:grid-template-rows .28s ease,opacity .24s ease,margin-top .28s ease}
+.habit-fortune-wrap.is-open{grid-template-rows:1fr;opacity:1;margin-top:10px}
+.habit-fortune-inner{overflow:hidden}
+.habit-fortune{background:#FBF7F0;border:1px solid rgba(196,130,72,.22);border-radius:12px;padding:10px 11px;display:flex;align-items:center;gap:8px}
+.habit-fortune-ico{width:18px;height:18px;color:var(--accent);flex:none;display:block}
+.habit-fortune-text{flex:1;min-width:0;font-size:12.5px;line-height:1.5;color:#6E4722;font-weight:500}
+.habit-fortune-next{flex:none;padding:4px 10px;border-radius:999px;background:#FFFFFF;border:1px solid rgba(196,130,72,.30);color:var(--accent-ink);font-size:12px;font-weight:600;line-height:1.25;min-height:28px;white-space:nowrap;transition:background-color .15s ease}
+.habit-fortune-next:hover{background:var(--accent-soft)}
+
+/* 7. 医史剧场及健康科普（零黑底，清爽松烟青切换态） */
+.video-tabs{display:flex;gap:18px;align-items:center;min-width:0}
+.video-tabs button{font-size:15.5px;font-weight:500;color:var(--muted);position:relative;min-height:32px;white-space:nowrap;padding-bottom:3px}
+.video-tabs button[aria-selected=true]{font-size:19px;font-weight:700;color:#1A231E}
+.video-tabs button[aria-selected=true]:after{position:absolute;content:"";height:2.5px;left:0;right:0;bottom:0;background:var(--brand);border-radius:3px}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.video-card{display:flex;flex-direction:column;min-width:0}
+.video-open{display:flex;flex-direction:column;text-align:left;width:100%;min-width:0;flex:1}
+.cover{position:relative;width:100%;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#EDF3F0;display:flex;align-items:center;justify-content:center}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.play-badge{position:absolute;top:8px;right:8px;z-index:2;display:grid;place-items:center;background:rgba(30,62,52,.44);border:1px solid rgba(255,255,255,.55);width:24px;height:24px;border-radius:50%;color:#fff;backdrop-filter:blur(4px)}
+.play-badge svg{width:10px;height:10px;margin-left:1px}
+.duration-badge{position:absolute;right:7px;bottom:7px;z-index:2;padding:2px 6px;border-radius:6px;background:rgba(30,62,52,.58);color:#fff;font-size:10.5px;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.video-title{font-size:14.5px;line-height:1.44;margin-top:8px;font-weight:600;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px}
+.video-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding-top:2px}
+.publisher{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.pub-avatar{width:24px;height:24px;border-radius:50%;overflow:hidden;border:1px solid var(--line);background:#F3F7F5;flex:none;display:grid;place-items:center}
+.pub-avatar img{width:100%;height:100%;object-fit:cover}
+.pub-avatar.is-clinic img{object-fit:contain;background:#F3F7F5}
+.pub-meta{display:flex;flex-direction:column;min-width:0;gap:1px}
+.pub-name{font-size:12px;line-height:1.25;color:var(--sub);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pub-time{font-size:11px;line-height:1.2;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.like-btn{display:inline-flex;align-items:center;gap:3px;min-height:28px;padding:0 2px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;flex:none;transition:color .15s}
+.like-btn svg{width:15px;height:15px}
+.like-btn[aria-pressed=true]{color:#C45842}
+.like-btn[aria-pressed=true] path{fill:#C45842;stroke:#C45842}
+.science{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.science-card{background:#F4F8F6;border-radius:12px;padding:13px 11px 11px;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;min-width:0}
+.science-open{text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%}
+.science-open svg{color:var(--brand);width:26px;height:26px}
+.science-open strong{font-size:14.5px;line-height:1.44;font-weight:600;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 8. 文化资讯 */
+.article{display:flex;width:100%;gap:12px;align-items:center;text-align:left;padding:11px 0;border-top:1px solid var(--line-soft)}
+.article:first-of-type{border-top:0;padding-top:0}
+.article:last-child{padding-bottom:0}
+.article-img{width:82px;height:56px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:10px;color:var(--accent-ink);background:linear-gradient(135deg,#FBF3E7,#FFFBF5);font-family:var(--font-serif);font-weight:700;font-size:18px;position:relative;overflow:hidden}
+.article-img:after{content:"";position:absolute;width:54px;height:72px;right:-24px;top:10px;border:1px solid rgba(196,130,72,.35);border-radius:50%;opacity:.55}
+.article-img.is-sage{background:linear-gradient(135deg,#E9F4EF,#F6FBF9);color:var(--brand-dark)}
+.article-img.is-sage:after{border-color:rgba(30,96,73,.28)}
+.article strong{display:block;font-size:15px;font-weight:600;line-height:1.46;color:var(--ink)}
+.article small{display:block;font-size:12px;margin-top:4px;color:var(--muted)}
+.footer-note{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--muted);line-height:1.7;padding:12px 12px 6px}
+
+/* 9. 底部导航与弹层（选中态统一松烟青 #1E6049，字号 12px / 图标 23px） */
+.nav{position:fixed;z-index:18;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:grid;grid-template-columns:repeat(3,1fr);padding:8px var(--safe-right) calc(8px + var(--eff-safe-bottom)) var(--safe-left);background:var(--paper);border-top:1px solid rgba(30,62,52,.06);box-shadow:0 -2px 12px rgba(30,62,52,.04)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--muted);min-height:46px;justify-content:center}
+.nav svg{width:23px;height:23px}
+.nav .active{color:#1E6049;font-weight:650}
+
+.overlay{position:fixed;inset:0;background:rgba(30,62,52,.34);z-index:40;display:flex;justify-content:center;align-items:flex-end}
+.overlay[hidden],[hidden]{display:none!important}
+.sheet{width:100%;max-width:430px;max-height:80dvh;overflow:auto;background:var(--paper);border-radius:20px 20px 0 0;padding:18px calc(18px + var(--safe-right)) calc(20px + var(--eff-safe-bottom)) calc(18px + var(--safe-left));box-shadow:0 -4px 20px rgba(30,62,52,.12)}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.close{width:36px;height:36px;border-radius:50%;background:#F3F6F4;color:var(--ink);display:grid;place-items:center}
+.close svg{width:18px;height:18px}
+.sheet p{font-size:14px;line-height:1.72;color:var(--sub);margin:8px 0}
+.sheet .options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.option{background:#F4F6F5;border-radius:10px;min-height:44px;padding:10px;text-align:left;font-size:14px;color:var(--ink)}
+.option.selected{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.sheet .action{display:block;width:100%;background:var(--brand);color:#fff;padding:12px;border-radius:12px;margin-top:15px;font-weight:600}
+.sheet .listbtn{width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line-soft);font-size:14px;color:var(--ink);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sheet .listbtn svg{width:15px;height:15px;color:var(--muted)}
+.sheet .muted{font-size:12px;color:var(--muted)}
+.sheet .season-option{text-align:center}
+.sheet .pill{display:inline-block;background:var(--brand-soft);padding:4px 9px;border-radius:999px;color:var(--brand);font-size:12px;font-weight:600}
+.toast{position:fixed;bottom:calc(83px + var(--eff-safe-bottom));left:50%;transform:translateX(-50%);max-width:90%;white-space:nowrap;background:rgba(30,62,52,.94);color:#fff;border-radius:999px;padding:10px 16px;z-index:50;font-size:13px;box-shadow:0 4px 16px rgba(30,62,52,.18)}
+
+/* =========================================================
+   会议演示工具（独立于正式居民端页面，对齐松烟青视觉）
+   ========================================================= */
+.demo-panel{display:none}
+.sort-bar{display:none}
+@media(min-width:760px){
+  .app{box-shadow:0 8px 44px rgba(30,62,52,.10)}
+  .demo-panel{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    position:fixed;
+    top:20px;
+    right:20px;
+    width:244px;
+    max-height:calc(100dvh - 40px);
+    overflow-y:auto;
+    background:#ffffff;
+    border:1px solid rgba(30,62,52,.10);
+    border-radius:16px;
+    padding:16px 15px;
+    box-shadow:0 10px 30px rgba(30,62,52,.08);
+    z-index:25;
+    color:var(--ink);
+  }
+}
+body.layout-edit-url .demo-panel{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  position:sticky;
+  top:0;
+  width:100%;
+  max-width:430px;
+  margin:0 auto;
+  background:#ffffff;
+  border-bottom:1px solid rgba(30,62,52,.10);
+  padding:calc(11px + var(--eff-safe-top)) 12px 11px;
+  box-shadow:0 4px 16px rgba(30,62,52,.08);
+  z-index:28;
+}
+@media(min-width:760px){
+  body.layout-edit-url .demo-panel{
+    position:fixed;
+    top:20px;
+    right:20px;
+    width:244px;
+    margin:0;
+    border:1px solid rgba(30,62,52,.10);
+    border-radius:16px;
+    padding:16px 15px;
+  }
+}
+.demo-panel h2{font-size:15px;font-weight:700;color:var(--brand-dark);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.demo-status{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#F1F4F2;color:var(--sub)}
+body.is-sorting .demo-status{background:var(--brand-soft);color:var(--brand)}
+.demo-desc{font-size:11.5px;line-height:1.55;color:var(--sub)}
+.demo-actions{display:grid;grid-template-columns:1fr;gap:7px}
+body.layout-edit-url .demo-actions{grid-template-columns:repeat(2,1fr)}
+body.layout-edit-url .demo-btn.primary,body.layout-edit-url .demo-btn.accent{grid-column:1/-1}
+@media(min-width:760px){body.layout-edit-url .demo-actions{grid-template-columns:1fr}}
+.demo-btn{min-height:36px;padding:7px 11px;border-radius:10px;font-size:12.5px;font-weight:600;text-align:center;border:1px solid rgba(30,62,52,.12);background:#F7F9F8;color:var(--brand-dark);transition:background .15s,border-color .15s}
+.demo-btn:hover{background:#EDF4F1}
+.demo-btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.demo-btn.primary:hover{background:var(--brand-dark)}
+.demo-btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.demo-order-list{margin:2px 0 0;padding:8px 10px;border-radius:10px;background:#F6F8F7;border:1px solid rgba(30,62,52,.07);font-size:11.5px;line-height:1.65;color:var(--sub);list-style:none}
+.demo-order-list li{display:flex;gap:6px;align-items:baseline}
+.demo-order-list b{color:var(--brand);font-variant-numeric:tabular-nums;width:14px;flex:none}
+body.layout-edit-url .demo-order-list{display:none}
+@media(min-width:760px){body.layout-edit-url .demo-order-list{display:block}}
+
+body.is-sorting .sort-block{
+  outline:1.5px dashed rgba(30,96,73,.42);
+  outline-offset:2px;
+  border-radius:var(--radius-lg);
+  padding-top:38px;
+  background:#ffffff;
+}
+body.is-sorting .sort-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:32px;
+  padding:0 8px 0 10px;
+  background:linear-gradient(90deg,#EAF3EE 0%,#F4F8F6 100%);
+  border-bottom:1px solid rgba(30,96,73,.14);
+  border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+  z-index:12;
+  user-select:none;
+  touch-action:none;
+}
+.sort-title{display:flex;align-items:center;gap:5px;min-width:0;font-size:11.5px;font-weight:650;color:var(--brand-dark)}
+.sort-idx{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--brand);color:#fff;font-size:10.5px;font-weight:700;flex:none}
+.sort-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sort-ctrls{display:flex;align-items:center;gap:4px;flex:none}
+.sort-step{width:24px;height:22px;border-radius:6px;background:#fff;border:1px solid rgba(30,96,73,.18);color:var(--brand-dark);font-size:12px;font-weight:700;display:grid;place-items:center;line-height:1}
+.sort-step:disabled{opacity:.35;cursor:not-allowed}
+.sort-handle{height:22px;padding:0 8px;border-radius:6px;background:var(--brand);color:#fff;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:3px;cursor:grab;touch-action:none}
+.sort-handle:active{cursor:grabbing}
+.sort-placeholder{
+  border:2px dashed var(--brand);
+  border-radius:var(--radius-lg);
+  background:rgba(30,96,73,.07);
+  display:grid;
+  place-items:center;
+  color:var(--brand);
+  font-size:12px;
+  font-weight:600;
+  pointer-events:none;
+}
+.sort-dragging{
+  position:fixed!important;
+  z-index:60!important;
+  margin:0!important;
+  pointer-events:none!important;
+  box-shadow:0 18px 40px rgba(30,62,52,.20)!important;
+  opacity:.95!important;
+  transform:scale(1.01)!important;
+  outline:2px solid var(--brand)!important;
+}
+body.is-sorting .sort-block > :not(.sort-bar){opacity:.94}
+
+@media(max-width:360px){
+  :root{--gap-page:12px}
+  .top{padding-left:calc(12px + var(--safe-left));padding-right:calc(12px + var(--safe-right))}
+  .topright{gap:5px}
+  .brand-logo{font-size:22px}
+  .capsule{gap:6px;padding:0 7px}
+  .city{padding:0 10px;font-size:13px}
+  .search{height:42px;padding:3px 3px 3px 12px}
+  .search input,.search input::placeholder{font-size:13px}
+  .search button{height:36px;padding:0 14px;font-size:13px}
+  .main{padding:0 12px;gap:12px}
+  .section{padding:14px 11px}
+  .hero-pair{gap:8px}
+  .hero-card{padding:12px 9px 12px;height:142px;border-radius:14px}
+  .hero-title{font-size:17px}
+  .hero-badge-nonmed{font-size:9.5px;padding:1px 4px}
+  .hero-sub{font-size:10.5px;margin-top:4px}
+  .hero-action{height:27px;gap:2.5px}
+  .hero-card.is-tcm .hero-action{padding:0 8px 0 9px;font-size:11.5px}
+  .hero-card.is-wellness .hero-action{padding:0 9px;font-size:11px}
+  .hero-action svg{width:11px;height:11px}
+  .hero-art-stage.is-tcm-stage{--art-w:62px;--art-h:61px;right:2px;bottom:17px}
+  .hero-art-stage.is-well-stage{--art-w:70px;--art-h:63px;right:0;bottom:16px}
+  .selftest-icon-img,.selftest-icon-wrap{width:40px;height:40px}
+  .selftest-title{font-size:13px}
+  .selftest-sub{font-size:11px}
+  .ethnic-grid{--wm-scale:.86;gap:6px}
+  .ethnic-card{height:52px;padding:4px}
+  .ethnic-fallback{font-size:13px}
+  .clinic-module{margin:8px 0}
+  .clinic-card{padding:10px 10px 0}
+  .clinic-shell.is-single .clinic-card{padding-bottom:10px}
+  .clinic-card-main{gap:9px}
+  .clinic-cover{flex:0 0 33%;width:33%;min-width:90px;min-height:92px;border-radius:9px}
+  .clinic-cover-bar{padding:12px 4px 5px}
+  .clinic-verified,.clinic-distance{font-size:9.5px;padding:1.5px 4px}
+  .clinic-verified svg{width:9.5px;height:9.5px}
+  .clinic-info-col{gap:4px}
+  .clinic-card-name{font-size:14.5px}
+  .clinic-meta-row{font-size:11.5px;gap:3.5px}
+  .clinic-meta-row svg{width:11.5px;height:11.5px}
+  .clinic-tier-dirs{gap:4px}
+  .clinic-dir-tag{height:21px;padding:0 5.5px;font-size:11px}
+  .clinic-duty-bar{margin-top:8px;height:40px;min-height:40px;padding:0 6px 0 8px;gap:6px;border-radius:9px}
+  .clinic-duty-left{gap:5px}
+  .doc-avatar{width:22px;height:22px}
+  .doc-avatar + .doc-avatar{margin-left:-7px}
+  .doc-avatar svg{width:13px;height:13px}
+  .doc-avatar-ellipsis{font-size:12px;margin-left:2px}
+  .clinic-doc-text{font-size:11.5px}
+  .clinic-btn-book{height:29px;padding:0 9px 0 11px;font-size:12px}
+  .clinic-btn-book.is-secondary{padding:0 8px 0 9px}
+  .clinic-btn-book.is-muted{padding:0 9px}
+  .clinic-dots{padding:7px 0 9px}
+  .season-main{padding:12px 13px;min-height:110px}
+  .season-bg{width:50%}
+  .season-main h3{font-size:24px}
+  .season-seal{font-size:10px;padding:3px 2px}
+  .season-main p{font-size:13px;margin-top:5px}
+  .season-main .go{font-size:12.5px;margin-top:5px}
+  .habits{gap:6px}
+  .habit{min-height:88px;padding:10px 3px 9px}
+  .habit-icon{width:26px;height:26px}
+  .habit-title{font-size:13.5px}
+  .habit-desc{font-size:11px}
+  .habit-badge{right:5px;top:5px;width:15px;height:15px}
+  .habit-badge svg{width:9px;height:9px}
+  .habit-pill{font-size:12px;padding:3px 8px 3px 9px}
+  .habit-fortune{padding:8px 9px;gap:6px}
+  .habit-fortune-text{font-size:12px}
+  .video-tabs{gap:12px}
+  .video-tabs button[aria-selected=true]{font-size:17.5px}
+  .video-tabs button{font-size:14.5px}
+  .videos{gap:8px}
+  .video-title{font-size:13.5px;min-height:38px}
+  .pub-avatar{width:22px;height:22px}
+  .pub-name{font-size:11.5px}
+  .pub-time{font-size:10.5px}
+  .like-btn{font-size:11.5px}
+}
+@media(max-width:340px){
+  .brand p{font-size:11px}
+  .city{padding:6px 7px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 2a8 8 0 0 0-8 8c0 5.2 8 12 8 12s8-6.8 8-12a8 8 0 0 0-8-8Zm0 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/></symbol>
+<symbol id="hospital" viewBox="0 0 24 24"><path d="M4 22V8h5V3h10v19M2 22h20M12 9h4m-2-2v4M12 15h4m-4 4h4M6 12v2m0 3v2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 15a8.5 8.5 0 0 1-11-11A9 9 0 1 0 20 15ZM18 3v5m-2.5-2.5h5"/></symbol>
+<symbol id="food" viewBox="0 0 24 24"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v19M17 3v19m0-19c-5 4-5 10 0 10"/></symbol>
+<symbol id="walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m9 22 3-8-3-3 3-5 4 5 4 1M12 14l5 8M8 8l-3 4"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12a5 5 0 0 1 8.5-5 5 5 0 0 1 8.5 5Z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v16c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1v16"/></symbol>
+<symbol id="ic-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><circle cx="4" cy="12" fill="currentColor" r="2" stroke="none"/><circle cx="12" cy="12" fill="currentColor" r="2" stroke="none"/><circle cx="20" cy="12" fill="currentColor" r="2" stroke="none"/></symbol>
+<symbol id="mini" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2.4"/><circle cx="12" cy="12" fill="currentColor" r="4" stroke="none"/></symbol>
+</defs></svg>
+
+<!-- 独立于正式手机页面之外的会议演示工具面板 -->
+<aside aria-label="会议演示工具" class="demo-panel" id="demoPanel">
+  <h2><span>会议演示工具</span><span class="demo-status" id="demoStatus">已关闭</span></h2>
+  <p class="demo-desc">开启版块排序后，可拖动首页各功能版块调整展示顺序，方便会议讨论。此功能不属于正式居民端页面。</p>
+  <div class="demo-actions">
+    <button class="demo-btn primary" id="btnStartSort" type="button">开启版块排序</button>
+    <button class="demo-btn accent" hidden id="btnFinishSort" type="button">完成排序</button>
+    <button class="demo-btn" id="btnResetSort" type="button">恢复默认顺序</button>
+    <button class="demo-btn" id="btnCopySort" type="button">复制当前版块顺序</button>
+  </div>
+  <ol class="demo-order-list" id="demoOrderList"></ol>
+  <div id="demoSafeAreaSlot"></div>
+</aside>
+
+<div class="app" id="app">
+<div aria-hidden="true" class="safe-top-guard" id="safeTopGuard"></div>
+<header class="top">
+  <div class="brandrow">
+    <div class="brand">
+      <h1 class="brand-logo">百医可依<sup class="brand-reg" aria-hidden="true">®</sup></h1>
+      <p>看病调理，上百医可依<a class="brand-onboarding" href="./pages/institution-onboarding/index.html?from=home" id="institutionOnboarding">机构入驻</a></p>
+    </div>
+    <div class="topright">
+      <button class="city" data-act="city" id="city" type="button">
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><use href="#pin"/></svg>
+        <span id="cityName">成都</span>
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><use href="#down"/></svg>
+      </button>
+      <div aria-label="小程序菜单（HTML原型示意）" class="capsule" data-proto-capsule="true">
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><use href="#dots"/></svg>
+        <i></i>
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><use href="#mini"/></svg>
+      </div>
+    </div>
+  </div>
+  <form class="search" id="searchForm">
+    <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><use href="#search"/></svg>
+    <input aria-label="搜索常见病、医师、诊所或养生项目" id="query" placeholder="搜索常见病、医师、诊所或养生项目" type="search"/>
+    <button type="submit">搜索</button>
+  </form>
+</header>
+
+<main class="main" id="sortableMain">
+  <!-- 1. 首屏核心双宫格（三层同色系半圆背景 + 东方衬线大标题 + 白色胶囊按钮 + 精致人物与前端CSS镜面倒影） -->
+  <section aria-label="核心服务" class="hero-pair sort-block" data-sort-id="hero" data-sort-label="核心服务">
+    <!-- 左卡：医疗主入口 · 中医·治未病（连接现有中医·治未病医生查找页面） -->
+    <button class="hero-card is-tcm" type="button" data-act="service" data-value="中医·治未病">
+      <span class="hero-copy">
+        <span class="hero-title-row">
+          <span class="hero-title">中医·治未病</span>
+        </span>
+        <span class="hero-sub">辨证诊疗 · 按病查找</span>
+        <span class="hero-action"><span>去挂号</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 16 16"><path d="M3 8h9.5M8.8 4.2 12.8 8l-4 3.8"/></svg></span>
+      </span>
+      <span class="hero-art-stage is-tcm-stage" aria-hidden="true">
+        <img class="hero-art-main" src="./assets/images/home/hero-tcm-pulse.webp" width="480" height="471" alt="" decoding="async"/>
+        <span class="hero-art-reflect-wrap">
+          <img class="hero-art-reflect" src="./assets/images/home/hero-tcm-pulse.webp" width="480" height="471" alt="" decoding="async"/>
+        </span>
+      </span>
+    </button>
+
+    <!-- 右卡：非医疗养生主入口 · 养生保健（仅展示「约项目」无箭头，连接现有养生保健项目预约页面） -->
+    <button class="hero-card is-wellness" type="button" data-act="service" data-value="养生保健">
+      <span class="hero-copy">
+        <span class="hero-title-row">
+          <span class="hero-title">养生保健</span>
+          <span class="hero-badge-nonmed">非医疗</span>
+        </span>
+        <span class="hero-sub">按摩推拿 · 艾灸拔罐</span>
+        <span class="hero-action"><span>约项目</span></span>
+      </span>
+      <span class="hero-art-stage is-well-stage" aria-hidden="true">
+        <img class="hero-art-main" src="./assets/images/home/hero-wellness-massage.webp" width="1318" height="1193" alt="" decoding="async"/>
+        <span class="hero-art-reflect-wrap">
+          <img class="hero-art-reflect" src="./assets/images/home/hero-wellness-massage.webp" width="1318" height="1193" alt="" decoding="async"/>
+        </span>
+      </span>
+    </button>
+  </section>
+
+  <!-- 2. 热门机构 -->
+  <section aria-labelledby="nearTitle" class="clinic-module sort-block" data-sort-id="clinic" data-sort-label="热门机构">
+    <div class="heading">
+      <h2 id="nearTitle">热门机构</h2>
+      <button class="more" data-act="service" data-value="中医·治未病" type="button">查看全部 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><use href="#chev"/></svg></button>
+    </div>
+    <div class="clinic-shell" id="clinicShell">
+      <div aria-label="热门机构列表" aria-live="polite" class="clinic-track" id="clinicTrack"></div>
+      <div aria-label="热门机构分页指示" class="clinic-dots" hidden id="clinicDots" role="tablist"></div>
+      <div class="clinic-state" hidden id="clinicState"></div>
+    </div>
+  </section>
+
+  <!-- 3. 民族医 -->
+  <section class="section sort-block" data-sort-id="ethnic" data-sort-label="民族医">
+    <div class="heading">
+      <h2>民族医</h2>
+      <button class="more" data-act="ethnic" data-value="全部民族医" type="button">查看全部 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><use href="#chev"/></svg></button>
+    </div>
+    <div class="ethnic-grid" id="ethnicGrid"></div>
+  </section>
+
+  <!-- 4. 健康自测（全页唯一 2.5D 轻彩层级，免责上移精简） -->
+  <section class="section selftest-card sort-block" data-sort-id="selftest" data-sort-label="健康自测">
+    <div class="heading">
+      <h2>健康自测</h2>
+      <span class="selftest-note">仅供参考不作诊断依据</span>
+    </div>
+    <div class="selftest-grid">
+      <button class="selftest-item" type="button" data-act="test" data-value="中医体质自测">
+        <span class="selftest-icon-wrap">
+          <img class="selftest-icon-img" src="./assets/icons/health-assessment/health-constitution.webp" alt="" width="44" height="44" aria-hidden="true" decoding="async"/>
+          <span class="selftest-std-badge">国标</span>
+        </span>
+        <span class="selftest-title">中医体质</span>
+        <span class="selftest-sub">九种体质</span>
+      </button>
+
+      <button class="selftest-item" type="button" data-act="test" data-value="成人体重自测">
+        <span class="selftest-icon-wrap">
+          <img class="selftest-icon-img" src="./assets/icons/health-assessment/health-weight-adult.webp" alt="" width="44" height="44" aria-hidden="true" decoding="async"/>
+        </span>
+        <span class="selftest-title">成人体重</span>
+        <span class="selftest-sub">体重指数</span>
+      </button>
+
+      <button class="selftest-item" type="button" data-act="test" data-value="高龄老年人体重评估">
+        <span class="selftest-icon-wrap">
+          <img class="selftest-icon-img" src="./assets/icons/health-assessment/health-weight-senior.webp" alt="" width="44" height="44" aria-hidden="true" decoding="async"/>
+        </span>
+        <span class="selftest-title">长者体重</span>
+        <span class="selftest-sub">80岁以上</span>
+      </button>
+
+      <button class="selftest-item" type="button" data-act="test" data-value="成人睡眠问题自测">
+        <span class="selftest-icon-wrap">
+          <img class="selftest-icon-img" src="./assets/icons/health-assessment/health-sleep.webp" alt="" width="44" height="44" aria-hidden="true" decoding="async"/>
+        </span>
+        <span class="selftest-title">睡眠自测</span>
+        <span class="selftest-sub">近期睡眠</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 5. 节气养生（无框水墨画卷 + 东方极简细线好习惯） -->
+  <section class="section sort-block" data-sort-id="season" data-sort-label="节气养生">
+    <div class="heading">
+      <h2>节气养生</h2>
+      <button class="more" data-act="calendar" type="button">节气日历 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><use href="#chev"/></svg></button>
+    </div>
+    <button class="season-main has-bg" data-act="season" id="seasonCard" type="button">
+      <img alt="" aria-hidden="true" class="season-bg" id="seasonImg" src="./assets/season-xiaoxue-branch.webp"/>
+      <div class="season-content">
+        <div class="season-title-row">
+          <h3 id="seasonName">小雪</h3>
+          <span aria-hidden="true" class="season-seal">节气</span>
+        </div>
+        <p id="seasonLine">初雪微寒，温润藏阳</p>
+        <span class="go">了解本节气 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><use href="#chev"/></svg></span>
+      </div>
+    </button>
+    <div class="habit-heading">
+      <span>每日好习惯</span>
+      <button class="habit-pill" data-act="habitlog" data-state="empty" id="habitStatusBtn" type="button"><span id="habitCount">点击点亮 · 0/4</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><use href="#chev"/></svg></button>
+    </div>
+    <div class="habits" id="habits"></div>
+    <p class="habit-guide" id="habitGuide">点一下卡片，点亮今天的第一个好习惯</p>
+    <div aria-hidden="true" class="habit-fortune-wrap" id="habitFortuneWrap">
+      <div class="habit-fortune-inner">
+        <div class="habit-fortune" role="status" aria-live="polite">
+          <svg aria-hidden="true" class="habit-fortune-ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M12 3.2v2.4M12 18.4v2.4M3.2 12h2.4M18.4 12h2.4M5.8 5.8l1.7 1.7M16.5 16.5l1.7 1.7M18.2 5.8l-1.7 1.7M7.5 16.5l-1.7 1.7"/><circle cx="12" cy="12" r="3.4" fill="currentColor" fill-opacity=".22"/></svg>
+          <p class="habit-fortune-text" id="habitFortuneText"></p>
+          <button class="habit-fortune-next" data-act="nextFortune" type="button">换一句</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 医史剧场及健康科普 -->
+  <section class="section sort-block" data-sort-id="videos" data-sort-label="医史剧场及健康科普">
+    <div class="heading">
+      <div aria-label="内容分类" class="video-tabs" role="tablist">
+        <button aria-controls="dramaPanel" aria-selected="true" id="tabDrama" role="tab">医史剧场</button>
+        <button aria-controls="sciencePanel" aria-selected="false" id="tabScience" role="tab">健康科普</button>
+      </div>
+      <button class="more" data-act="videos">更多 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><use href="#chev"/></svg></button>
+    </div>
+    <div aria-labelledby="tabDrama" class="videos" id="dramaPanel" role="tabpanel"></div>
+    <div aria-labelledby="tabScience" class="science" hidden id="sciencePanel" role="tabpanel"></div>
+  </section>
+
+  <!-- 8. 文化资讯 -->
+  <section class="section sort-block" data-sort-id="articles" data-sort-label="文化资讯">
+    <div class="heading">
+      <h2>文化资讯</h2>
+      <button class="more" data-act="articles">更多 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><use href="#chev"/></svg></button>
+    </div>
+    <button class="article" data-act="content" data-value="《难经》为什么要问81个“难题”？">
+      <span class="article-img">难经</span>
+      <span><strong>《难经》为什么要问81个“难题”？</strong><small>医学典籍 · 百医可依</small></span>
+    </button>
+    <button class="article" data-act="content" data-value="今天的《伤寒论》，还是张仲景当年的那本吗？">
+      <span class="article-img">伤寒论</span>
+      <span><strong>今天的《伤寒论》，还是张仲景当年的那本吗？</strong><small>传统医学 · 百医可依</small></span>
+    </button>
+    <button class="article" data-act="content" data-value="藏医为什么把医学知识画进曼唐？">
+      <span class="article-img is-sage">曼唐</span>
+      <span><strong>藏医为什么把医学知识画进曼唐？</strong><small>民族医文化 · 百医可依</small></span>
+    </button>
+  </section>
+</main>
+
+<p class="footer-note">医疗服务由依法执业的医疗机构提供。</p>
+
+<nav aria-label="底部导航" class="nav">
+  <button aria-current="page" class="active" data-act="home"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><use href="#house"/></svg> 首页</button>
+  <button data-act="find" data-value="找机构"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><use href="#hospital"/></svg> 找机构</button>
+  <button data-act="mine"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><use href="#user"/></svg> 我的</button>
+</nav>
+</div>
+
+<div class="overlay" hidden id="overlay">
+  <section aria-labelledby="sheetTitle" aria-modal="true" class="sheet" role="dialog" tabindex="-1">
+    <div class="sheet-top">
+      <h2 id="sheetTitle"></h2>
+      <button aria-label="关闭" class="close" id="close"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button>
+    </div>
+    <div id="sheetBody"></div>
+  </section>
+</div>
+<div class="toast" hidden id="toast" role="status"></div>
+
+<script src="./assets/js/ethnic-medicine-data.js"></script>
+<script>
+const icons=(name,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#${name}"/></svg>`;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 平台统一医生头像组件 DoctorAvatar（支持单头像及通栏头像组：上限 5 枚圆形头像 + 轻量省略号「…」，不占头像名额，不使用圆形数字徽标） */
+const DoctorAvatar=(()=>{
+  const MAX_GROUP_AVATARS=5;
+  const FALLBACK_SVG='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8.6" r="3.6" fill="currentColor" opacity=".80"/><path d="M5.2 20.2c.6-3.9 3.2-6.2 6.8-6.2s6.2 2.3 6.8 6.2" fill="currentColor" opacity=".68"/></svg>';
+  const resolveSrc=doc=>{
+    if(!doc)return '';
+    return doc.standardAvatarUrl||doc.rawAvatarUrl||'';
+  };
+  const renderSingle=doc=>{
+    const src=resolveSrc(doc);
+    const label=doc&&doc.name?`${doc.name}头像`:'出诊医师头像';
+    if(src){
+      return `<span class="doc-avatar" title="${esc(label)}"><img src="${esc(src)}" alt="${esc(label)}" onerror="this.parentNode.classList.add('doc-avatar--fallback');this.parentNode.innerHTML=window.DoctorAvatar.FALLBACK_SVG"/></span>`;
+    }
+    return `<span class="doc-avatar doc-avatar--fallback" aria-label="${esc(label)}">${FALLBACK_SVG}</span>`;
+  };
+  const renderGroup=(doctors,totalCount,maxVisible=MAX_GROUP_AVATARS)=>{
+    const realTotal=Math.max(0,Number.isFinite(Number(totalCount))?Math.floor(Number(totalCount)):(Array.isArray(doctors)?doctors.length:0));
+    if(realTotal<=0)return '';
+    const cap=Math.min(realTotal,Math.max(1,Math.min(MAX_GROUP_AVATARS,Number(maxVisible)||MAX_GROUP_AVATARS)));
+    const source=Array.isArray(doctors)?doctors:[];
+    const slots=[];
+    for(let i=0;i<cap;i++){
+      slots.push(source[i]||{id:`fallback-${i}`,name:'出诊医师',standardAvatarUrl:null,rawAvatarUrl:null});
+    }
+    const hasMore=realTotal>cap;
+    return `<div class="doc-avatar-group" data-total-count="${realTotal}" data-max-cap="${cap}" aria-label="今日出诊医师头像组">${slots.map(renderSingle).join('')}<span class="doc-avatar-ellipsis"${hasMore?'':' hidden'} aria-hidden="true">…</span></div>`;
+  };
+  return {MAX_GROUP_AVATARS,FALLBACK_SVG,resolveSrc,renderSingle,renderGroup};
+})();
+window.DoctorAvatar=DoctorAvatar;
+
+const PLATFORM_AVATAR='./assets/images/brand/platform-avatar.svg';
+const CLINIC_SHANYUAN_LOGO='./assets/images/institutions/shanyuan-logo.png';
+const SHANYUAN_DOC_AVATAR='./assets/images/doctors/shanyuan-doctor.webp';
+const CLINIC_RENHE_LOGO='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" rx="10" fill="#fbf4ec"/><text x="30" y="38" text-anchor="middle" font-size="24" fill="#a86830">仁</text></svg>');
+const CLINIC_XINGLIN_LOGO='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" rx="10" fill="#edf4f1"/><text x="30" y="38" text-anchor="middle" font-size="24" fill="#1e6049">杏</text></svg>');
+
+/* 民族医：共用 assets/js/ethnic-medicine-data.js 统一数据源（首页呈现前 8 项双字文化字标，维医业务分类与无障碍名称继续保持「维吾尔医」） */
+const ethnicStore=window.BYKY_ETHNIC_MEDICINE;
+const ethnicCards=(ethnicStore?ethnicStore.getHomeCategories():[]).map(x=>({
+  id:x.id,
+  categoryName:x.categoryName,
+  displayName:x.displayName,
+  wordmark:ethnicStore.resolveAssetUrl('./',x.wordmarkFile),
+  width:x.wordmarkWidth,
+  height:x.wordmarkHeight,
+  opticalWidth:x.opticalWidthHome
+}));
+const ethnic=(ethnicStore?ethnicStore.getAllCategories():ethnicCards).map(x=>x.categoryName);
+const ethnicGridEl=$('ethnicGrid');
+ethnicGridEl.innerHTML=ethnicCards.map(x=>`<button class="ethnic-card" type="button" data-act="ethnic" data-ethnic-id="${x.id}" data-value="${x.categoryName}" aria-label="${x.categoryName}" style="--wm-w:${x.opticalWidth}px"><img class="ethnic-wordmark" src="${x.wordmark}" width="${x.width}" height="${x.height}" alt="${x.categoryName}" decoding="async"/><span class="ethnic-fallback" aria-hidden="true">${x.displayName}</span></button>`).join('');
+ethnicGridEl.querySelectorAll('img.ethnic-wordmark').forEach(img=>{
+  const activateFallback=()=>{img.closest('.ethnic-card')?.classList.add('is-fallback');};
+  img.addEventListener('error',activateFallback,{once:true});
+  if(img.complete&&img.naturalWidth===0)activateFallback();
+});
+
+/* 机构就医决策卡数据（当前封面图、营业时间、公开联系电话、模拟距离及排班为 HTML 演示原型数据；机构/医师与接诊方向对齐 service-data-adapter.js；正式上线须接入后端核验接口） */
+let clinicList=[
+  {
+    id:'clinic-shanyuan',
+    institutionId:'inst-shanyuan',
+    city:'成都',
+    district:'金牛区',
+    name:'金牛善元中医诊所',
+    address:'成都市金牛区抚琴西路118号',
+    todayBusinessHours:{status:'open',segments:[{start:'08:30',end:'20:00'}],isDemoHours:true},
+    publicPhone:'028-8765-2108',
+    publicPhoneType:'institution',
+    isDemoPhone:true,
+    department:'中医科',
+    institutionDirections:['肝病诊疗'],
+    physicianDirections:['脾胃消化','慢性胃炎','脂肪肝','慢性肝病随访','胃部不适与消化不良'],
+    coverPhotoUrl:'./assets/images/institutions/clinic-01.webp',
+    logo:CLINIC_SHANYUAN_LOGO,
+    verified:true,
+    distanceText:'1.2km',
+    isMockDistance:true,
+    scheduleLoadState:'ready',
+    scheduleLocalDate:'2026-12-09',
+    doctors:[
+      {id:'doc-1001',name:'周明远',standardAvatarUrl:SHANYUAN_DOC_AVATAR,rawAvatarUrl:null}
+    ],
+    schedules:[
+      {scheduleId:'m-1001-jn-1',institutionId:'inst-shanyuan',doctorId:'doc-1001',dateKey:'today',date:'2026-12-09',period:'下午',status:'active',remainingCount:1},
+      {scheduleId:'m-1001-jn-2',institutionId:'inst-shanyuan',doctorId:'doc-1001',dateKey:'tomorrow',date:'2026-12-10',period:'上午',status:'active',remainingCount:4}
+    ]
+  },
+  {
+    id:'clinic-renhe',
+    institutionId:'inst-renhe-qy',
+    city:'成都',
+    district:'青羊区',
+    name:'青羊仁和中医门诊部',
+    address:'成都市青羊区青羊上街68号',
+    todayBusinessHours:{status:'open',segments:[{start:'08:30',end:'12:00'},{start:'14:00',end:'18:30'}],isDemoHours:true},
+    publicPhone:'028-8624-3190',
+    publicPhoneType:'institution',
+    isDemoPhone:true,
+    department:'中医内科 · 针灸科',
+    institutionDirections:[],
+    physicianDirections:['脾胃消化','心脑血管','妇科疾病','睡眠与情志','慢性胃炎','高血压','痛经','失眠与睡眠障碍'],
+    coverPhotoUrl:'./assets/images/institutions/clinic-02.webp',
+    logo:CLINIC_RENHE_LOGO,
+    verified:true,
+    distanceText:'2.6km',
+    isMockDistance:true,
+    scheduleLoadState:'ready',
+    scheduleLocalDate:'2026-12-09',
+    doctors:[
+      {id:'doc-1002',name:'赵景和',standardAvatarUrl:null,rawAvatarUrl:null},
+      {id:'doc-1004',name:'林素清',standardAvatarUrl:null,rawAvatarUrl:null}
+    ],
+    schedules:[
+      {scheduleId:'m-1002-qy-am',institutionId:'inst-renhe-qy',doctorId:'doc-1002',dateKey:'today',date:'2026-12-09',period:'上午',status:'active',remainingCount:1},
+      {scheduleId:'m-1002-qy-1',institutionId:'inst-renhe-qy',doctorId:'doc-1002',dateKey:'today',date:'2026-12-09',period:'下午',status:'active',remainingCount:2},
+      {scheduleId:'m-1004-qy-1',institutionId:'inst-renhe-qy',doctorId:'doc-1004',dateKey:'today',date:'2026-12-09',period:'下午',status:'active',remainingCount:2},
+      {scheduleId:'m-1002-qy-2',institutionId:'inst-renhe-qy',doctorId:'doc-1002',dateKey:'tomorrow',date:'2026-12-10',period:'上午',status:'active',remainingCount:3}
+    ]
+  },
+  {
+    id:'clinic-xinglin',
+    institutionId:'inst-xinglin-jj',
+    city:'成都',
+    district:'锦江区',
+    name:'锦江杏林中医诊所',
+    address:'成都市锦江区水碾河路39号',
+    todayBusinessHours:{status:'open',segments:[{start:'09:00',end:'19:30'}],isDemoHours:true},
+    publicPhone:'028-8443-6512',
+    publicPhoneType:'institution',
+    isDemoPhone:true,
+    department:'中医科',
+    institutionDirections:[],
+    physicianDirections:['骨关节疾病','颈椎病','腰肌劳损','腰椎间盘突出症','肩周炎'],
+    coverPhotoUrl:'./assets/images/institutions/clinic-03.webp',
+    logo:CLINIC_XINGLIN_LOGO,
+    verified:true,
+    distanceText:'3.8km',
+    isMockDistance:true,
+    scheduleLoadState:'ready',
+    scheduleLocalDate:'2026-12-09',
+    doctors:[
+      {id:'doc-1003',name:'陈启安',standardAvatarUrl:null,rawAvatarUrl:null}
+    ],
+    schedules:[
+      {scheduleId:'m-1003-jj-1',institutionId:'inst-xinglin-jj',doctorId:'doc-1003',dateKey:'today',date:'2026-12-09',period:'下午',status:'active',remainingCount:1}
+    ]
+  }
+];
+const firstDemoClinic=clinicList[0];
+
+/* 附近机构辅助信息与接诊方向解析（优先机构核准诊疗方向，其次该机构真实出诊医师已核验方向；不足时降级展示真实科室；严禁虚构） */
+function toTrimmedList(v){
+  if(Array.isArray(v))return v.map(x=>String(x||'').trim()).filter(Boolean);
+  if(!v)return [];
+  return String(v).trim().split(/\s*[·、,，]\s*/).filter(Boolean);
+}
+function dedupeList(arr){
+  const seen=new Set();
+  return arr.filter(x=>{if(seen.has(x))return false;seen.add(x);return true;});
+}
+function formatClinicMeta(c){
+  const parts=dedupeList([...toTrimmedList(c.department||c.departments),...toTrimmedList(c.institutionDirections||c.clinicalFocus||c.specialties)]);
+  if(parts.length)return parts.join(' · ');
+  return String(c.dept||'').trim();
+}
+function resolveClinicDirections(c){
+  const instDirs=dedupeList(toTrimmedList(c.institutionDirections||c.clinicalDirections||c.clinicalFocus));
+  const docDirs=dedupeList(toTrimmedList(c.physicianDirections));
+  const depts=dedupeList(toTrimmedList(c.department||c.departments));
+  const merged=dedupeList([...instDirs,...docDirs]);
+  if(merged.length){
+    return {
+      label:'接诊方向',
+      source:instDirs.length&&docDirs.length?'mixed':(instDirs.length?'institution':'physician'),
+      cardTags:merged.slice(0,3),
+      institutionDirections:instDirs,
+      physicianDirections:docDirs,
+      departments:depts
+    };
+  }
+  if(depts.length){
+    return {
+      label:'开设科室',
+      source:'department',
+      cardTags:depts.slice(0,3),
+      institutionDirections:[],
+      physicianDirections:[],
+      departments:depts
+    };
+  }
+  return {label:'接诊方向',source:'none',cardTags:[],institutionDirections:[],physicianDirections:[],departments:[]};
+}
+/* 机构当日营业时间解析（与医师出诊时间、可预约号源严格解耦；未配置时不虚构时间，不自动生成「营业中」标签） */
+function normalizeTimeSpanText(raw){
+  return String(raw||'').trim().replace(/\s*[-~—至]\s*/g,'–');
+}
+function formatHoursSegments(segments){
+  if(!Array.isArray(segments))return '';
+  const parts=segments.map(seg=>{
+    if(!seg)return '';
+    if(typeof seg==='string')return normalizeTimeSpanText(seg);
+    const s=String(seg.start||seg.open||'').trim();
+    const e=String(seg.end||seg.close||'').trim();
+    if(s&&e)return `${s}–${e}`;
+    return '';
+  }).filter(Boolean);
+  return parts.join(' / ');
+}
+function resolveClinicBusinessHours(c){
+  if(!c||typeof c!=='object')return {visible:false,text:'',detailText:'营业时间待完善',isRest:false,isMissing:true};
+  const bh=c.todayBusinessHours;
+  if(bh&&typeof bh==='object'){
+    if(bh.status==='rest'||bh.isRestDay===true){
+      return {visible:true,text:'今日休息',detailText:'今日休息',isRest:true,isMissing:false};
+    }
+    const segText=formatHoursSegments(bh.segments);
+    if(segText){
+      return {visible:true,text:segText,detailText:segText,isRest:false,isMissing:false};
+    }
+    if(bh.text&&String(bh.text).trim()){
+      const norm=normalizeTimeSpanText(bh.text);
+      const rest=norm==='今日休息';
+      return {visible:true,text:norm,detailText:norm,isRest:rest,isMissing:false};
+    }
+  }
+  if(c.isRestToday===true){
+    return {visible:true,text:'今日休息',detailText:'今日休息',isRest:true,isMissing:false};
+  }
+  const topSegs=formatHoursSegments(c.businessHoursSegments);
+  if(topSegs){
+    return {visible:true,text:topSegs,detailText:topSegs,isRest:false,isMissing:false};
+  }
+  const rawStr=String(c.businessHoursText||c.businessHours||'').trim();
+  if(rawStr){
+    const norm=normalizeTimeSpanText(rawStr);
+    const rest=norm==='今日休息';
+    return {visible:true,text:norm,detailText:norm,isRest:rest,isMissing:false};
+  }
+  if(c.showMissingHoursFallback===true){
+    return {visible:true,text:'营业时间待完善',detailText:'营业时间待完善',isRest:true,isMissing:true};
+  }
+  return {visible:false,text:'',detailText:'营业时间待完善',isRest:false,isMissing:true};
+}
+/* 公开机构电话校验：仅允许公开机构座机/服务热线，严禁在首页展示未公开的个人医师手机号 */
+function resolvePublicClinicPhone(c){
+  const raw=String((c&&c.publicPhone)||'').trim();
+  if(!raw)return null;
+  if(c.isPersonalMobile===true)return null;
+  const digits=raw.replace(/[^\d]/g,'');
+  if(!digits||digits.length<7)return null;
+  if(/^1[3-9]\d{9}$/.test(digits)&&c.publicPhoneType!=='institution_verified_mobile')return null;
+  return {display:raw,dial:digits};
+}
+/* 当日出诊统计与预约状态解析（严格按医师唯一 ID 去重、按本机构当日有效排班统计；区分数据失败/未接通与真实无出诊；严格分离出诊人数与可预约状态） */
+function resolveClinicDutyData(c){
+  const loadState=(c&&c.scheduleLoadState)||'ready';
+  if(loadState==='error'){
+    return {
+      state:'E_error',
+      count:0,
+      doctors:[],
+      text:String((c&&c.scheduleErrorText)||'排班数据加载失败'),
+      detailText:'排班数据加载失败，暂无法确认当日出诊安排',
+      statusTag:'',
+      textClass:'is-warn',
+      showAvatars:false,
+      button:{label:'重试',act:'retryClinicSchedule',variant:'secondary',hasArrow:false,disabled:false}
+    };
+  }
+  if(loadState==='unconnected'){
+    return {
+      state:'E_unconnected',
+      count:0,
+      doctors:[],
+      text:String((c&&c.scheduleErrorText)||'排班服务暂未接通'),
+      detailText:'排班服务暂未接通，请以机构现场或电话确认为准',
+      statusTag:'',
+      textClass:'is-warn',
+      showAvatars:false,
+      button:{label:'暂不可约',act:'',variant:'muted',hasArrow:false,disabled:true}
+    };
+  }
+
+  const doctorMap=new Map();
+  const baseDoctors=Array.isArray(c&&c.doctors)?c.doctors:[];
+  baseDoctors.forEach(d=>{
+    const key=String((d&&(d.id||d.doctorId))||'').trim();
+    if(key&&!doctorMap.has(key))doctorMap.set(key,d);
+  });
+
+  let todayDoctors=[];
+  let todayDutyCount=0;
+  let hasTodayBookable=null;
+  let hasFutureBookable=null;
+
+  if(Array.isArray(c&&c.schedules)){
+    const instId=c.institutionId?String(c.institutionId):'';
+    const localDate=c.scheduleLocalDate?String(c.scheduleLocalDate):'';
+    const validSchedules=c.schedules.filter(s=>{
+      if(!s||typeof s!=='object')return false;
+      if(instId&&s.institutionId&&String(s.institutionId)!==instId)return false;
+      if(s.status==='cancelled'||s.status==='invalid'||s.isCancelled===true||s.isValid===false)return false;
+      return true;
+    });
+    const isTodayRecord=s=>s.dateKey==='today'||s.isToday===true||(localDate&&s.date===localDate);
+    const seenIds=new Set();
+    let todayRem=0;
+    let futureRem=0;
+    validSchedules.forEach(s=>{
+      const rem=Math.max(0,Number(s.remainingCount)||0);
+      if(isTodayRecord(s)){
+        todayRem+=rem;
+        const docId=String(s.doctorId||s.id||'').trim();
+        if(docId&&!seenIds.has(docId)){
+          seenIds.add(docId);
+          const found=doctorMap.get(docId);
+          todayDoctors.push(found||{
+            id:docId,
+            name:s.doctorName||s.name||'出诊医师',
+            standardAvatarUrl:s.standardAvatarUrl||null,
+            rawAvatarUrl:s.rawAvatarUrl||null
+          });
+        }
+      }else{
+        futureRem+=rem;
+      }
+    });
+    todayDutyCount=todayDoctors.length;
+    hasTodayBookable=todayRem>0;
+    hasFutureBookable=futureRem>0;
+  }else{
+    const rawTodayList=Array.isArray(c&&c.todayDoctors)?c.todayDoctors:baseDoctors;
+    const seen=new Set();
+    rawTodayList.forEach((d,i)=>{
+      const key=String((d&&(d.id||d.doctorId))||`idx-${i}`).trim();
+      if(!seen.has(key)){
+        seen.add(key);
+        todayDoctors.push(d);
+      }
+    });
+    if(c&&typeof c.todayDutyCount==='number'&&Number.isFinite(c.todayDutyCount)&&c.todayDutyCount>=0){
+      todayDutyCount=Math.floor(c.todayDutyCount);
+    }else if(c&&c.hasTodayDuty===false){
+      todayDutyCount=0;
+    }else{
+      todayDutyCount=todayDoctors.length;
+    }
+    if(todayDutyCount===0)todayDoctors=[];
+  }
+
+  if(c&&typeof c.hasTodayBookable==='boolean')hasTodayBookable=c.hasTodayBookable;
+  if(c&&typeof c.todaySlotsFull==='boolean'&&c.todaySlotsFull===true)hasTodayBookable=false;
+  if(c&&typeof c.hasFutureBookable==='boolean')hasFutureBookable=c.hasFutureBookable;
+  if(c&&c.bookableStatus==='no_schedule'){hasTodayBookable=false;hasFutureBookable=false;}
+  if(c&&c.bookableStatus==='today_full'){hasTodayBookable=false;}
+
+  if(todayDutyCount>0){
+    const realText=`今日${todayDutyCount}位医师出诊`;
+    if(hasTodayBookable===false){
+      if(hasFutureBookable===true){
+        return {
+          state:'B_full_future',
+          count:todayDutyCount,
+          doctors:todayDoctors,
+          text:realText,
+          detailText:`${realText}（今日号源已满，可预约后续出诊排班）`,
+          statusTag:'今日约满',
+          textClass:'',
+          showAvatars:true,
+          button:{label:'查看排班',act:'booking',variant:'secondary',hasArrow:true,disabled:false}
+        };
+      }
+      return {
+        state:'B_full_only',
+        count:todayDutyCount,
+        doctors:todayDoctors,
+        text:realText,
+        detailText:`${realText}（今日号源已满，暂无后续可约号源）`,
+        statusTag:'',
+        textClass:'',
+        showAvatars:true,
+        button:{label:'今日约满',act:'',variant:'muted',hasArrow:false,disabled:true}
+      };
+    }
+    return {
+      state:'A_available',
+      count:todayDutyCount,
+      doctors:todayDoctors,
+      text:realText,
+      detailText:realText,
+      statusTag:'',
+      textClass:'',
+      showAvatars:true,
+      button:{label:'预约',act:'booking',variant:'primary',hasArrow:true,disabled:false}
+    };
+  }
+
+  if(hasFutureBookable===true){
+    return {
+      state:'C_future_only',
+      count:0,
+      doctors:[],
+      text:'今日暂无医师出诊',
+      detailText:'今日暂无医师出诊，可查看后续可预约排班',
+      statusTag:'',
+      textClass:'is-empty',
+      showAvatars:false,
+      button:{label:'查看排班',act:'booking',variant:'secondary',hasArrow:true,disabled:false}
+    };
+  }
+  return {
+    state:'D_no_schedule',
+    count:0,
+    doctors:[],
+    text:String((c&&c.scheduleStatusText)||'今日暂无医师出诊'),
+    detailText:'今日暂无医师出诊，当前暂无可预约排班',
+    statusTag:'',
+    textClass:'is-empty',
+    showAvatars:false,
+    button:{label:'暂无可约',act:'',variant:'muted',hasArrow:false,disabled:true}
+  };
+}
+
+const shieldCheckSvg='<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 2.8 3.6v3.9c0 3.3 2.2 6.1 5.2 7 3-.9 5.2-3.7 5.2-7V3.6L8 1.5Z" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M5.6 8.1 7.2 9.7 10.6 6.3" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const clinicPinSvg='<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8a4.7 4.7 0 0 0-4.7 4.7c0 3.15 4.7 7.7 4.7 7.7s4.7-4.55 4.7-7.7A4.7 4.7 0 0 0 8 1.8Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><circle cx="8" cy="6.5" r="1.55" stroke="currentColor" stroke-width="1.3"/></svg>';
+const clinicClockSvg='<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.6" stroke="currentColor" stroke-width="1.35"/><path d="M8 4.8V8l2.2 1.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const clinicPhoneSvg='<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.2 2.4h2.1l1 2.7-1.3 1a8.2 8.2 0 0 0 3.9 3.9l1-1.3 2.7 1v2.1a1.2 1.2 0 0 1-1.2 1.2C7.2 13 3 8.8 3 3.6a1.2 1.2 0 0 1 1.2-1.2Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+let city=(()=>{try{return sessionStorage.getItem('byky_selected_city_v1')||'成都'}catch(e){return '成都'}})(),season='小雪',previousFocus=null,clinicViewState='ready';
+function updateHomeCity(){
+  $('cityName').textContent=city;
+  $('institutionOnboarding').href='./pages/institution-onboarding/index.html?from=home&city='+encodeURIComponent(city);
+}
+updateHomeCity();
+
+function isLocationGranted(){
+  try{
+    const raw=sessionStorage.getItem('byky_location_state_v1');
+    if(!raw)return false;
+    const parsed=JSON.parse(raw);
+    return Boolean(parsed&&parsed.status==='granted');
+  }catch(e){return false;}
+}
+function getClinicDistanceText(c){
+  if(!c||!c.distanceText)return '';
+  if(c.isMockDistance&&!isLocationGranted())return '';
+  return String(c.distanceText);
+}
+
+function getClinicDistanceKm(c){
+  if(Number.isFinite(c.distanceKm)&&c.distanceKm>=0)return c.distanceKm;
+  const match=String(c.distanceText||'').trim().match(/^(\d+(?:\.\d+)?)\s*(km|m)$/i);
+  if(!match)return Infinity;
+  return Number(match[1])/(match[2].toLowerCase()==='m'?1000:1);
+}
+
+// 机构数据可带入后端核验、推荐与访问统计：verified、recommended 为布尔值，visitCount 为非负整数。
+function getCityClinics(){
+  const useDistance=isLocationGranted();
+  return clinicList
+    .filter(c=>c&&(!c.city||c.city===city))
+    .map(clinic=>({
+      clinic,
+      verified:Number(clinic.verified===true),
+      recommended:Number(clinic.recommended===true),
+      visitCount:Number.isSafeInteger(clinic.visitCount)&&clinic.visitCount>0?clinic.visitCount:0,
+      distanceKm:useDistance?getClinicDistanceKm(clinic):Infinity
+    }))
+    .sort((a,b)=>
+      b.verified-a.verified||b.recommended-a.recommended||b.visitCount-a.visitCount||a.distanceKm-b.distanceKm||0
+    )
+    .map(item=>item.clinic);
+}
+let renderedClinics=[];
+
+/* 窄屏自适应布局校准：1) 接诊标签单行按空间递减数量，不换行不压碎；2) 出诊通栏严格按「真实人数完整 > 预约按钮完整 > 头像数量」动态收缩（320px 初始上限 3 枚，不足自动减至 1 枚或隐藏） */
+function fitClinicCardLayouts(){
+  const track=$('clinicTrack');
+  if(!track||track.hidden)return;
+
+  track.querySelectorAll('.clinic-tier-dirs').forEach(dirRow=>{
+    const tags=[...dirRow.querySelectorAll('.clinic-dir-tag')];
+    if(!tags.length)return;
+    tags.forEach(t=>{t.hidden=false;});
+    for(let visible=tags.length;visible>1;visible--){
+      if(dirRow.scrollWidth<=dirRow.clientWidth+1)break;
+      tags[visible-1].hidden=true;
+    }
+    dirRow.dataset.visibleTags=String(tags.filter(t=>!t.hidden).length);
+  });
+
+  track.querySelectorAll('.clinic-duty-bar').forEach(bar=>{
+    const group=bar.querySelector('.doc-avatar-group');
+    const leftEl=bar.querySelector('.clinic-duty-left');
+    const btnEl=bar.querySelector('.clinic-btn-book');
+    if(!group||!leftEl||!btnEl){
+      bar.dataset.visibleAvatars='0';
+      bar.dataset.ellipsisShown='false';
+      return;
+    }
+    const totalCount=Number(group.dataset.totalCount)||0;
+    const avatars=[...group.querySelectorAll('.doc-avatar')];
+    const ellipsisEl=group.querySelector('.doc-avatar-ellipsis');
+    if(totalCount<=0||!avatars.length){
+      group.hidden=true;
+      bar.dataset.visibleAvatars='0';
+      bar.dataset.ellipsisShown='false';
+      return;
+    }
+
+    const barStyle=getComputedStyle(bar);
+    const leftStyle=getComputedStyle(leftEl);
+    const barPadL=parseFloat(barStyle.paddingLeft)||0;
+    const barPadR=parseFloat(barStyle.paddingRight)||0;
+    const barGap=parseFloat(barStyle.columnGap||barStyle.gap)||8;
+    const leftGap=parseFloat(leftStyle.columnGap||leftStyle.gap)||6;
+    const barInnerW=bar.clientWidth-barPadL-barPadR;
+    if(barInnerW<=0)return;
+
+    const btnW=btnEl.getBoundingClientRect().width;
+    const maxLeftW=Math.max(0,barInnerW-btnW-barGap);
+
+    const textParts=[...leftEl.children].filter(el=>el!==group&&!el.hidden);
+    const textTotalW=textParts.reduce((acc,el)=>acc+el.getBoundingClientRect().width,0)+Math.max(0,textParts.length-1)*leftGap;
+
+    const narrowStartCap=bar.clientWidth<=284?3:DoctorAvatar.MAX_GROUP_AVATARS;
+    const startCap=Math.min(avatars.length,totalCount,narrowStartCap);
+    let chosen=0;
+
+    for(let k=startCap;k>=0;k--){
+      if(k===0){
+        group.hidden=true;
+        chosen=0;
+        break;
+      }
+      group.hidden=false;
+      avatars.forEach((av,i)=>{av.hidden=i>=k;});
+      if(ellipsisEl)ellipsisEl.hidden=!(totalCount>k);
+      const groupW=group.getBoundingClientRect().width;
+      const neededW=groupW+(textParts.length?leftGap+textTotalW:0);
+      if(neededW<=maxLeftW+0.5){
+        chosen=k;
+        break;
+      }
+    }
+    bar.dataset.visibleAvatars=String(chosen);
+    bar.dataset.ellipsisShown=String(chosen>0&&totalCount>chosen);
+  });
+}
+
+function renderClinic(){
+  const track=$('clinicTrack'),stateEl=$('clinicState');
+  renderedClinics=[];
+  if(clinicViewState==='loading'){
+    track.hidden=true;stateEl.hidden=false;
+    stateEl.textContent='正在获取热门机构信息…';
+    if(typeof clinicCarousel!=='undefined')clinicCarousel.syncAfterRender(0);
+    return;
+  }
+  if(clinicViewState==='unavailable'){
+    track.hidden=true;stateEl.hidden=false;
+    stateEl.textContent='热门机构实时数据暂不可用，请稍后重试或使用搜索查找。';
+    if(typeof clinicCarousel!=='undefined')clinicCarousel.syncAfterRender(0);
+    return;
+  }
+  const items=getCityClinics();
+  renderedClinics=items;
+  if(!items.length){
+    track.hidden=true;stateEl.hidden=false;
+    stateEl.textContent='当前城市暂未展示可预约机构，请切换城市或使用搜索。';
+    if(typeof clinicCarousel!=='undefined')clinicCarousel.syncAfterRender(0);
+    return;
+  }
+  track.hidden=false;stateEl.hidden=true;
+  track.innerHTML=items.map((c,idx)=>{
+    // 首页数据按 institutionId 关联审核通过的执业许可或诊所备案。后台确认机构类别后才提供 institutionType 和 institutionTypeVerified: true。
+    const institutionType=c.verified===true&&c.institutionTypeVerified===true&&c.isPrototype!==true&&typeof c.institutionType==='string'
+      ? c.institutionType.trim() : '';
+    // DEMO_ONLY: 首张本地演示卡暂用静态类别，接入真实类别后删除此演示分支。
+    const showDemoType=idx===0&&c===firstDemoClinic;
+    const typeLabel=showDemoType?'藏医':institutionType;
+    const fallbackLogo=esc(c.logo||'');
+    const coverHtml=c.coverPhotoUrl
+      ? `<img class="clinic-cover-photo" src="${esc(c.coverPhotoUrl)}" alt="${esc(c.name)}门店环境" onerror="this.className='clinic-cover-logo';this.onerror=null;this.src='${fallbackLogo}'"/>`
+      : `<img class="clinic-cover-logo" src="${fallbackLogo}" alt="${esc(c.name)}Logo"/>`;
+    const distText=getClinicDistanceText(c);
+    const hasOverlay=Boolean(c.verified)||Boolean(distText);
+    const overlayHtml=hasOverlay
+      ? `<div class="clinic-cover-bar${distText?' has-dist':''}">${c.verified?`<span class="clinic-verified">${shieldCheckSvg}<span>已核验</span></span>`:''}${distText?`<span class="clinic-distance">${esc(distText)}</span>`:''}</div>`
+      : '';
+    const addr=String(c.address||'').trim();
+    const addrRowHtml=addr
+      ? `<p class="clinic-meta-row">${clinicPinSvg}<span class="clinic-meta-text">${esc(addr)}</span></p>`
+      : '';
+    const hoursInfo=resolveClinicBusinessHours(c);
+    const hoursRowHtml=hoursInfo.visible
+      ? `<p class="clinic-meta-row">${clinicClockSvg}<span class="clinic-meta-text clinic-hours-text${hoursInfo.isRest?' is-rest':''}">${esc(hoursInfo.text)}</span></p>`
+      : '';
+    const dirInfo=resolveClinicDirections(c);
+    const dirsHtml=dirInfo.cardTags.length
+      ? `<div class="clinic-tier-dirs" aria-label="${esc(dirInfo.label)}">${dirInfo.cardTags.slice(0,3).map(t=>`<span class="clinic-dir-tag">${esc(t)}</span>`).join('')}</div>`
+      : '';
+    const duty=resolveClinicDutyData(c);
+    const avatarsHtml=duty.showAvatars?DoctorAvatar.renderGroup(duty.doctors,duty.count,DoctorAvatar.MAX_GROUP_AVATARS):'';
+    const tagHtml=duty.statusTag?`<span class="clinic-duty-tag">${esc(duty.statusTag)}</span>`:'';
+    const btn=duty.button;
+    const btnCls=`clinic-btn-book${btn.variant==='secondary'?' is-secondary':(btn.variant==='muted'?' is-muted':'')}`;
+    const btnAttrs=btn.disabled
+      ? `type="button" disabled aria-disabled="true"`
+      : `type="button" data-act="${esc(btn.act)}" data-value="${idx}"`;
+    const btnHtml=`<button class="${btnCls}" ${btnAttrs}><span>${esc(btn.label)}</span>${btn.hasArrow?icons('chev'):''}</button>`;
+    return `<article class="clinic-card" data-clinic-index="${idx}" data-clinic-id="${esc(c.id||'')}" data-duty-state="${esc(duty.state)}">
+      <button class="clinic-card-main" type="button" data-act="clinicDetail" data-value="${idx}" aria-label="查看${esc(c.name)}详情">
+        <div class="clinic-cover">
+          ${coverHtml}${overlayHtml}
+        </div>
+        <div class="clinic-info-col">
+          <div class="clinic-name-row">
+            <h3 class="clinic-card-name">${esc(c.name)}</h3>
+            ${typeLabel&&typeLabel!=='中医科'?`<span class="clinic-type${showDemoType?' is-demo':''}">${esc(typeLabel)}</span>`:''}
+          </div>
+          ${addrRowHtml}
+          ${hoursRowHtml}
+          ${dirsHtml}
+        </div>
+      </button>
+      <div class="clinic-duty-bar" data-duty-count="${duty.count}" data-duty-state="${esc(duty.state)}">
+        <div class="clinic-duty-left">
+          ${avatarsHtml}
+          <span class="clinic-doc-text${duty.textClass?' '+duty.textClass:''}">${esc(duty.text)}</span>
+          ${tagHtml}
+        </div>
+        ${btnHtml}
+      </div>
+    </article>`;
+  }).join('');
+  clinicCarousel.syncAfterRender(items.length);
+  fitClinicCardLayouts();
+}
+if(typeof ResizeObserver!=='undefined'&&$('clinicShell')){
+  new ResizeObserver(()=>fitClinicCardLayouts()).observe($('clinicShell'));
+}
+window.addEventListener('resize',fitClinicCardLayouts,{passive:true});
+
+/* 附近机构用户主动横滑与整卡吸附分页指示（100% 整卡宽度，取消自动轮播，单家机构自动隐藏分页指示器，含横向滑动防误触保护） */
+const clinicCarousel=(()=>{
+  const shell=$('clinicShell');
+  const track=$('clinicTrack');
+  const dotsEl=$('clinicDots');
+  let count=0,activeIdx=0,isProgrammatic=false,progTimer=null,scrollRaf=0;
+  let dragActive=false,dragMoved=false,startX=0,startY=0,startScrollLeft=0,lastScrollLeft=0,suppressClickUntil=0;
+  const reducedMotion=()=>Boolean(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function updateDots(){
+    if(!dotsEl)return;
+    [...dotsEl.querySelectorAll('.clinic-dot')].forEach((btn,i)=>{
+      const on=i===activeIdx;
+      btn.classList.toggle('is-active',on);
+      btn.setAttribute('aria-selected',String(on));
+    });
+  }
+  function getTargetLeft(idx){
+    if(!track||count<=1)return 0;
+    const clamped=Math.min(count-1,Math.max(0,idx));
+    return Math.round(track.clientWidth*clamped);
+  }
+  function goTo(idx,smooth=true){
+    if(!track||count<=1)return;
+    activeIdx=Math.min(count-1,Math.max(0,idx));
+    updateDots();
+    isProgrammatic=true;
+    clearTimeout(progTimer);
+    const targetLeft=getTargetLeft(activeIdx);
+    if(smooth&&!reducedMotion()){
+      track.scrollTo({left:targetLeft,behavior:'smooth'});
+      progTimer=setTimeout(()=>{isProgrammatic=false;},420);
+    }else{
+      track.scrollLeft=targetLeft;
+      lastScrollLeft=targetLeft;
+      progTimer=setTimeout(()=>{isProgrammatic=false;},60);
+    }
+  }
+  function renderDots(){
+    if(!dotsEl)return;
+    const single=count<=1||clinicViewState!=='ready';
+    if(shell)shell.classList.toggle('is-single',single);
+    if(single){
+      dotsEl.hidden=true;
+      dotsEl.innerHTML='';
+      return;
+    }
+    dotsEl.hidden=false;
+    dotsEl.innerHTML=Array.from({length:count},(_,i)=>
+      `<button class="clinic-dot${i===activeIdx?' is-active':''}" type="button" role="tab" aria-selected="${i===activeIdx}" aria-label="第 ${i+1} 家机构" data-clinic-dot="${i}"></button>`
+    ).join('');
+  }
+  function syncFromScroll(){
+    if(!track||count<=1||isProgrammatic||track.clientWidth<=0)return;
+    const nextIdx=Math.min(count-1,Math.max(0,Math.round(track.scrollLeft/track.clientWidth)));
+    if(nextIdx!==activeIdx){
+      activeIdx=nextIdx;
+      updateDots();
+    }
+  }
+  function beginGesture(x,y){
+    dragActive=true;
+    dragMoved=false;
+    startX=x;
+    startY=y;
+    startScrollLeft=track?track.scrollLeft:0;
+  }
+  function moveGesture(x,y){
+    if(!dragActive)return;
+    const dx=Math.abs(x-startX);
+    const dy=Math.abs(y-startY);
+    const dScroll=track?Math.abs(track.scrollLeft-startScrollLeft):0;
+    if((dx>8&&dx>=dy*0.8)||dScroll>6){
+      dragMoved=true;
+      suppressClickUntil=Date.now()+280;
+    }
+  }
+  function endGesture(){
+    if(dragMoved)suppressClickUntil=Date.now()+280;
+    dragActive=false;
+    dragMoved=false;
+  }
+  if(track){
+    track.addEventListener('touchstart',e=>{
+      if(e.touches&&e.touches.length===1)beginGesture(e.touches[0].clientX,e.touches[0].clientY);
+    },{passive:true});
+    track.addEventListener('touchmove',e=>{
+      if(e.touches&&e.touches.length===1)moveGesture(e.touches[0].clientX,e.touches[0].clientY);
+    },{passive:true});
+    track.addEventListener('touchend',endGesture,{passive:true});
+    track.addEventListener('touchcancel',endGesture,{passive:true});
+    track.addEventListener('pointerdown',e=>{
+      if(e.pointerType!=='touch')beginGesture(e.clientX,e.clientY);
+    },{passive:true});
+    track.addEventListener('pointermove',e=>{
+      if(e.pointerType!=='touch')moveGesture(e.clientX,e.clientY);
+    },{passive:true});
+    track.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')endGesture();},{passive:true});
+    track.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')endGesture();},{passive:true});
+    track.addEventListener('scroll',()=>{
+      if(!isProgrammatic&&Math.abs(track.scrollLeft-lastScrollLeft)>2){
+        suppressClickUntil=Date.now()+260;
+      }
+      lastScrollLeft=track.scrollLeft;
+      if(scrollRaf)cancelAnimationFrame(scrollRaf);
+      scrollRaf=requestAnimationFrame(syncFromScroll);
+    },{passive:true});
+    track.addEventListener('click',e=>{
+      if(dragMoved||Date.now()<suppressClickUntil){
+        e.preventDefault();
+        e.stopPropagation();
+        window.__BYKY_CLINIC_SWIPE_GUARD_COUNT__=(window.__BYKY_CLINIC_SWIPE_GUARD_COUNT__||0)+1;
+      }
+    },true);
+  }
+  if(dotsEl){
+    dotsEl.addEventListener('click',e=>{
+      const dot=e.target.closest('[data-clinic-dot]');
+      if(!dot)return;
+      const idx=Number(dot.dataset.clinicDot);
+      if(!Number.isNaN(idx))goTo(idx,true);
+    });
+  }
+  return {
+    syncAfterRender(n){
+      count=Number(n)||0;
+      activeIdx=0;
+      lastScrollLeft=0;
+      if(track){
+        track.scrollLeft=0;
+        requestAnimationFrame(()=>{if(track&&activeIdx===0){track.scrollLeft=0;lastScrollLeft=0;}});
+      }
+      renderDots();
+    },
+    goTo,
+    next:()=>goTo(Math.min(count-1,activeIdx+1),true),
+    isSwipeSuppressed:()=>Boolean(dragMoved||Date.now()<suppressClickUntil),
+    getState:()=>({count,activeIdx,autoplay:false,scrollLeft:track?Math.round(track.scrollLeft):0})
+  };
+})();
+window.BYKY_CLINIC_CAROUSEL=clinicCarousel;
+window.BYKY_RENDER_CLINIC=renderClinic;
+window.BYKY_GET_CLINIC_LIST=()=>clinicList;
+window.BYKY_SET_CLINIC_LIST=nextList=>{if(Array.isArray(nextList)){clinicList=nextList;renderClinic();}};
+
+renderClinic();
+
+/* 每日好习惯（保留既有 localStorage 键名与打卡数据结构；第三层：东方极简细线双色图标） */
+const HABIT_SVGS={
+  rest:'<svg class="habit-icon" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 5.6a8.6 8.6 0 1 0 9.6 11.9 7.2 7.2 0 0 1-9.6-11.9Z" fill="var(--habit-tint)" stroke="var(--habit-stroke)" stroke-width="1.65"/><path d="M19.4 6.2v4.2M17.3 8.3h4.2" stroke="var(--habit-stroke)" stroke-width="1.55"/><circle cx="22.4" cy="12.2" r="1.15" fill="var(--habit-tint)" stroke="var(--habit-stroke)" stroke-width="1.35"/></svg>',
+  diet:'<svg class="habit-icon" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.4 14.4h17.2c0 4.55-3.45 7.45-8.6 7.45s-8.6-2.9-8.6-7.45Z" fill="var(--habit-tint)" stroke="var(--habit-stroke)" stroke-width="1.65"/><path d="M4.6 14.4h18.8" stroke="var(--habit-stroke)" stroke-width="1.65"/><path d="M10.4 21.85l-.55 1.75h8.3l-.55-1.75" stroke="var(--habit-stroke)" stroke-width="1.65"/><path d="M10.1 10.6c-.45-1.15.45-2.15 0-3.3M14 10.2c-.5-1.35.5-2.55 0-3.9M17.9 10.6c-.45-1.15.45-2.15 0-3.3" stroke="var(--habit-stroke)" stroke-width="1.55"/></svg>',
+  exercise:'<svg class="habit-icon" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.2" cy="14.6" r="6.6" fill="var(--habit-tint)"/><circle cx="15.4" cy="6.6" r="2.05" fill="var(--habit-tint)" stroke="var(--habit-stroke)" stroke-width="1.65"/><path d="M7.4 12.6c2.25-1.2 4.6-1.6 7.05-1.05 2.25.5 4.45.25 6.45-1.15" stroke="var(--habit-stroke)" stroke-width="1.65"/><path d="M14.2 11.55l-1.5 5.45" stroke="var(--habit-stroke)" stroke-width="1.65"/><path d="M12.7 17l-4.2 4.65M12.7 17l4.65 1.85 1.85 4.0" stroke="var(--habit-stroke)" stroke-width="1.65"/></svg>',
+  emotion:'<svg class="habit-icon" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 22.2c-.55 0-8.6-5.15-8.6-10.75 0-2.85 2.1-4.95 4.7-4.95 1.7 0 3.15.85 3.9 2.2.75-1.35 2.2-2.2 3.9-2.2 2.6 0 4.7 2.1 4.7 4.95 0 5.6-8.05 10.75-8.6 10.75Z" fill="var(--habit-tint)" stroke="var(--habit-stroke)" stroke-width="1.65"/><path d="M12.1 16.4c.35-3.05 2.65-5.1 5.6-5.15-.1 2.95-2.15 5.15-5.1 5.55a.45.45 0 0 1-.5-.4Z" fill="var(--habit-tint)" stroke="var(--habit-stroke)" stroke-width="1.5"/><path d="M10.8 18.2c.9-1.05 2.1-2.25 3.6-3.4" stroke="var(--habit-stroke)" stroke-width="1.45"/></svg>'
+};
+const HABIT_CHECK_SVG='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.3 6.5 11.2 12.5 5"/></svg>';
+const habits=[
+  {title:'起居',desc:'规律作息',svg:HABIT_SVGS.rest},
+  {title:'饮食',desc:'顺应时令',svg:HABIT_SVGS.diet},
+  {title:'运动',desc:'适度活动',svg:HABIT_SVGS.exercise},
+  {title:'情志',desc:'放松身心',svg:HABIT_SVGS.emotion}
+];
+const HABIT_TERM_FORTUNES={
+  '小雪':'小雪满格！天越冷，越要把小日子过得热气腾腾。',
+  '大雪':'数九寒天 4/4 全亮，这波『冬藏』功夫很到位。',
+  '冬至':'数九寒天 4/4 全亮，这波『冬藏』功夫很到位。',
+  '立春':'春风十里，不如今天规律作息的你。',
+  '春分':'春风十里，不如今天规律作息的你。',
+  '夏至':'大热天还能稳住好习惯，心静自然凉，佩服！',
+  '大暑':'大热天还能稳住好习惯，心静自然凉，佩服！',
+  '白露':'早晚微凉，四项全亮，你把换季拿捏得稳稳的。',
+  '霜降':'早晚微凉，四项全亮，你把换季拿捏得稳稳的。'
+};
+const HABIT_SEASON_FALLBACK={
+  spring:'春日四项全亮，顺着花开的节奏把日子过得轻盈自在。',
+  summer:'夏日节奏稳稳在线，不慌不忙，今天把生活照顾得很好。',
+  autumn:'秋高气爽 4/4 满格，这一份从容松弛感，妥妥满分。',
+  winter:'冬日四项全亮，把节奏放慢、把日子捂暖，今天超会生活。'
+};
+const HABIT_DAILY_FORTUNES=[
+  '今日 4/4 全亮！连老中医路过都要夸一句：会过日子。',
+  '吃好、睡好、动好、心情好——今天你是自己的头号好搭子。',
+  '起居有常、饮食有节，古人写的顺时生活，今天被你过明白了。',
+  '四个小习惯全拿下，身体肯定在悄悄给你鼓掌。',
+  '不慌不卷，顺时而养，今天的生活节奏直接满分。',
+  '今日好状态已存满！奖励自己今晚安心睡个好觉。'
+];
+function getSolarTermFortune(termName){
+  if(HABIT_TERM_FORTUNES[termName])return HABIT_TERM_FORTUNES[termName];
+  if(['立春','雨水','惊蛰','春分','清明','谷雨'].includes(termName))return HABIT_SEASON_FALLBACK.spring;
+  if(['立夏','小满','芒种','夏至','小暑','大暑'].includes(termName))return HABIT_SEASON_FALLBACK.summer;
+  if(['立秋','处暑','白露','秋分','寒露','霜降'].includes(termName))return HABIT_SEASON_FALLBACK.autumn;
+  return HABIT_SEASON_FALLBACK.winter;
+}
+let habitFortuneQueue=[],habitFortuneCurrent='';
+function setHabitFortune(preferTerm){
+  const termQuote=getSolarTermFortune(season);
+  const allQuotes=[termQuote,...HABIT_DAILY_FORTUNES];
+  if(preferTerm||!habitFortuneCurrent){
+    habitFortuneCurrent=termQuote;
+    habitFortuneQueue=HABIT_DAILY_FORTUNES.slice();
+  }else{
+    if(!habitFortuneQueue.length){
+      habitFortuneQueue=allQuotes.filter(q=>q!==habitFortuneCurrent);
+    }
+    const nextIdx=Math.floor(Math.random()*habitFortuneQueue.length);
+    habitFortuneCurrent=habitFortuneQueue.splice(nextIdx,1)[0]||termQuote;
+  }
+  const el=$('habitFortuneText');
+  if(el)el.textContent=habitFortuneCurrent;
+}
+function syncHabitFortuneForSeason(){
+  if(checked.length===4)setHabitFortune(true);
+}
+const dateKey=()=>{let d=new Date();return 'byky-habits-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let day=dateKey(),checked=[],habitAnimTimer=null;
+try{let a=JSON.parse(localStorage.getItem(day)||'[]');if(Array.isArray(a))checked=a.filter(i=>Number.isInteger(i)&&i>=0&&i<4)}catch(e){}
+function ensureHabitNodes(){
+  const box=$('habits');
+  if(box.children.length===habits.length)return;
+  box.innerHTML=habits.map((h,i)=>`<button class="habit" type="button" data-habit="${i}" aria-pressed="false" aria-label="${h.title}：${h.desc}"><span class="habit-badge" aria-hidden="true">${HABIT_CHECK_SVG}</span>${h.svg}<span class="habit-title">${h.title}</span><span class="habit-desc">${h.desc}</span></button>`).join('');
+}
+function renderHabits(opts={}){
+  if(day!==dateKey()){day=dateKey();checked=[];try{checked=JSON.parse(localStorage.getItem(day)||'[]')}catch(e){}}
+  ensureHabitNodes();
+  const count=checked.length,isFull=count===4;
+  const btns=[...$('habits').querySelectorAll('.habit')];
+  btns.forEach((btn,i)=>{
+    const on=checked.includes(i);
+    btn.setAttribute('aria-pressed',String(on));
+    btn.setAttribute('aria-label',`${habits[i].title}：${habits[i].desc}，${on?'已点亮':'未点亮'}`);
+  });
+  const pill=$('habitStatusBtn'),countEl=$('habitCount');
+  if(count===0){
+    pill.dataset.state='empty';
+    countEl.textContent='点击点亮 · 0/4';
+  }else if(isFull){
+    pill.dataset.state='full';
+    countEl.textContent='今日满格 4/4';
+  }else{
+    pill.dataset.state='progress';
+    countEl.textContent=`已点亮 ${count}/4`;
+  }
+  const guide=$('habitGuide'),fortuneWrap=$('habitFortuneWrap');
+  if(isFull){
+    guide.hidden=true;
+    if(opts.celebrate||!habitFortuneCurrent)setHabitFortune(true);
+    fortuneWrap.classList.add('is-open');
+    fortuneWrap.setAttribute('aria-hidden','false');
+  }else{
+    guide.hidden=false;
+    guide.textContent=count===0
+      ? '点一下卡片，点亮今天的第一个好习惯'
+      : `今天已点亮 ${count} 项，按自己的节奏慢慢来。`;
+    fortuneWrap.classList.remove('is-open');
+    fortuneWrap.setAttribute('aria-hidden','true');
+  }
+  const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reducedMotion){
+    clearTimeout(habitAnimTimer);
+    btns.forEach(b=>b.classList.remove('is-pop','is-celebrate'));
+    if(opts.celebrate){
+      void $('habits').offsetWidth;
+      btns.forEach((b,idx)=>{
+        b.style.setProperty('--wave-delay',`${idx*80}ms`);
+        b.classList.add('is-celebrate');
+      });
+      habitAnimTimer=setTimeout(()=>btns.forEach(b=>b.classList.remove('is-celebrate')),950);
+    }else if(Number.isInteger(opts.popIndex)&&btns[opts.popIndex]){
+      const target=btns[opts.popIndex];
+      void target.offsetWidth;
+      target.classList.add('is-pop');
+      habitAnimTimer=setTimeout(()=>target.classList.remove('is-pop'),280);
+    }
+  }
+}
+renderHabits();
+
+/* 医史剧场 & 健康科普 */
+let dramaVideos=[
+  {
+    id:'drama-huatuo',
+    title:'华佗｜医书可焚，医道不灭',
+    cover:'data:image/webp;base64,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',
+    alt:'华佗主题视频封面',
+    duration:null,
+    publisher:{type:'platform',name:'百医可依',avatar:PLATFORM_AVATAR},
+    publishedAt:null,
+    demoPublishedTimeText:'5小时前',
+    isDemoPublishedTime:true,
+    likeCount:0,
+    liked:false
+  },
+  {
+    id:'drama-zzj',
+    title:'张仲景｜从“堂”到“医”的千年传承',
+    cover:'data:image/webp;base64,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',
+    alt:'张仲景主题视频封面',
+    duration:null,
+    publisher:{type:'clinic',name:'金牛善元中医诊所',avatar:CLINIC_SHANYUAN_LOGO},
+    publishedAt:null,
+    demoPublishedTimeText:'4天前',
+    isDemoPublishedTime:true,
+    likeCount:0,
+    liked:false
+  }
+];
+
+let scienceItems=[
+  {
+    id:'sci-sishi',
+    title:'认识中医四时养生',
+    icon:'book',
+    publisher:{type:'platform',name:'百医可依',avatar:PLATFORM_AVATAR},
+    publishedAt:null,
+    likeCount:0,
+    liked:false
+  },
+  {
+    id:'sci-sleep',
+    title:'健康生活中的规律作息',
+    icon:'moon',
+    publisher:{type:'clinic',name:'青羊仁和中医门诊部',avatar:CLINIC_RENHE_LOGO},
+    publishedAt:null,
+    likeCount:0,
+    liked:false
+  }
+];
+
+/* 发布时间动态格式化（正式环境使用后端 publishedAt 时间戳；演示文案 demoPublishedTimeText 与正式字段严格分离） */
+function formatPublishTime(item,now=Date.now()){
+  const raw=item&&typeof item==='object'?item.publishedAt:item;
+  if(raw!==null&&raw!==undefined&&raw!==''){
+    const ts=typeof raw==='number'?raw:(raw instanceof Date?raw.getTime():Date.parse(String(raw)));
+    if(Number.isFinite(ts)){
+      const diff=Math.max(0,now-ts);
+      if(diff<60*1000)return '刚刚';
+      if(diff<60*60*1000)return `${Math.max(1,Math.floor(diff/60000))}分钟前`;
+      if(diff<24*60*60*1000)return `${Math.floor(diff/3600000)}小时前`;
+      if(diff<7*24*60*60*1000)return `${Math.floor(diff/86400000)}天前`;
+      const d=new Date(ts);
+      const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),dayNum=String(d.getDate()).padStart(2,'0');
+      return `${y}-${m}-${dayNum}`;
+    }
+  }
+  if(item&&typeof item==='object'&&item.isDemoPublishedTime&&item.demoPublishedTimeText){
+    return String(item.demoPublishedTimeText);
+  }
+  return '';
+}
+
+const heartSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4 4.2 12.6a4.8 4.8 0 0 1 6.8-6.8L12 6.8l1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.4Z"/></svg>';
+
+function renderPublisherFoot(item,group){
+  const isClinic=item.publisher&&item.publisher.type==='clinic';
+  const pubName=item.publisher&&item.publisher.name?item.publisher.name:'百医可依';
+  const pubAvatar=item.publisher&&item.publisher.avatar?item.publisher.avatar:PLATFORM_AVATAR;
+  const pubTime=formatPublishTime(item);
+  const count=typeof item.likeCount==='number'&&item.likeCount>=0?item.likeCount:0;
+  return `<div class="video-foot">
+    <div class="publisher">
+      <span class="pub-avatar ${isClinic?'is-clinic':''}"><img src="${esc(pubAvatar)}" alt="${esc(pubName)}头像"/></span>
+      <span class="pub-meta">
+        <span class="pub-name">${esc(pubName)}</span>
+        ${pubTime?`<span class="pub-time">${esc(pubTime)}</span>`:''}
+      </span>
+    </div>
+    <button class="like-btn" type="button" data-like-group="${group}" data-like-id="${esc(item.id)}" aria-pressed="${Boolean(item.liked)}" aria-label="${item.liked?'取消点赞':'点赞'}，当前 ${count}">
+      ${heartSvg}
+      <span>${count}</span>
+    </button>
+  </div>`;
+}
+
+function renderVideos(){
+  $('dramaPanel').innerHTML=dramaVideos.map(v=>`<article class="video-card">
+    <button class="video-open" type="button" data-act="content" data-value="${esc(v.title)}">
+      <div class="cover">
+        <img alt="${esc(v.alt)}" src="${v.cover}"/>
+        <span class="play-badge" aria-hidden="true">${icons('play')}</span>
+        ${v.duration?`<span class="duration-badge">${esc(v.duration)}</span>`:''}
+      </div>
+      <h3 class="video-title">${esc(v.title)}</h3>
+    </button>
+    ${renderPublisherFoot(v,'drama')}
+  </article>`).join('');
+
+  $('sciencePanel').innerHTML=scienceItems.map(s=>`<article class="science-card">
+    <button class="science-open" type="button" data-act="content" data-value="${esc(s.title)}">
+      ${icons(s.icon)}
+      <strong>${esc(s.title)}</strong>
+    </button>
+    ${renderPublisherFoot(s,'science')}
+  </article>`).join('');
+}
+renderVideos();
+
+function toggleLike(group,id){
+  const list=group==='science'?scienceItems:dramaVideos;
+  const item=list.find(x=>x.id===id);
+  if(!item)return;
+  item.liked=!item.liked;
+  item.likeCount=Math.max(0,(Number(item.likeCount)||0)+(item.liked?1:-1));
+  renderVideos();
+}
+
+/* 二十四节气统一数据结构与「一节气一特色」文案库（正式环境依中国标准时间与天文精确交节时刻切换） */
+const SEASON_BG_WINTER='linear-gradient(108deg,#F1F6F3 0%,#EBF2EE 52%,#E3EEE8 100%)';
+const SEASON_BG_SPRING='linear-gradient(108deg,#F2F7F2 0%,#EAF3EC 52%,#E3EFE6 100%)';
+const SEASON_BG_SUMMER='linear-gradient(108deg,#F7F6F0 0%,#F2F2EA 52%,#EBF0E8 100%)';
+const SEASON_BG_AUTUMN='linear-gradient(108deg,#F9F5EE 0%,#F4EFE6 52%,#EFE8DC 100%)';
+const SOLAR_TERMS_CONFIG=[
+  {key:'beginning-of-spring',name:'立春',startAt:'2026-02-04T04:02:00+08:00',endAt:'2026-02-18T23:52:00+08:00',tagline:'东风解冻，舒展身心',bgImage:'',themeColor:SEASON_BG_SPRING,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'rain-water',name:'雨水',startAt:'2026-02-18T23:52:00+08:00',endAt:'2026-03-05T21:59:00+08:00',tagline:'细雨初润，春捂防寒',bgImage:'',themeColor:SEASON_BG_SPRING,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'awakening-of-insects',name:'惊蛰',startAt:'2026-03-05T21:59:00+08:00',endAt:'2026-03-20T22:46:00+08:00',tagline:'春雷启蛰，活动筋骨',bgImage:'',themeColor:SEASON_BG_SPRING,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'spring-equinox',name:'春分',startAt:'2026-03-20T22:46:00+08:00',endAt:'2026-04-05T02:40:00+08:00',tagline:'昼夜平分，起居平和',bgImage:'',themeColor:SEASON_BG_SPRING,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'clear-and-bright',name:'清明',startAt:'2026-04-05T02:40:00+08:00',endAt:'2026-04-20T09:39:00+08:00',tagline:'气清景明，踏青舒怀',bgImage:'',themeColor:SEASON_BG_SPRING,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'grain-rain',name:'谷雨',startAt:'2026-04-20T09:39:00+08:00',endAt:'2026-05-05T19:48:00+08:00',tagline:'雨生百谷，清淡轻身',bgImage:'',themeColor:SEASON_BG_SPRING,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'beginning-of-summer',name:'立夏',startAt:'2026-05-05T19:48:00+08:00',endAt:'2026-05-21T08:36:00+08:00',tagline:'风暖初夏，安神静气',bgImage:'',themeColor:SEASON_BG_SUMMER,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'grain-buds',name:'小满',startAt:'2026-05-21T08:36:00+08:00',endAt:'2026-06-05T23:48:00+08:00',tagline:'麦穗初盈，清简戒燥',bgImage:'',themeColor:SEASON_BG_SUMMER,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'grain-in-ear',name:'芒种',startAt:'2026-06-05T23:48:00+08:00',endAt:'2026-06-21T16:24:00+08:00',tagline:'仲夏时忙，午憩怡神',bgImage:'',themeColor:SEASON_BG_SUMMER,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'summer-solstice',name:'夏至',startAt:'2026-06-21T16:24:00+08:00',endAt:'2026-07-07T09:57:00+08:00',tagline:'日长至极，避暑纳凉',bgImage:'',themeColor:SEASON_BG_SUMMER,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'minor-heat',name:'小暑',startAt:'2026-07-07T09:57:00+08:00',endAt:'2026-07-23T03:13:00+08:00',tagline:'温风始至，莫贪寒凉',bgImage:'',themeColor:SEASON_BG_SUMMER,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'major-heat',name:'大暑',startAt:'2026-07-23T03:13:00+08:00',endAt:'2026-08-07T19:43:00+08:00',tagline:'流火盛夏，清润防暑',bgImage:'',themeColor:SEASON_BG_SUMMER,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'beginning-of-autumn',name:'立秋',startAt:'2026-08-07T19:43:00+08:00',endAt:'2026-08-23T10:19:00+08:00',tagline:'凉风初至，早卧收神',bgImage:'',themeColor:SEASON_BG_AUTUMN,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'end-of-heat',name:'处暑',startAt:'2026-08-23T10:19:00+08:00',endAt:'2026-09-07T22:41:00+08:00',tagline:'出暑微凉，安眠解乏',bgImage:'',themeColor:SEASON_BG_AUTUMN,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'white-dew',name:'白露',startAt:'2026-09-07T22:41:00+08:00',endAt:'2026-09-23T08:05:00+08:00',tagline:'夜凉凝露，添衣护暖',bgImage:'',themeColor:SEASON_BG_AUTUMN,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'autumn-equinox',name:'秋分',startAt:'2026-09-23T08:05:00+08:00',endAt:'2026-10-08T14:29:00+08:00',tagline:'平分秋色，润燥安宁',bgImage:'',themeColor:SEASON_BG_AUTUMN,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'cold-dew',name:'寒露',startAt:'2026-10-08T14:29:00+08:00',endAt:'2026-10-23T17:38:00+08:00',tagline:'露寒将霜，暖足防凉',bgImage:'',themeColor:SEASON_BG_AUTUMN,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'frost-descent',name:'霜降',startAt:'2026-10-23T17:38:00+08:00',endAt:'2026-11-07T17:52:00+08:00',tagline:'霜落深秋，温饮暖食',bgImage:'',themeColor:SEASON_BG_AUTUMN,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'beginning-of-winter',name:'立冬',startAt:'2026-11-07T17:52:00+08:00',endAt:'2026-11-22T15:23:00+08:00',tagline:'寒水初凝，早睡归藏',bgImage:'',themeColor:SEASON_BG_WINTER,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'minor-snow',name:'小雪',startAt:'2026-11-22T15:23:00+08:00',endAt:'2026-12-07T10:52:00+08:00',tagline:'初雪微寒，温润藏阳',bgImage:'./assets/season-xiaoxue-branch.webp',themeColor:SEASON_BG_WINTER,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'major-snow',name:'大雪',startAt:'2026-12-07T10:52:00+08:00',endAt:'2026-12-22T04:50:00+08:00',tagline:'仲冬飞雪，避寒就温',bgImage:'',themeColor:SEASON_BG_WINTER,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'winter-solstice',name:'冬至',startAt:'2026-12-22T04:50:00+08:00',endAt:'2027-01-05T22:10:00+08:00',tagline:'一阳初生，静养待春',bgImage:'',themeColor:SEASON_BG_WINTER,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'minor-cold',name:'小寒',startAt:'2027-01-05T22:10:00+08:00',endAt:'2027-01-20T15:30:00+08:00',tagline:'岁末寒深，围炉暖居',bgImage:'',themeColor:SEASON_BG_WINTER,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'},
+  {key:'major-cold',name:'大寒',startAt:'2027-01-20T15:30:00+08:00',endAt:'2027-02-04T09:46:00+08:00',tagline:'寒极春近，从容守岁',bgImage:'',themeColor:SEASON_BG_WINTER,titleColor:'#2C251E',detailUrl:'./pages/solar-terms/index.html'}
+];
+const terms=SOLAR_TERMS_CONFIG.map(t=>t.name);
+let currentSolarTerm=SOLAR_TERMS_CONFIG.find(t=>t.key==='minor-snow')||SOLAR_TERMS_CONFIG[0];
+
+/* 正式环境：依据中国标准时间（UTC+8）与精确交节时刻自动匹配当前节气 */
+function resolveCurrentSolarTerm(now=new Date(),config=SOLAR_TERMS_CONFIG){
+  const ts=now instanceof Date?now.getTime():Date.parse(String(now));
+  if(Number.isFinite(ts)&&Array.isArray(config)){
+    const hit=config.find(t=>{
+      const s=Date.parse(t.startAt),e=Date.parse(t.endAt);
+      return Number.isFinite(s)&&Number.isFinite(e)&&ts>=s&&ts<e;
+    });
+    if(hit)return hit;
+  }
+  return config.find(t=>t.key==='minor-snow')||config[0];
+}
+
+function setSeason(v){
+  const item=typeof v==='object'&&v
+    ? v
+    : (SOLAR_TERMS_CONFIG.find(t=>t.name===v||t.key===v)||currentSolarTerm);
+  if(!item)return;
+  currentSolarTerm=item;
+  season=item.name;
+  $('seasonName').textContent=item.name;
+  $('seasonLine').textContent=item.tagline||'顺时而养';
+  const card=$('seasonCard');
+  const img=$('seasonImg');
+  card.style.setProperty('--season-bg',item.themeColor||SEASON_BG_WINTER);
+  card.style.setProperty('--season-title','#1E3E34');
+  if(item.bgImage){
+    img.hidden=false;
+    img.src=item.bgImage;
+    card.classList.add('has-bg');
+  }else{
+    img.hidden=true;
+    img.removeAttribute('src');
+    card.classList.remove('has-bg');
+  }
+  if(typeof syncHabitFortuneForSeason==='function')syncHabitFortuneForSeason();
+}
+$('seasonImg').addEventListener('error',()=>{
+  $('seasonImg').hidden=true;
+  $('seasonCard').classList.remove('has-bg');
+});
+setSeason(currentSolarTerm);
+
+window.BYKY_HOME={
+  setClinicState(state){clinicViewState=state;renderClinic();},
+  setClinics(list){clinicList=Array.isArray(list)?list:[];clinicViewState='ready';renderClinic();},
+  resolveClinicBusinessHours,
+  resolveClinicDutyData,
+  fitClinicCardLayouts,
+  setDramaVideos(list){dramaVideos=Array.isArray(list)?list:[];renderVideos();},
+  setScienceItems(list){scienceItems=Array.isArray(list)?list:[];renderVideos();},
+  formatPublishTime,
+  getSolarTermsConfig:()=>SOLAR_TERMS_CONFIG,
+  resolveCurrentSolarTerm,
+  setSolarTerm:setSeason
+};
+
+const tests=[
+  ['中医体质自测','参考中医体质相关国家标准，认识九种基本体质及自身倾向，结果仅供自我了解参考。'],
+  ['成人体重自测','了解体重状况，结合身高与体重信息辅助日常健康管理，仅供自我了解参考。'],
+  ['高龄老年人体重评估','面向80岁及以上高龄老年人群的体重评估工具，便于关注日常营养与体重变化。'],
+  ['成人睡眠问题自测','了解近期睡眠状况，回顾入睡、睡眠维持与日间精力表现，仅供自我了解参考。']
+];
+const groups={
+  '中医·治未病':['不限科室','中医内科','中医妇科','中医儿科','治未病科','中西医结合科'],
+  '理疗推拿':['针推康复科','针灸科','推拿科','康复医学科']
+};
+
+const next=(actName,v,label)=>`<button class="listbtn" data-act="${actName}" data-value="${esc(v)}">${esc(label||v)}${icons('chev')}</button>`;
+function openSheet(title,body){
+  if($('overlay').hidden)previousFocus=document.activeElement;
+  $('sheetTitle').textContent=title;
+  $('sheetBody').innerHTML=body;
+  $('overlay').hidden=false;
+  $('app').inert=true;
+  document.body.style.overflow='hidden';
+  $('close').focus();
+}
+function closeSheet(){
+  $('overlay').hidden=true;
+  $('app').inert=false;
+  document.body.style.overflow='';
+  previousFocus?.focus();
+}
+function toast(s,duration=1900){
+  $('toast').textContent=s;
+  $('toast').hidden=false;
+  clearTimeout(window._toast);
+  window._toast=setTimeout(()=>$('toast').hidden=true,duration);
+}
+function find(v,keyword=''){
+  const kw=String(keyword||'').trim();
+  if(kw){
+    openSheet(v,`<p><span class="pill">${esc(city)}</span>　关键词：${esc(kw)}</p><p>请选择进入对应服务专区检索相关医师、诊所或养生项目。</p>${next('searchMedical',kw,`在「中医·治未病」中找“${kw}”`)}${next('searchWellness',kw,`在「养生保健（非医疗）」中找“${kw}”`)}${next('city','','切换城市')}`);
+    return;
+  }
+  openSheet(v,`<p><span class="pill">${esc(city)}</span>　${esc(v)}</p><p>根据所选城市、常见症状与服务项目查看相关机构、医师及可预约时段。</p>${next('service','中医·治未病','进入「中医·治未病」找医生')}${next('service','养生保健','进入「养生保健（非医疗）」选项目')}${next('city','','切换城市')}`);
+}
+
+function act(a,v){
+  switch(a){
+    case 'home':
+      closeSheet();window.scrollTo({top:0,behavior:'smooth'});break;
+    case 'city':
+      openSheet('选择城市','<p>无需定位授权即可手动选择城市。</p><div class="options">'+['成都','绵阳','重庆','昆明','拉萨','呼和浩特'].map(c=>`<button class="option ${city===c?'selected':''}" data-act="setcity" data-value="${c}">${c}</button>`).join('')+'</div>');
+      break;
+    case 'setcity':
+      city=v;try{sessionStorage.setItem('byky_selected_city_v1',city)}catch(e){}updateHomeCity();renderClinic();closeSheet();break;
+    case 'find':
+      find(v);break;
+    case 'searchMedical':
+      try{sessionStorage.setItem('byky_selected_city_v1',city)}catch(e){}
+      location.href='./pages/preventive-care/index.html?city='+encodeURIComponent(city)+'&keyword='+encodeURIComponent(v||'');
+      break;
+    case 'searchWellness':
+      try{sessionStorage.setItem('byky_selected_city_v1',city)}catch(e){}
+      location.href='./pages/wellness/index.html?city='+encodeURIComponent(city)+'&keyword='+encodeURIComponent(v||'');
+      break;
+    case 'clinicDetail':{
+      const items=renderedClinics;
+      const idx=v!==''&&!Number.isNaN(Number(v))?Number(v):0;
+      const cur=items[idx]||items[0];
+      if(!cur){toast('当前暂无机构详情');break;}
+      const dirInfo=resolveClinicDirections(cur);
+      const phoneInfo=resolvePublicClinicPhone(cur);
+      const hoursInfo=resolveClinicBusinessHours(cur);
+      const distText=getClinicDistanceText(cur);
+      const duty=resolveClinicDutyData(cur);
+      const fullAddr=[cur.address||cur.district,distText].filter(Boolean).join(' · ');
+      const rows=[
+        dirInfo.departments.length?`<div class="sheet-clinic-row"><span class="sheet-clinic-key">核准科室</span><span class="sheet-clinic-val">${esc(dirInfo.departments.join(' · '))}</span></div>`:'',
+        dirInfo.institutionDirections.length?`<div class="sheet-clinic-row"><span class="sheet-clinic-key">机构方向</span><div class="sheet-clinic-val"><div class="sheet-dir-list">${dirInfo.institutionDirections.map(t=>`<span class="sheet-dir-chip">${esc(t)}</span>`).join('')}</div></div></div>`:'',
+        dirInfo.physicianDirections.length?`<div class="sheet-clinic-row"><span class="sheet-clinic-key">医师方向</span><div class="sheet-clinic-val"><div class="sheet-dir-list">${dirInfo.physicianDirections.map(t=>`<span class="sheet-dir-chip">${esc(t)}</span>`).join('')}</div><div class="muted" style="margin-top:4px">以上为该机构出诊医师已核验接诊方向，具体诊疗范围以机构核准科室及医师排班为准。</div></div></div>`:'',
+        fullAddr?`<div class="sheet-clinic-row"><span class="sheet-clinic-key">机构地址</span><span class="sheet-clinic-val">${esc(fullAddr)}</span></div>`:'',
+        `<div class="sheet-clinic-row"><span class="sheet-clinic-key">营业时间</span><span class="sheet-clinic-val">${esc(hoursInfo.detailText)}</span></div>`,
+        phoneInfo?`<div class="sheet-clinic-row"><span class="sheet-clinic-key">联系电话</span><span class="sheet-clinic-val"><a class="sheet-tel-link" href="tel:${esc(phoneInfo.dial)}" data-clinic-phone="${esc(phoneInfo.display)}" data-clinic-name="${esc(cur.name)}">${clinicPhoneSvg}<span>${esc(phoneInfo.display)}</span></a>${cur.isDemoPhone?'<span class="muted">（原型公开演示号）</span>':''}</span></div>`:'',
+        `<div class="sheet-clinic-row"><span class="sheet-clinic-key">出诊排班</span><span class="sheet-clinic-val">${esc(duty.detailText)}</span></div>`
+      ].filter(Boolean).join('');
+      const canBook=duty.state==='A_available'||duty.state==='B_full_future'||duty.state==='C_future_only';
+      const primaryBtnLabel=duty.state==='A_available'?'预约看诊':'查看后续排班';
+      openSheet('机构详情',`<p><strong>${esc(cur.name)}</strong>${cur.verified?' <span class="pill">已核验</span>':''}</p>${rows}${cur.verified?'<p class="muted">「已核验」仅代表机构信息与资质已完成核验，不代表医疗质量、诊疗效果或平台推荐。</p>':''}${canBook?`<button class="action" data-act="booking" data-value="${idx}" type="button">${primaryBtnLabel}</button>`:''}<button class="action-secondary" data-act="searchMedical" data-value="${esc(cur.name)}" type="button">在「中医·治未病」查看该机构医师</button>`);
+      break;
+    }
+    case 'booking':{
+      const items=renderedClinics;
+      const idx=v!==''&&!Number.isNaN(Number(v))?Number(v):0;
+      const cur=items[idx]||items[0];
+      if(!cur){toast('当前暂无可预约机构');break;}
+      const meta=formatClinicMeta(cur);
+      const duty=resolveClinicDutyData(cur);
+      const addr=String(cur.address||'').trim();
+      const hoursInfo=resolveClinicBusinessHours(cur);
+      if(duty.state==='D_no_schedule'||duty.state==='B_full_only'){
+        toast(duty.detailText,2200);
+        break;
+      }
+      if(duty.state==='E_error'||duty.state==='E_unconnected'){
+        toast('排班数据暂不可用，请稍后重试',2200);
+        break;
+      }
+      const sheetHeading=duty.state==='A_available'?'预约看诊':'查看出诊排班';
+      const leadCopy=duty.state==='A_available'
+        ? `${duty.text}，请选择医生、就诊日期与就诊人后继续预约。`
+        : (duty.state==='B_full_future'
+          ? `${duty.text}，今日号源已满，可继续选择后续开放日期的医生与时段预约。`
+          : '今日暂无医师出诊，可查看该机构后续日期的开放排班并预约。');
+      openSheet(sheetHeading,`<p><strong>${esc(cur.name)}</strong></p>${meta?`<p>${esc(meta)}</p>`:''}${addr?`<p>地址：${esc(addr)}</p>`:''}${hoursInfo.visible?`<p>营业时间：${esc(hoursInfo.text)}</p>`:''}<p>${esc(leadCopy)}</p><p class="muted">可预约号源及出诊排班以医疗机构实时开放信息为准。</p><button class="action" data-act="searchMedical" data-value="${esc(cur.name)}" type="button">选择该机构医师与排班</button>`);
+      break;
+    }
+    case 'retryClinicSchedule':
+      toast('排班实时接口暂未接入，请稍后重试或点击机构查看详情',2200);
+      break;
+    case 'service':
+      try{sessionStorage.setItem('byky_selected_city_v1',city)}catch(e){}
+      if(v==='中医·治未病'||v==='中医 · 治未病'){location.href='./pages/preventive-care/index.html?city='+encodeURIComponent(city);break;}
+      if(v==='养生保健'){location.href='./pages/wellness/index.html?city='+encodeURIComponent(city);break;}
+      if(v==='理疗推拿'){location.href='./pages/physiotherapy/index.html';break;}
+      if(v==='慢病门诊'){location.href='./pages/chronic-care/index.html';break;}
+      openSheet(v,`<p>选择相关科室或服务，查看医疗机构实际提供的服务及预约时段。</p><div class="options">${(groups[v]||[]).map(x=>`<button class="option" data-act="find" data-value="${esc(x)}">${esc(x)}</button>`).join('')}</div><p class="muted">页面仅展示客观服务信息，不提供诊断或治疗推荐。</p>`);
+      break;
+    case 'ethnic':
+      try{sessionStorage.setItem('byky_selected_city_v1',city)}catch(e){}
+      if(v==='全部民族医'){
+        location.href='./pages/ethnic-medicine/index.html?city='+encodeURIComponent(city);
+      }else{
+        const matchedEthnic=ethnicStore?ethnicStore.findCategory(v):null;
+        const ethnicId=matchedEthnic?matchedEthnic.id:v;
+        location.href='./pages/institutions/index.html?ethnic='+encodeURIComponent(ethnicId)+'&city='+encodeURIComponent(city);
+      }
+      break;
+    case 'tests':
+      openSheet('问卷测评',tests.map(t=>next('test',t[0])).join('')+'<p class="muted">健康自测结果仅供自我了解参考，不作为诊断和治疗依据。</p>');
+      break;
+    case 'test':
+      openSheet(v,`<p>${esc(tests.find(x=>x[0]===v)?.[1]||'')}</p><p class="muted">进入对应测评后查看问卷说明与测评内容。</p>${next('tests','','查看全部测评')}`);
+      break;
+    case 'calendar':
+      openSheet('二十四节气日历','<p>选择节气查看养生内容与节气文化。</p><div class="options" style="grid-template-columns:repeat(4,1fr)">'+terms.map(t=>`<button class="option season-option ${t===season?'selected':''}" data-act="setseason" data-value="${t}">${t}</button>`).join('')+'</div>');
+      break;
+    case 'setseason':
+      setSeason(v);closeSheet();break;
+    case 'season':
+      location.href=(currentSolarTerm&&currentSolarTerm.detailUrl)||'./pages/solar-terms/index.html';
+      break;
+    case 'habitlog':
+      openSheet('每日好习惯记录',`<p>已记录 ${checked.length}/4 项。记录仅存于当前设备本地。</p>${habits.map((h,i)=>`<div class="listbtn">${h.title} · ${h.desc}<span style="color:#1E6049">${checked.includes(i)?'已记录':'未记录'}</span></div>`).join('')}<p class="muted">按个人情况自主选择，不对健康程度评分。</p><button class="action" data-act="clearhabits">清除今日记录</button>`);
+      break;
+    case 'clearhabits':
+      checked=[];try{localStorage.removeItem(day)}catch(e){}renderHabits();closeSheet();toast('已清除今日记录');break;
+    case 'nextFortune':
+      if(checked.length===4)setHabitFortune(false);
+      break;
+    case 'content':
+      openSheet(v,'<p>查看内容详情。</p><p class="muted">阅读时不附加具体医疗服务推广信息。</p>');
+      break;
+    case 'videos':
+      openSheet('医史剧场 / 健康科普',dramaVideos.map(x=>next('content',x.title)).join('')+scienceItems.map(x=>next('content',x.title)).join(''));
+      break;
+    case 'articles':
+      openSheet('文化资讯',next('content','《难经》为什么要问81个“难题”？')+next('content','今天的《伤寒论》，还是张仲景当年的那本吗？')+next('content','藏医为什么把医学知识画进曼唐？'));
+      break;
+    case 'mine':
+      openSheet('我的','<p>查看预约记录、家庭成员与设置。</p>'+next('habitlog','','今日好习惯'));
+      break;
+  }
+}
+
+/* 全局点击委派（排序模式下隔离业务入口点击） */
+document.addEventListener('click',e=>{
+  if(document.body.classList.contains('is-sorting')&&e.target.closest('#sortableMain')&&!e.target.closest('.sort-bar')){
+    e.preventDefault();
+    e.stopPropagation();
+    return;
+  }
+  const likeBtn=e.target.closest('[data-like-id]');
+  if(likeBtn){
+    e.stopPropagation();
+    toggleLike(likeBtn.dataset.likeGroup,likeBtn.dataset.likeId);
+    return;
+  }
+  const phoneLink=e.target.closest('a[data-clinic-phone]');
+  if(phoneLink){
+    if(phoneLink.closest('#clinicTrack')&&typeof clinicCarousel!=='undefined'&&clinicCarousel.isSwipeSuppressed()){
+      e.preventDefault();
+      e.stopPropagation();
+      window.__BYKY_CLINIC_SWIPE_GUARD_COUNT__=(window.__BYKY_CLINIC_SWIPE_GUARD_COUNT__||0)+1;
+      return;
+    }
+    const phoneNum=phoneLink.dataset.clinicPhone||'';
+    const clinicName=phoneLink.dataset.clinicName||'';
+    window.__BYKY_LAST_DIAL__={phone:phoneNum,href:phoneLink.getAttribute('href')||'',clinicName,ts:Date.now()};
+    toast('正在调用拨号：'+phoneNum,2000);
+    return;
+  }
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.closest('#clinicTrack')&&typeof clinicCarousel!=='undefined'&&clinicCarousel.isSwipeSuppressed()){
+    e.preventDefault();
+    e.stopPropagation();
+    window.__BYKY_CLINIC_SWIPE_GUARD_COUNT__=(window.__BYKY_CLINIC_SWIPE_GUARD_COUNT__||0)+1;
+    return;
+  }
+  if(b.hasAttribute('data-habit')){
+    const i=+b.dataset.habit;
+    const prevCount=checked.length;
+    const turningOn=!checked.includes(i);
+    checked=turningOn?[...checked,i]:checked.filter(n=>n!==i);
+    try{localStorage.setItem(day,JSON.stringify(checked))}catch(e){}
+    const reachedFull=prevCount<4&&checked.length===4;
+    renderHabits({popIndex:turningOn&&!reachedFull?i:null,celebrate:reachedFull});
+    if(reachedFull)toast('✨ 今日 4/4 全亮！生活节奏拿捏得稳稳的',2800);
+  }
+  if(b.dataset.act)act(b.dataset.act,b.dataset.value||'');
+},true);
+
+$('searchForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(document.body.classList.contains('is-sorting'))return;
+  const q=$('query').value.trim();
+  if(q)find('搜索：'+q,q);
+  else toast('请输入常见病、医师、诊所或养生项目');
+});
+$('close').addEventListener('click',closeSheet);
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeSheet()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('overlay').hidden)closeSheet();
+  if(e.key==='Tab'&&!$('overlay').hidden){
+    const f=[...$('overlay').querySelectorAll('button:not([disabled]),a[href]')];
+    if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1)?.focus()}
+    else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0]?.focus()}
+  }
+});
+
+function selectTab(science){
+  if(document.body.classList.contains('is-sorting'))return;
+  $('tabDrama').setAttribute('aria-selected',String(!science));
+  $('tabScience').setAttribute('aria-selected',String(science));
+  $('dramaPanel').hidden=science;
+  $('sciencePanel').hidden=!science;
+}
+$('tabDrama').addEventListener('click',()=>selectTab(false));
+$('tabScience').addEventListener('click',()=>selectTab(true));
+
+/* =========================================================
+   会议演示版块自由排序模块（独立隔离，保持原样）
+   ========================================================= */
+(()=>{
+  const meetingParams=new URLSearchParams(location.search);
+  if(meetingParams.has('layout')||(window.parent!==window&&meetingParams.get('meetingPreview')==='1'))return;
+  const STORAGE_KEY='byky-home-module-order-v2';
+  const DEFAULT_ORDER=['hero','clinic','ethnic','selftest','season','videos','articles'];
+  const mainEl=$('sortableMain');
+  const orderListEl=$('demoOrderList');
+  const statusEl=$('demoStatus');
+  const btnStart=$('btnStartSort');
+  const btnFinish=$('btnFinishSort');
+  const btnReset=$('btnResetSort');
+  const btnCopy=$('btnCopySort');
+
+  const getBlocks=()=>[...mainEl.querySelectorAll(':scope > .sort-block')];
+
+  function ensureSortBars(){
+    getBlocks().forEach(block=>{
+      if(block.querySelector(':scope > .sort-bar'))return;
+      const bar=document.createElement('div');
+      bar.className='sort-bar';
+      bar.innerHTML=`<span class="sort-title"><span class="sort-idx"></span><span class="sort-name">${esc(block.dataset.sortLabel)}</span></span>
+        <span class="sort-ctrls">
+          <button class="sort-step" data-move="up" type="button" aria-label="上移${esc(block.dataset.sortLabel)}" title="上移">↑</button>
+          <button class="sort-step" data-move="down" type="button" aria-label="下移${esc(block.dataset.sortLabel)}" title="下移">↓</button>
+          <span class="sort-handle" role="button" tabindex="0" aria-label="拖动${esc(block.dataset.sortLabel)}">⋮⋮ 拖动</span>
+        </span>`;
+      block.prepend(bar);
+    });
+  }
+
+  function syncOrderUI(persist){
+    const blocks=getBlocks();
+    blocks.forEach((b,idx)=>{
+      const idxEl=b.querySelector(':scope > .sort-bar .sort-idx');
+      if(idxEl)idxEl.textContent=String(idx+1);
+      const upBtn=b.querySelector(':scope > .sort-bar [data-move="up"]');
+      const dnBtn=b.querySelector(':scope > .sort-bar [data-move="down"]');
+      if(upBtn)upBtn.disabled=idx===0;
+      if(dnBtn)dnBtn.disabled=idx===blocks.length-1;
+    });
+    if(orderListEl){
+      orderListEl.innerHTML=blocks.map((b,i)=>`<li><b>${i+1}.</b><span>${esc(b.dataset.sortLabel)}</span></li>`).join('');
+    }
+    if(persist){
+      try{localStorage.setItem(STORAGE_KEY,JSON.stringify(blocks.map(b=>b.dataset.sortId)))}catch(e){}
+    }
+  }
+
+  function applyOrder(ids){
+    if(!Array.isArray(ids)||!ids.length)return;
+    const map=new Map(getBlocks().map(b=>[b.dataset.sortId,b]));
+    const ordered=[];
+    ids.forEach(id=>{if(map.has(id)){ordered.push(map.get(id));map.delete(id);}});
+    map.forEach(b=>ordered.push(b));
+    ordered.forEach(b=>mainEl.appendChild(b));
+    syncOrderUI(false);
+  }
+
+  function loadSavedOrder(){
+    try{
+      const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+      if(Array.isArray(saved)&&saved.length===DEFAULT_ORDER.length){
+        applyOrder(saved);
+        return;
+      }
+    }catch(e){}
+    syncOrderUI(false);
+  }
+
+  function setSortingMode(on){
+    if(on)ensureSortBars();
+    document.body.classList.toggle('is-sorting',on);
+    btnStart.hidden=on;
+    btnFinish.hidden=!on;
+    statusEl.textContent=on?'排序中':'已关闭';
+    syncOrderUI(false);
+  }
+
+  function formatOrderText(){
+    const lines=getBlocks().map((b,i)=>`${i+1}. ${b.dataset.sortLabel}`);
+    return '百医可依小程序首页版块顺序：\n'+lines.join('\n');
+  }
+
+  async function copyOrderText(){
+    const text=formatOrderText();
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(text);
+      }else{
+        throw new Error('fallback');
+      }
+    }catch(e){
+      const ta=document.createElement('textarea');
+      ta.value=text;
+      ta.style.cssText='position:fixed;left:-9999px;top:0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    window.__BYKY_LAST_COPIED_ORDER__=text;
+    toast('已复制当前版块顺序');
+  }
+
+  btnStart.addEventListener('click',()=>{setSortingMode(true);toast('已开启版块排序，可拖动或上下移');});
+  btnFinish.addEventListener('click',()=>{syncOrderUI(true);setSortingMode(false);toast('排序已保存');});
+  btnReset.addEventListener('click',()=>{
+    applyOrder(DEFAULT_ORDER);
+    try{localStorage.removeItem(STORAGE_KEY)}catch(e){}
+    toast('已恢复默认版块顺序');
+  });
+  btnCopy.addEventListener('click',copyOrderText);
+
+  mainEl.addEventListener('click',e=>{
+    const step=e.target.closest('.sort-step');
+    if(!step||!document.body.classList.contains('is-sorting'))return;
+    e.stopPropagation();
+    const block=step.closest('.sort-block');
+    if(!block)return;
+    if(step.dataset.move==='up'&&block.previousElementSibling){
+      mainEl.insertBefore(block,block.previousElementSibling);
+      syncOrderUI(true);
+      block.scrollIntoView({block:'nearest',behavior:'smooth'});
+    }else if(step.dataset.move==='down'&&block.nextElementSibling){
+      mainEl.insertBefore(block.nextElementSibling,block);
+      syncOrderUI(true);
+      block.scrollIntoView({block:'nearest',behavior:'smooth'});
+    }
+  });
+
+  let dragState=null;
+  function autoScrollStep(){
+    if(!dragState)return;
+    const y=dragState.clientY,vh=window.innerHeight,edge=92;
+    let delta=0;
+    if(y<edge)delta=-Math.ceil((edge-y)/7);
+    else if(y>vh-edge)delta=Math.ceil((y-(vh-edge))/7);
+    if(delta!==0){
+      window.scrollBy(0,delta);
+      updatePlaceholder(dragState.clientY);
+    }
+    dragState.raf=requestAnimationFrame(autoScrollStep);
+  }
+
+  function updatePlaceholder(clientY){
+    if(!dragState)return;
+    const siblings=getBlocks().filter(b=>b!==dragState.block);
+    let inserted=false;
+    for(const sib of siblings){
+      const r=sib.getBoundingClientRect();
+      if(clientY<r.top+r.height/2){
+        mainEl.insertBefore(dragState.placeholder,sib);
+        inserted=true;
+        break;
+      }
+    }
+    if(!inserted)mainEl.appendChild(dragState.placeholder);
+  }
+
+  mainEl.addEventListener('pointerdown',e=>{
+    if(!document.body.classList.contains('is-sorting'))return;
+    if(e.target.closest('.sort-step'))return;
+    const bar=e.target.closest('.sort-bar');
+    if(!bar)return;
+    const block=bar.closest('.sort-block');
+    if(!block)return;
+    e.preventDefault();
+    const rect=block.getBoundingClientRect();
+    const ph=document.createElement('div');
+    ph.className='sort-placeholder';
+    ph.style.height=rect.height+'px';
+    ph.textContent='松手放置「'+block.dataset.sortLabel+'」';
+    block.after(ph);
+
+    block.classList.add('sort-dragging');
+    block.style.left=rect.left+'px';
+    block.style.top=rect.top+'px';
+    block.style.width=rect.width+'px';
+
+    dragState={
+      pointerId:e.pointerId,
+      block,
+      placeholder:ph,
+      offsetY:e.clientY-rect.top,
+      clientY:e.clientY,
+      raf:null
+    };
+    bar.setPointerCapture?.(e.pointerId);
+    dragState.raf=requestAnimationFrame(autoScrollStep);
+  });
+
+  window.addEventListener('pointermove',e=>{
+    if(!dragState||e.pointerId!==dragState.pointerId)return;
+    dragState.clientY=e.clientY;
+    dragState.block.style.top=(e.clientY-dragState.offsetY)+'px';
+    updatePlaceholder(e.clientY);
+  });
+
+  function endDrag(e){
+    if(!dragState||(e&&e.pointerId!==undefined&&e.pointerId!==dragState.pointerId))return;
+    if(dragState.raf)cancelAnimationFrame(dragState.raf);
+    const {block,placeholder}=dragState;
+    block.classList.remove('sort-dragging');
+    block.style.left='';
+    block.style.top='';
+    block.style.width='';
+    placeholder.replaceWith(block);
+    dragState=null;
+    syncOrderUI(true);
+  }
+  window.addEventListener('pointerup',endDrag);
+  window.addEventListener('pointercancel',endDrag);
+
+  ensureSortBars();
+  loadSavedOrder();
+  const params=new URLSearchParams(location.search);
+  if(params.get('layoutEdit')==='1'){
+    document.body.classList.add('layout-edit-url');
+    setSortingMode(true);
+  }
+  window.BYKY_LAYOUT_DEMO={
+    start:()=>setSortingMode(true),
+    finish:()=>{syncOrderUI(true);setSortingMode(false);},
+    reset:()=>{applyOrder(DEFAULT_ORDER);try{localStorage.removeItem(STORAGE_KEY)}catch(e){}},
+    getOrder:()=>getBlocks().map(b=>b.dataset.sortId),
+    formatOrderText
+  };
+})();
+</script>
+<script src="./assets/js/safe-area-demo.js"></script>
+<script src="../shared/layout.js" data-version="green"></script>
+</body>
+</html>

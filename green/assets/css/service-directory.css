@@ -1,0 +1,2104 @@
+/* ==========================================================================
+ * 百医可依小程序 V2.4 · 二级检索页质感重构视觉规范
+ * （纯白通透顶栏 + 无框文字筛选 + 宋黑气韵 + 四层医生卡 & 一体流养生卡）
+ * --------------------------------------------------------------------------
+ * 核心视觉原则（V2.4）：
+ * 1. 纯白通透顶栏（#FFFFFF）+ 极清淡列表垫底（#F6F7F5）+ 纯白轻影无框卡片（#FFFFFF），
+ *    彻底告别全屏米灰发浑与灰压灰。
+ * 2. 宋定气韵、黑保效率：仅顶部居中标题（.nav-title）与无头像姓氏圆印（.doc-surname-stamp）
+ *    使用宋体（--font-serif），其余正文、数字、检索与按钮统一思源黑体（--font-sans）。
+ * 3. 松烟青（#1E6049）克制稀缺使用，仅落于主按钮、搜索文字与激活态；
+ *    温润赭金（#C48248 / #B06A2E）小面积点睛医龄、诊查费与价格。
+ * 4. 养生一级分类严格锁死单行横向滑动 + 右侧白雾渐隐；养生卡片采用左图右文一体流无分割线版式。
+ * 5. 全站严禁纯黑/暗色背景，全面屏安全区 Token 与 safe-area-demo.js 保持一致。
+ * ========================================================================== */
+
+
+:root {
+  --bg: #FFFFFF;
+  --list-bg: #F6F7F5;
+  --paper: #FFFFFF;
+  --surface-soft: #F4F5F4;
+  --surface-muted: #EFEFED;
+
+  /* 青灰墨色层级（替代死黑） */
+  --ink: #1F2622;
+  --sub: #58625D;
+  --muted: #8C9590;
+  --line: rgba(30, 62, 52, 0.07);
+  --line-soft: rgba(30, 62, 52, 0.045);
+
+  /* 唯一主色：松烟青（克制稀缺使用） */
+  --brand: #1E6049;
+  --brand-dark: #1E3E34;
+  --brand-soft: #EDF4F1;
+  --brand-line: #CFE2DA;
+
+  /* 小面积点缀色：温润赭金 */
+  --accent: #C48248;
+  --accent-ink: #A86830;
+  --accent-fee: #B06A2E;
+  --accent-soft: #FBF4EC;
+
+  /* 轻盈柔投影 */
+  --shadow-card: 0 2px 14px rgba(30, 62, 52, 0.045);
+
+  /* 宋定气韵、黑保效率 双字体体系 */
+  --font-sans:"Baiyi Sans SC",sans-serif;
+  --font-serif:"Baiyi Serif SC",serif;
+
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  /* 全面屏安全区域 Token（与首页及 safe-area-demo.js 保持一致） */
+  --safe-top: 0px;
+  --safe-bottom: 0px;
+  --safe-left: 0px;
+  --safe-right: 0px;
+  --demo-safe-top: 0px;
+  --demo-safe-bottom: 0px;
+  --eff-safe-top: max(var(--safe-top), var(--demo-safe-top));
+  --eff-safe-bottom: max(var(--safe-bottom), var(--demo-safe-bottom));
+
+  --nav-height: 46px;
+}
+
+@supports (padding-top: constant(safe-area-inset-top)) {
+  :root {
+    --safe-top: constant(safe-area-inset-top);
+    --safe-bottom: constant(safe-area-inset-bottom);
+    --safe-left: constant(safe-area-inset-left);
+    --safe-right: constant(safe-area-inset-right);
+  }
+}
+
+@supports (padding-top: env(safe-area-inset-top)) {
+  :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+  }
+}
+
+@media (min-width: 760px) and (any-pointer: fine) {
+  :root {
+    --demo-safe-top: 59px;
+    --demo-safe-bottom: 34px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: #ECEEEB;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+}
+
+@media (max-width: 599px) {
+  html,
+  body {
+    background: var(--list-bg);
+  }
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+button:active:not(:disabled) {
+  opacity: 0.78;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+svg {
+  display: block;
+  flex: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--list-bg);
+  padding-bottom: calc(28px + var(--eff-safe-bottom));
+  position: relative;
+}
+
+@media (min-width: 760px) {
+  .app {
+    box-shadow: 0 8px 44px rgba(30, 62, 52, 0.09);
+  }
+}
+
+/* ==========================================================================
+ * 1. 纯白通透原生导航栏与城市入口（宋体主标题定调）
+ * ========================================================================== */
+.top-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #FFFFFF;
+  padding-top: var(--eff-safe-top);
+}
+
+.top-nav {
+  height: var(--nav-height);
+  display: grid;
+  grid-template-columns: 94px 1fr 94px;
+  align-items: center;
+  padding: 0 calc(14px + var(--safe-right)) 0 calc(14px + var(--safe-left));
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nav-back {
+  width: 34px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  margin-left: -6px;
+  color: var(--ink);
+  flex: none;
+}
+
+.nav-back svg {
+  width: 21px;
+  height: 21px;
+}
+
+.nav-city {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--brand);
+  padding: 4px 5px;
+  border-radius: 999px;
+  white-space: nowrap;
+  max-width: 72px;
+}
+
+.nav-city span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-city svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.78;
+}
+
+.nav-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.capsule {
+  height: 30px;
+  border: 1px solid rgba(30, 62, 52, 0.09);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px;
+  color: var(--ink);
+}
+
+.capsule svg {
+  width: 16px;
+  height: 16px;
+}
+
+.capsule i {
+  height: 14px;
+  border-left: 1px solid var(--line);
+}
+
+/* ==========================================================================
+ * 2. 轻盈无框搜索栏（去深绿厚色块，纯文字「搜索」+ 细竖线）& 极薄非医疗声明
+ * ========================================================================== */
+.search-header {
+  padding: 4px 14px 8px;
+  background: #FFFFFF;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 6px 0 14px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 0;
+  box-shadow: none;
+}
+
+.search-box .ico-search {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.search-box input::placeholder {
+  color: var(--muted);
+}
+
+.search-clear {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: rgba(30, 62, 52, 0.08);
+}
+
+.search-clear svg {
+  width: 12px;
+  height: 12px;
+}
+
+.search-submit {
+  position: relative;
+  height: 32px;
+  padding: 0 10px 0 12px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+
+.search-submit::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 14px;
+  background: rgba(30, 62, 52, 0.12);
+}
+
+/* 养生保健非医疗声明：纯白顶栏下极致收薄，保留完整合规文案 */
+.non-medical-banner {
+  margin: 0;
+  padding: 0 14px 6px;
+  background: #FFFFFF;
+  border: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #7C8982;
+  font-weight: 400;
+}
+
+.non-medical-banner svg {
+  width: 13px;
+  height: 13px;
+  margin-top: 2px;
+  color: #8A9A92;
+  opacity: 0.9;
+}
+
+.detail-scroll .non-medical-banner {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #EDF4F1;
+  border: 0;
+  font-size: 12.5px;
+  color: var(--brand-dark);
+}
+
+.detail-scroll .non-medical-banner svg {
+  color: var(--brand);
+}
+
+/* ==========================================================================
+ * 3. 纯白吸顶导航：严格单行一级分类 + 无框纯文字快捷筛选流
+ * ========================================================================== */
+.sticky-controls {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--eff-safe-top));
+  z-index: 24;
+  background: #FFFFFF;
+  border-bottom: 0;
+  box-shadow: 0 4px 12px rgba(30, 62, 52, 0.035);
+}
+
+.l1-row {
+  position: relative;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+  background: #FFFFFF;
+}
+
+.l1-all-fixed {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  padding-right: 12px;
+  background: #FFFFFF;
+}
+
+.l1-all-fixed::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 13px;
+  bottom: 13px;
+  width: 1px;
+  background: rgba(30, 62, 52, 0.08);
+}
+
+.l1-scroll {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-left: 12px;
+  padding-right: 18px;
+}
+
+.l1-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* 养生页三段式单层分类（融入 V2.4 纯白顶栏：14px安全边距 + 右侧28px柔灰圆形展开按钮 + 原位两排展开） */
+.l1-row.is-flat {
+  padding: 0 14px;
+}
+
+.l1-row.is-flat .l1-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 12px;
+  padding-right: 16px;
+}
+
+.l1-flat-toggle-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  background: #FFFFFF;
+}
+
+.l1-flat-toggle-wrap::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%);
+  pointer-events: none;
+}
+
+.l1-flat-toggle {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--surface-soft);
+  color: var(--sub);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.l1-flat-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.l1-flat-toggle svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.18s ease;
+}
+
+.l1-flat-toggle[aria-expanded="true"] {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.l1-flat-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.l1-row.is-flat.is-expanded {
+  height: auto;
+  display: block;
+  padding: 2px 14px 6px;
+}
+
+.l1-row.is-flat.is-expanded .l1-all-fixed,
+.l1-row.is-flat.is-expanded .l1-scroll {
+  display: none;
+}
+
+.l1-row.is-flat.is-expanded .l1-flat-toggle-wrap {
+  position: absolute;
+  top: 2px;
+  right: 14px;
+  height: 38px;
+  padding-left: 0;
+  background: transparent;
+}
+
+.l1-row.is-flat.is-expanded .l1-flat-toggle-wrap::before {
+  display: none;
+}
+
+.l1-flat-expanded {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.l1-flat-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 38px;
+}
+
+.l1-flat-line.is-row-1 {
+  padding-right: 40px;
+}
+
+.l1-flat-line.is-row-2 {
+  padding-right: 0;
+}
+
+.l1-flat-item {
+  position: relative;
+  flex: none;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--sub);
+  white-space: nowrap;
+}
+
+.l1-flat-item.is-active {
+  font-size: 15.5px;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.l1-flat-item.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 2px;
+  width: 18px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.l1-tab {
+  position: relative;
+  flex: none;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--sub);
+  white-space: nowrap;
+}
+
+.l1-tab.is-active {
+  font-size: 15.5px;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.l1-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 2px;
+  width: 18px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.l1-all-fixed.is-active::after {
+  left: calc(50% - 6px);
+}
+
+/* 医疗页右侧轻量「全部分类」纯白无框按钮 */
+.l1-toggle-wrap {
+  position: relative;
+  flex: none;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 14px 0 8px;
+  background: #FFFFFF;
+}
+
+.l1-toggle-wrap::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%);
+  pointer-events: none;
+}
+
+.l1-toggle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 30px;
+  padding: 0 2px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sub);
+  white-space: nowrap;
+}
+
+.l1-toggle-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+}
+
+.l1-toggle-btn svg {
+  width: 13px;
+  height: 13px;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+
+.l1-toggle-btn[aria-expanded="true"] {
+  color: var(--brand);
+}
+
+.l1-toggle-btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+  color: var(--brand);
+}
+
+.l1-toggle-btn .cat-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+/* 快捷筛选栏：无框纯文字流（彻底砍掉灰底胶囊） */
+.filter-row {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 18px;
+  padding: 0 14px;
+  border-top: 1px solid var(--line-soft);
+  background: #FFFFFF;
+}
+
+.filter-row.is-v12 {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+.filter-pill {
+  position: relative;
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--sub);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.filter-pill::before {
+  content: "";
+  position: absolute;
+  inset: -4px -5px;
+}
+
+.filter-pill svg {
+  width: 13px;
+  height: 13px;
+  color: var(--sub);
+}
+
+.filter-pill.is-active {
+  background: transparent;
+  color: var(--brand);
+  font-weight: 650;
+}
+
+.filter-pill.is-active svg {
+  color: var(--brand);
+}
+
+.filter-pill.is-active:not(.is-more)::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex: none;
+}
+
+.filter-pill.is-more {
+  margin-left: auto;
+}
+
+.filter-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+/* ==========================================================================
+ * 4. 美团式两列「全部分类」选择面板（仅医疗页启用，净白松烟青统一）
+ * ========================================================================== */
+.cat-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  background: rgba(31, 38, 34, 0.34);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.cat-sheet {
+  width: 100%;
+  max-width: 430px;
+  height: min(68dvh, 520px);
+  background: #FFFFFF;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -6px 28px rgba(30, 62, 52, 0.12);
+  padding-bottom: var(--eff-safe-bottom);
+}
+
+.cat-sheet-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 16px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  background: #FFFFFF;
+}
+
+.cat-sheet-head h2 {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cat-split {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.cat-left {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: var(--list-bg);
+  border-right: 1px solid var(--line-soft);
+  padding: 6px 0 18px;
+}
+
+.cat-left::-webkit-scrollbar,
+.cat-right::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-left-item {
+  position: relative;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 10px 10px 14px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--sub);
+  line-height: 1.32;
+  background: transparent;
+}
+
+.cat-left-item.is-active {
+  background: #FFFFFF;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.cat-left-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  bottom: 11px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--brand);
+}
+
+.cat-right {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: #FFFFFF;
+  padding: 10px 14px 20px;
+}
+
+.cat-right-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cat-right-item {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--list-bg);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+
+.cat-right-item.is-all-option {
+  background: #F1F4F2;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cat-right-item.is-active {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.cat-right-check {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--brand);
+  flex: none;
+}
+
+.cat-right-hint {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--list-bg);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+ * 5. 主列表区（#F6F7F5 清淡底色）、无框已选条件芯片 & 底部极淡原型注脚
+ * ========================================================================== */
+.list-main {
+  background: var(--list-bg);
+  padding: 12px 12px 28px;
+}
+
+.list-anchor {
+  scroll-margin-top: calc(var(--nav-height) + var(--eff-safe-top) + 86px);
+}
+
+.active-filters-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 2px;
+  background: transparent;
+  border: 0;
+}
+
+.active-filter-chips {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cond-chip {
+  height: 28px;
+  padding: 0 9px 0 11px;
+  border-radius: 999px;
+  border: 0;
+  background: #FFFFFF;
+  box-shadow: 0 1px 5px rgba(30, 62, 52, 0.06);
+  color: var(--brand);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.cond-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cond-chip svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.72;
+}
+
+.cond-clear-all {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.proto-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  margin-bottom: 0;
+  padding: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.proto-note button {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--brand);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+ * 6. 中医·治未病医生卡片（64px 正圆头像 + 宋体姓氏圆印 + 四层呼吸结构）
+ * ========================================================================== */
+.doc-card {
+  background: #FFFFFF;
+  border: 0;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.doc-card-hit {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.doc-top-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.doc-avatar {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 0;
+  background: #ECF2EF;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.doc-avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(30, 62, 52, 0.08);
+  pointer-events: none;
+}
+
+.doc-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  transform: scale(1.04);
+}
+
+.doc-surname-stamp {
+  font-family: var(--font-serif);
+  color: var(--brand);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.doc-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 第 1 层：身份锚点行 */
+.doc-name-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.doc-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  flex: none;
+}
+
+.doc-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #4B5550;
+  line-height: 1.35;
+}
+
+.doc-exp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  align-self: center;
+}
+
+/* 第 2 层：执业归属行 */
+.doc-org-line {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  font-size: 14px;
+  color: #2E3732;
+  line-height: 1.42;
+}
+
+.doc-dist-sep {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.doc-multisite {
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 0;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 中部：独立通栏柔雾接诊方向区（中文全角冒号与顿号，14px 正文） */
+.doc-focus-box {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--list-bg);
+}
+
+.doc-focus-line {
+  margin: 0;
+  font-size: 14px;
+  color: #3A443E;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.doc-focus-label {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* 底部：执业点直出列表（融入 V2.4 纯白无框体系，单执业点渲染一行，多执业点以极淡细线分隔） */
+.doc-sites {
+  margin-top: 12px;
+  border-top: 1px solid rgba(30, 62, 52, 0.06);
+}
+
+.doc-site-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.doc-site-row:last-child {
+  padding-bottom: 0;
+}
+
+.doc-site-row + .doc-site-row {
+  border-top: 1px solid rgba(30, 62, 52, 0.06);
+}
+
+.doc-site-info {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.doc-site-org-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  line-height: 1.38;
+}
+
+.doc-site-org {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.doc-site-extra {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.doc-site-row .doc-slot {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--brand);
+  gap: 5px;
+}
+
+.doc-site-row .doc-slot::before {
+  width: 5px;
+  height: 5px;
+}
+
+.doc-site-row .doc-slot.is-empty {
+  color: var(--muted);
+}
+
+.doc-site-row .doc-cta {
+  height: 32px;
+  min-width: 66px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-site-row .doc-cta::after {
+  inset: -6px -4px;
+}
+
+/* 详情页费用与排班兼容样式 */
+.doc-foot {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.doc-foot-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.doc-fee-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  line-height: 1.25;
+}
+
+.doc-fee-prefix {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.doc-fee-amount {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent-fee);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.doc-fee-note {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-fee);
+  margin-left: -2px;
+}
+
+.doc-fee-variable {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-fee);
+}
+
+.doc-slot {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--brand-dark);
+  line-height: 1.4;
+}
+
+.doc-slot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex: none;
+}
+
+.doc-slot.is-empty {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.doc-slot.is-empty::before {
+  background: #C5CBC7;
+}
+
+.doc-cta {
+  position: relative;
+  flex: none;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--brand);
+  border: 0;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.doc-cta::after,
+.slot-book-btn::after {
+  content: "";
+  position: absolute;
+  inset: -5px -4px;
+}
+
+.doc-cta.is-full,
+.well-cta.is-full {
+  background: var(--surface-muted);
+  border: 0;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+ * 7. 养生保健卡片（一体流左图右文无分割线版式）
+ * ========================================================================== */
+.well-card {
+  background: #FFFFFF;
+  border: 0;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.well-card-layout {
+  display: flex;
+  align-items: stretch;
+  gap: 13px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.well-photo {
+  width: 96px;
+  height: 118px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--brand-soft);
+  border: 0;
+  flex: none;
+}
+
+.well-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.well-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.well-info-top {
+  min-width: 0;
+}
+
+.well-name {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.well-org-line {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.38;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.well-desc {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.42;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.well-info-bottom {
+  min-width: 0;
+}
+
+.well-slot {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brand);
+  line-height: 1.35;
+}
+
+.well-slot::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex: none;
+}
+
+.well-slot.is-empty {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.well-slot.is-empty::before {
+  background: #C5CBC7;
+}
+
+.well-action-row {
+  margin-top: 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.well-price {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+}
+
+.well-price strong {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--accent-fee);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.well-price span {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.well-cta {
+  position: relative;
+  flex: none;
+  height: 30px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--brand);
+  border: 0;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.well-cta::after {
+  content: "";
+  position: absolute;
+  inset: -7px -4px;
+}
+
+/* ==========================================================================
+ * 8. 空状态与异常状态（无框纯白卡片 + 柔投影）
+ * ========================================================================== */
+.empty-state {
+  background: #FFFFFF;
+  border: 0;
+  border-radius: 16px;
+  padding: 34px 18px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.empty-ico {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+}
+
+.empty-state.is-error .empty-ico {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.empty-ico svg {
+  width: 20px;
+  height: 20px;
+}
+
+.empty-state h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.empty-state p {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--sub);
+  line-height: 1.55;
+}
+
+.empty-actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.empty-btn {
+  position: relative;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.empty-btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px -2px;
+}
+
+.empty-btn.is-primary {
+  background: var(--brand);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+ * 9. 详情子视图（净白顶栏 + #F6F7F5 内容垫底 + 64px 正圆头像）
+ * ========================================================================== */
+.detail-view {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  background: rgba(30, 62, 52, 0.22);
+}
+
+.detail-shell {
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  background: var(--list-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.detail-nav-wrap {
+  background: #FFFFFF;
+  padding-top: var(--eff-safe-top);
+  box-shadow: 0 2px 10px rgba(30, 62, 52, 0.04);
+  flex: none;
+}
+
+.detail-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 12px calc(24px + var(--eff-safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-card {
+  background: #FFFFFF;
+  border: 0;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.detail-card h3 {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.detail-bio {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--sub);
+}
+
+.detail-fee-banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--list-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.detail-fee-banner .detail-fee-mode {
+  font-size: 12.5px;
+  color: var(--sub);
+}
+
+.site-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-tab {
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--list-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.site-tab.is-active {
+  background: var(--brand-soft);
+}
+
+.site-tab strong {
+  display: block;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.site-tab small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--sub);
+}
+
+.site-tab-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+
+.slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--list-bg);
+}
+
+.slot-row-info strong {
+  display: block;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.slot-row-info small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--sub);
+}
+
+.slot-fee-inline {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-fee);
+}
+
+.slot-book-btn {
+  position: relative;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slot-book-btn.is-full {
+  background: var(--surface-muted);
+  color: var(--muted);
+}
+
+.detail-cover-lg {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--brand-soft);
+  margin-bottom: 12px;
+}
+
+.detail-cover-lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-kv {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 8px 10px;
+  font-size: 13.5px;
+}
+
+.detail-kv dt {
+  color: var(--muted);
+}
+
+.detail-kv dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.step-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--sub);
+}
+
+/* ==========================================================================
+ * 10. 辅助底部弹层（筛选、城市切换、定位授权与预约确认）
+ * ========================================================================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(31, 38, 34, 0.34);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 430px;
+  max-height: 82dvh;
+  background: #FFFFFF;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -6px 28px rgba(30, 62, 52, 0.12);
+}
+
+.sheet-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 16px 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.sheet-head h2 {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sheet-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--sub);
+  display: grid;
+  place-items: center;
+}
+
+.sheet-close svg {
+  width: 15px;
+  height: 15px;
+}
+
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px calc(20px + var(--eff-safe-bottom));
+}
+
+.sheet-subnote {
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+.filter-group {
+  margin-bottom: 16px;
+}
+
+.filter-group:last-child {
+  margin-bottom: 0;
+}
+
+.filter-group-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 9px;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.option-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.opt-btn {
+  min-height: 40px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--surface-soft);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: center;
+}
+
+.opt-btn.is-active {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.sheet-actions {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 10px;
+}
+
+.btn-outline {
+  height: 42px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  height: 42px;
+  border-radius: 12px;
+  background: var(--brand);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.btn-primary.full {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.loc-prompt-card {
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: var(--list-bg);
+  border: 0;
+  font-size: 13.5px;
+  color: var(--sub);
+  line-height: 1.6;
+}
+
+.loc-prompt-card strong {
+  display: block;
+  color: var(--ink);
+  font-size: 14.5px;
+  margin-bottom: 4px;
+}
+
+.toast {
+  position: fixed;
+  bottom: calc(30px + var(--eff-safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(360px, 90vw);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(30, 62, 52, 0.92);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-align: center;
+  z-index: 80;
+}
+
+/* ==========================================================================
+ * 11. 375px 小屏精细适配
+ * ========================================================================== */
+@media (max-width: 376px) {
+  .top-nav {
+    grid-template-columns: 90px 1fr 88px;
+    padding: 0 12px;
+  }
+  .capsule {
+    gap: 6px;
+    padding: 0 7px;
+  }
+  .search-header {
+    padding: 4px 12px 8px;
+  }
+  .non-medical-banner {
+    padding: 0 12px 6px;
+    letter-spacing: -0.02em;
+  }
+  .l1-row {
+    padding-left: 12px;
+  }
+  .l1-row.is-flat {
+    padding: 0 14px;
+  }
+  .l1-row.is-flat.is-expanded {
+    padding: 2px 14px 6px;
+  }
+  .l1-scroll {
+    gap: 15px;
+  }
+  .l1-toggle-wrap {
+    padding: 0 12px 0 6px;
+  }
+  .filter-row,
+  .filter-row.is-v12 {
+    gap: 14px;
+    padding: 0 12px;
+  }
+  .list-main {
+    padding: 10px 12px 24px;
+  }
+  .cat-split {
+    grid-template-columns: 122px minmax(0, 1fr);
+  }
+  .doc-card {
+    padding: 14px;
+  }
+  .well-card {
+    padding: 13px;
+  }
+  .well-card-layout {
+    gap: 11px;
+  }
+  .well-photo {
+    width: 90px;
+    height: 112px;
+  }
+}

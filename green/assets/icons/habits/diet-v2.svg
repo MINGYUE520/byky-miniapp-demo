@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="hbDietBowl" x1="8" y1="21" x2="40" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7C472"/>
+      <stop offset="52%" stop-color="#E3963F"/>
+      <stop offset="100%" stop-color="#C87523"/>
+    </linearGradient>
+    <linearGradient id="hbDietRim" x1="9" y1="19" x2="39" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F7E5C8"/>
+    </linearGradient>
+    <linearGradient id="hbDietLeaf" x1="28" y1="13" x2="40" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7CD8B2"/>
+      <stop offset="100%" stop-color="#227A5A"/>
+    </linearGradient>
+    <linearGradient id="hbDietSteam" x1="24" y1="6" x2="24" y2="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2B862" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#E1963E" stop-opacity=".88"/>
+    </linearGradient>
+  </defs>
+  <!-- 柔和落地投影 -->
+  <ellipse cx="24" cy="42.2" rx="14.5" ry="2.3" fill="#C87523" fill-opacity=".14"/>
+  <!-- 袅袅暖白温润热气 -->
+  <path d="M17.8 17.6c-.9-2.2 1.1-4.1.2-6.5" stroke="url(#hbDietSteam)" stroke-width="2.15" stroke-linecap="round"/>
+  <path d="M24 16.6c-1.05-2.5 1.25-4.9.15-7.8" stroke="url(#hbDietSteam)" stroke-width="2.35" stroke-linecap="round"/>
+  <path d="M30.2 17.6c-.9-2.2 1.1-4.1.2-6.5" stroke="url(#hbDietSteam)" stroke-width="2.15" stroke-linecap="round"/>
+  <!-- 温润圆润碗座 -->
+  <rect x="17.2" y="36.2" width="13.6" height="4.4" rx="2.2" fill="#B8681C"/>
+  <!-- 暖陶琥珀温粥碗身 -->
+  <path d="M7.6 22.8h32.8c0 9.6-6.95 16.4-16.4 16.4S7.6 32.4 7.6 22.8Z" fill="url(#hbDietBowl)"/>
+  <!-- 左上柔和光泽高光 -->
+  <path d="M11.6 26.2c.95 4.4 3.45 7.75 7.15 9.65-1.5-2.45-2.55-5.65-2.95-9.65h-4.2Z" fill="#FFFFFF" fill-opacity=".28"/>
+  <!-- 温白碗口与滋养温粥 -->
+  <ellipse cx="24" cy="22.8" rx="16.4" ry="4.1" fill="url(#hbDietRim)"/>
+  <ellipse cx="24" cy="22.8" rx="12.6" ry="2.35" fill="#FBEBD0"/>
+  <!-- 碗边清翠草本点缀叶 -->
+  <path d="M29.4 23.2c1.45-4.3 5.2-6.95 9.75-6.5-.85 4.25-4.15 7.2-8.8 7.35a.85.85 0 0 1-.95-.85Z" fill="url(#hbDietLeaf)"/>
+  <path d="M31.1 22.4c1.9-1.5 3.9-2.8 6.1-3.9" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.15" stroke-linecap="round"/>
+</svg>
+

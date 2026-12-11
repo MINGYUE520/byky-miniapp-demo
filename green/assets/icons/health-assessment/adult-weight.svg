@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="haWBody" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#80D8B2"/>
+      <stop offset="100%" stop-color="#227E5C"/>
+    </linearGradient>
+    <linearGradient id="haWDial" x1="15" y1="14" x2="33" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E4F4EC"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="24" cy="42.2" rx="15" ry="2.4" fill="#1E6049" fill-opacity=".12"/>
+  <rect x="7" y="7" width="34" height="34" rx="10.5" fill="url(#haWBody)"/>
+  <path d="M12.5 9.2h23c1.6 0 2.9.65 3.9 1.7-3.4-1.2-7.8-1.4-15.4-1.4-7.6 0-12 .2-15.4 1.4 1-1.05 2.3-1.7 3.9-1.7Z" fill="#FFFFFF" fill-opacity=".28"/>
+  <path d="M13.2 26.8c0-5.95 4.85-10.8 10.8-10.8s10.8 4.85 10.8 10.8c0 1.4-.95 2.4-2.35 2.4h-16.9c-1.4 0-2.35-1-2.35-2.4Z" fill="url(#haWDial)"/>
+  <path d="M23.15 26.9 27.6 19.6a1.15 1.15 0 0 1 1.98 1.18l-4.25 7.25a1.65 1.65 0 0 1-2.18-1.13Z" fill="#F2B149"/>
+  <circle cx="24" cy="27.2" r="2.6" fill="#1E6049"/>
+  <rect x="17.2" y="33.4" width="13.6" height="3" rx="1.5" fill="#FFFFFF" fill-opacity=".42"/>
+</svg>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="../../../shared/fonts.css">
+
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="theme-color" content="#FFFFFF"/>
+  <title>百医可依 · 中医·治未病</title>
+  <link rel="stylesheet" href="../../assets/css/service-directory.css"/>
+</head>
+<body class="theme-tcm">
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="ic-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="ic-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="ic-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="ic-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="ic-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></symbol>
+      <symbol id="ic-mini" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app" id="app">
+    <!-- 1. 原生导航栏及城市入口 -->
+    <header class="top-nav-wrap">
+      <div class="top-nav">
+        <div class="nav-left">
+          <button class="nav-back" id="btnBackHome" type="button" aria-label="返回首页">
+            <svg><use href="#ic-back"/></svg>
+          </button>
+          <button class="nav-city" id="btnCity" type="button" aria-label="切换城市">
+            <span id="cityLabel">成都</span>
+            <svg><use href="#ic-down"/></svg>
+          </button>
+        </div>
+        <h1 class="nav-title">中医·治未病</h1>
+        <div class="nav-right">
+          <div class="capsule" data-proto-capsule="true" aria-label="小程序菜单（HTML原型示意）">
+            <svg><use href="#ic-dots"/></svg>
+            <i></i>
+            <svg><use href="#ic-mini"/></svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. 搜索框（提交新关键词触发全局检索，不叠加旧条件） -->
+    <div class="search-header">
+      <form class="search-box" id="searchForm" role="search">
+        <svg class="ico-search" aria-hidden="true"><use href="#ic-search"/></svg>
+        <input
+          id="searchInput"
+          type="search"
+          autocomplete="off"
+          aria-label="搜索不适症状、接诊方向、医师或医疗机构"
+          placeholder="搜索如睡不着、胃胀、医师或机构"
+        />
+        <button class="search-clear" id="btnSearchClear" type="button" hidden aria-label="清空搜索">
+          <svg><use href="#ic-close"/></svg>
+        </button>
+        <button class="search-submit" type="submit">搜索</button>
+      </form>
+    </div>
+
+    <!-- 3-4. 吸顶导航：左侧固定「全部」+ 15个医疗一级分类横向滚动 + 右侧固定全部分类 + 4项快捷筛选 -->
+    <section class="sticky-controls" id="stickyControls" aria-label="医疗分类与筛选">
+      <div class="l1-row">
+        <button class="l1-tab l1-all-fixed is-active" id="btnL1All" type="button" role="tab" aria-selected="true" data-cat-id="all">全部</button>
+        <div class="l1-scroll" id="l1Scroll" role="tablist" aria-label="医疗一级分类"></div>
+        <div class="l1-toggle-wrap">
+          <button class="l1-toggle-btn" id="btnAllCats" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="catOverlay">
+            <span>全部分类</span>
+            <span class="cat-dot" id="catSubDot" hidden></span>
+            <svg aria-hidden="true"><use href="#ic-down"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-row is-v12" aria-label="快捷筛选">
+        <button class="filter-pill" id="btnTodayOnly" type="button" aria-pressed="false">
+          <span>今日可约</span>
+        </button>
+        <button class="filter-pill" id="btnWeekendOnly" type="button" aria-pressed="false">
+          <span>周末可约</span>
+        </button>
+        <button class="filter-pill" id="btnDistanceSort" type="button" aria-pressed="false">
+          <span>距离优先</span>
+        </button>
+        <button class="filter-pill is-more" id="btnMoreFilter" type="button" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="#ic-filter"/></svg>
+          <span>筛选</span>
+          <span class="filter-dot" id="moreFilterDot" hidden></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. 已选条件条 + 全宽医生结果列表 -->
+    <main class="list-main" id="listMain">
+      <div class="list-anchor" id="listAnchor"></div>
+
+      <div class="active-filters-bar" id="activeFiltersBar" hidden aria-label="已选条件">
+        <div class="active-filter-chips" id="activeFilterChips"></div>
+        <button class="cond-clear-all" id="btnClearAllFilters" type="button">全部清除</button>
+      </div>
+
+      <div class="result-list" id="doctorList" aria-live="polite"></div>
+
+      <div class="proto-note" id="protoNote">
+        <span>V2.4.1 原型演示 · 口语词仅用于检索匹配，不作为疾病诊断依据</span>
+        <button id="btnResetDemoSlots" type="button" hidden>恢复演示号源</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- 美团式两列「全部分类」选择面板（仅医疗页启用） -->
+  <div class="cat-overlay" id="catOverlay" hidden>
+    <section class="cat-sheet" role="dialog" aria-modal="true" aria-labelledby="catSheetTitle">
+      <div class="cat-sheet-head">
+        <h2 id="catSheetTitle">全部分类</h2>
+        <button class="sheet-close" id="btnCatClose" type="button" aria-label="关闭分类面板">
+          <svg><use href="#ic-close"/></svg>
+        </button>
+      </div>
+      <div class="cat-split">
+        <div class="cat-left" id="catLeftList" role="tablist" aria-label="医疗一级分类目录"></div>
+        <div class="cat-right" id="catRightPanel" role="region" aria-label="医疗二级方向目录">
+          <div class="cat-right-list" id="catRightList"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 医生详情与排班预约子视图（不卸载列表，返回恢复原筛选条件与滚动位置） -->
+  <div class="detail-view" id="detailView" hidden role="dialog" aria-modal="true" aria-labelledby="detailPageTitle">
+    <div class="detail-shell">
+      <div class="detail-nav-wrap">
+        <div class="top-nav">
+          <div class="nav-left">
+            <button class="nav-back" id="btnDetailBack" type="button" aria-label="返回医生列表">
+              <svg><use href="#ic-back"/></svg>
+            </button>
+          </div>
+          <h2 class="nav-title" id="detailPageTitle">医师详情与排班</h2>
+          <div class="nav-right">
+            <div class="capsule" data-proto-capsule="true" aria-hidden="true">
+              <svg><use href="#ic-dots"/></svg>
+              <i></i>
+              <svg><use href="#ic-mini"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-scroll" id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- 辅助底部弹层（筛选、城市切换、定位授权与预约确认） -->
+  <div class="overlay" id="overlay" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <h2 id="sheetTitle"></h2>
+        <button class="sheet-close" id="btnSheetClose" type="button" aria-label="关闭">
+          <svg><use href="#ic-close"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="../../assets/js/catalog-v2-data.js"></script>
+  <script src="../../assets/js/service-data-adapter.js"></script>
+  <script src="../../assets/js/service-search-controller.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    var activeDetailSiteId = null;
+
+    function renderDoctorAvatarHtml(doc, esc) {
+      var surname = String(doc.name || '医').slice(0, 1);
+      var stampHtml = '<span class="doc-surname-stamp" aria-hidden="true">' + esc(surname) + '</span>';
+      if (!doc.avatarUrl) return stampHtml;
+      return (
+        '<img src="' + esc(doc.avatarUrl) + '" alt="' + esc(doc.name) + '头像" ' +
+        'data-surname="' + esc(surname) + '" ' +
+        'onerror="var p=this.parentNode;if(p){var s=document.createElement(\'span\');s.className=\'doc-surname-stamp\';s.setAttribute(\'aria-hidden\',\'true\');s.textContent=this.getAttribute(\'data-surname\')||\'医\';p.innerHTML=\'\';p.appendChild(s);}"/>'
+      );
+    }
+
+    function renderExperienceBadgeHtml(doc, esc) {
+      if (!doc || doc.experienceVerified !== true || !doc.experienceText) return '';
+      return '<span class="doc-exp-badge" data-exp-badge>' + esc(doc.experienceText) + '</span>';
+    }
+
+    function renderFeeLineHtml(site, esc) {
+      var fee = site && site.feeInfo;
+      if (!fee || fee.showFee !== true) return '';
+      if (fee.isVariable) {
+        return '<div class="doc-fee-line" data-fee-line><span class="doc-fee-variable">' + esc(fee.feeText) + '</span></div>';
+      }
+      if (fee.isZero) {
+        return (
+          '<div class="doc-fee-line" data-fee-line>' +
+            '<span class="doc-fee-prefix">诊查费 </span>' +
+            '<strong class="doc-fee-amount">' + esc(fee.feeAmountText) + '</strong>' +
+            '<span class="doc-fee-note">（免诊查费）</span>' +
+          '</div>'
+        );
+      }
+      return (
+        '<div class="doc-fee-line" data-fee-line>' +
+          '<span class="doc-fee-prefix">诊查费 </span>' +
+          '<strong class="doc-fee-amount">' + esc(fee.feeAmountText) + '</strong>' +
+        '</div>'
+      );
+    }
+
+    function formatSiteSlotShort(site) {
+      if (!site) return '近期暂无可约号源';
+      if (site.isFilteredRangeFull) return '当前筛选时段已约满';
+      if (site.nearestSlot && site.nearestSlot.dateLabel && site.nearestSlot.timeLabel) {
+        return site.nearestSlot.dateLabel + site.nearestSlot.timeLabel + '起可约';
+      }
+      if (site.nearestSlotText) return site.nearestSlotText;
+      return '近期暂无可约号源';
+    }
+
+    function formatSiteCtaLabel(site) {
+      if (!site || site.isFilteredRangeFull || !site.hasBookableSlots) {
+        return '已约满';
+      }
+      var fee = site.feeInfo;
+      if (fee && fee.showFee === true && !fee.isVariable && fee.feeAmountText) {
+        return '预约 ' + fee.feeAmountText;
+      }
+      return '预约';
+    }
+
+    function renderDoctorDetailView(doc, ctx) {
+      var esc = ctx.esc;
+      var currentSite = doc.allSites.find(function (s) { return s.siteId === activeDetailSiteId; }) || doc.primarySite;
+      var avatarHtml = renderDoctorAvatarHtml(doc, esc);
+      var expBadgeHtml = renderExperienceBadgeHtml(doc, esc);
+
+      var headerExtraMeta = ctx.formatSiteExtraMeta(currentSite);
+      var siteDirs = currentSite.publicDirectionNames || [];
+
+      var feeBannerHtml = '';
+      var curFee = currentSite && currentSite.feeInfo;
+      if (curFee && curFee.showFee) {
+        feeBannerHtml =
+          '<div class="detail-fee-banner" data-detail-fee>' +
+            renderFeeLineHtml(currentSite, esc) +
+            '<span class="detail-fee-mode">线上支付诊查费 · 以当前执业点为准</span>' +
+          '</div>';
+      } else if (currentSite && currentSite.onlinePaymentEnabled === false) {
+        feeBannerHtml =
+          '<div class="detail-fee-banner" data-detail-fee>' +
+            '<span style="font-weight:600">诊查费用</span>' +
+            '<span class="detail-fee-mode">线下机构结算 · 以当前执业点现场为准</span>' +
+          '</div>';
+      } else {
+        feeBannerHtml =
+          '<div class="detail-fee-banner" data-detail-fee>' +
+            '<span style="font-weight:600">诊查费用</span>' +
+            '<span class="detail-fee-mode">以当前执业点现场公示为准</span>' +
+          '</div>';
+      }
+
+      var sitesHtml = '';
+      if (doc.allSites.length > 1) {
+        sitesHtml =
+          '<section class="detail-card">' +
+            '<h3>执业机构（共 ' + doc.allSites.length + ' 处，接诊方向与诊查费独立核验）</h3>' +
+            '<div class="site-tabs">' +
+              doc.allSites.map(function (s) {
+                var active = s.siteId === currentSite.siteId;
+                var avail = s.slots.reduce(function (n, sl) { return n + (sl.remainingCount > 0 ? 1 : 0); }, 0);
+                var sub = ctx.formatSiteAddress(s);
+                var siteFeeHint = (s.feeInfo && s.feeInfo.showFee)
+                  ? (' · ' + s.feeInfo.feeText)
+                  : (s.onlinePaymentEnabled === false ? ' · 线下结算' : '');
+                return (
+                  '<button class="site-tab' + (active ? ' is-active' : '') + '" type="button" data-switch-site="' + esc(s.siteId) + '">' +
+                    '<div><strong>' + esc(s.institutionName) + '</strong><small>' + esc(sub + siteFeeHint) + '</small></div>' +
+                    '<span class="site-tab-tag">' + (avail > 0 ? avail + '个可约时段' : '暂无可约') + '</span>' +
+                  '</button>'
+                );
+              }).join('') +
+            '</div>' +
+          '</section>';
+      }
+
+      var siteSub = ctx.formatSiteAddress(currentSite);
+      var slotsHtml = currentSite.slots.length
+        ? currentSite.slots.map(function (sl) {
+            var full = sl.remainingCount <= 0;
+            var slotFeeHtml = sl.resolvedFeeText
+              ? '<span class="slot-fee-inline">' + esc(sl.resolvedFeeText) + '</span>'
+              : '';
+            return (
+              '<div class="slot-row">' +
+                '<div class="slot-row-info">' +
+                  '<strong>' + esc(sl.dateLabel + ' ' + sl.timeLabel) + '（' + esc(sl.period) + '）</strong>' +
+                  '<small>' + (full ? '该时段号源已约满' : '剩余 ' + sl.remainingCount + ' 个可约时段') + slotFeeHtml + '</small>' +
+                '</div>' +
+                '<button class="slot-book-btn' + (full ? ' is-full' : '') + '" type="button" ' +
+                  (full ? 'disabled' : 'data-book-slot="' + esc(sl.slotId) + '" data-slot-rem="' + sl.remainingCount + '" data-slot-label="' + esc(sl.dateLabel + ' ' + sl.timeLabel) + '"') + '>' +
+                  (full ? '已约满' : '预约') +
+                '</button>' +
+              '</div>'
+            );
+          }).join('')
+        : '<div class="empty-state" style="padding:18px 14px"><h3>近期暂无可约排班</h3><p>请稍后关注或切换其他执业点查看。</p></div>';
+
+      ctx.setDetailHtml(
+        '<section class="detail-card">' +
+          '<div class="doc-top-row">' +
+            '<div class="doc-avatar">' + avatarHtml + '</div>' +
+            '<div class="doc-body">' +
+              '<div class="doc-name-line">' +
+                '<h3 class="doc-name" style="margin:0">' + esc(doc.name) + '</h3>' +
+                '<span class="doc-title">' + esc(doc.title) + '</span>' +
+                expBadgeHtml +
+              '</div>' +
+              '<div class="doc-org-line"><span>' + esc(currentSite.institutionName) + '</span>' +
+                (headerExtraMeta ? '<span class="doc-dist-sep">· ' + esc(headerExtraMeta) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          feeBannerHtml +
+          '<p class="detail-bio"><strong style="color:var(--ink)">本机构经审核接诊方向：</strong>' + esc(siteDirs.join('、')) + '</p>' +
+          (doc.bio ? '<p class="detail-bio">' + esc(doc.bio) + '</p>' : '') +
+        '</section>' +
+        sitesHtml +
+        '<section class="detail-card" id="detailScheduleCard">' +
+          '<h3>出诊排班 · ' + esc(currentSite.institutionName) + '</h3>' +
+          '<p class="sheet-subnote" style="margin-bottom:10px">' + esc(siteSub) + '</p>' +
+          '<div class="slot-list">' + slotsHtml + '</div>' +
+        '</section>'
+      );
+    }
+
+    function handleBookingResult(res, ctx) {
+      if (res && res.ok) {
+        ctx.markDirty();
+        ctx.closeSheet();
+        var refreshed = ctx.adapter.getSingleMedicalDoctor(ctx.getActiveDetailKey(), {
+          city: ctx.state.city,
+          district: '全部区域',
+          sortBy: ctx.state.sortBy
+        });
+        if (refreshed) renderDoctorDetailView(refreshed, ctx);
+        ctx.showToast(res.remainingCount === 0 ? '演示预约成功，该时段已约满' : '演示预约成功');
+      } else {
+        ctx.showToast((res && res.message) || '预约失败，请稍后重试');
+      }
+    }
+
+    window.BYKYMedicalPage = window.BYKYSearchController.createServiceSearchPage({
+      domain: 'medical',
+      categoryMode: 'hierarchical',
+      enableCategoryPanel: true,
+      listElementId: 'doctorList',
+      getItemKey: function (doc) { return doc.recordKey; },
+
+      renderItemCard: function (doc, h) {
+        var esc = h.esc;
+        var avatarHtml = renderDoctorAvatarHtml(doc, esc);
+        var expBadgeHtml = renderExperienceBadgeHtml(doc, esc);
+
+        // 严格渲染当前筛选命中的有效执业点 matchedSites，严禁直接展示 allSites 绕过筛选
+        var sitesToShow = (Array.isArray(doc.matchedSites) && doc.matchedSites.length)
+          ? doc.matchedSites
+          : (doc.primarySite ? [doc.primarySite] : []);
+
+        // 通栏柔雾接诊方向区：中文全角冒号与无空格顿号、末项无顿号、最多两行省略、搜索命中优先
+        var displayDirs = (doc.displayDirectionNames && doc.displayDirectionNames.length)
+          ? doc.displayDirectionNames
+          : (doc.publicDirectionNames || []);
+        var focusText = displayDirs.join('、');
+
+        var sitesRowsHtml = sitesToShow.map(function (site) {
+          var extraMeta = h.formatSiteExtraMeta(site);
+          var isFull = Boolean(site.isFilteredRangeFull || !site.hasBookableSlots);
+          var slotCls = isFull ? 'doc-slot is-empty' : 'doc-slot';
+          var slotText = formatSiteSlotShort(site);
+          var ctaCls = isFull ? 'doc-cta is-full' : 'doc-cta';
+          var ctaLabel = formatSiteCtaLabel(site);
+          var fee = site.feeInfo;
+          var ctaAria = isFull
+            ? ('查看' + site.institutionName + '其他排班')
+            : (fee && fee.showFee && fee.isZero
+                ? ('预约' + site.institutionName + '，免诊查费')
+                : ('预约' + site.institutionName + (ctaLabel !== '预约' ? '，' + ctaLabel : '')));
+
+          return (
+            '<div class="doc-site-row" data-site-row="' + esc(site.siteId || '') + '">' +
+              '<div class="doc-site-info" role="button" tabindex="0" ' +
+                'data-open-detail="' + esc(doc.recordKey) + '" ' +
+                'data-doctor-id="' + esc(doc.doctorId || '') + '" ' +
+                'data-site-id="' + esc(site.siteId || '') + '" ' +
+                'data-institution-id="' + esc(site.institutionId || '') + '" ' +
+                'data-store-id="' + esc(site.storeId || '') + '">' +
+                '<div class="doc-site-org-line">' +
+                  '<span class="doc-site-org">' + esc(site.institutionName) + '</span>' +
+                  (extraMeta ? '<span class="doc-site-extra">· ' + esc(extraMeta) + '</span>' : '') +
+                '</div>' +
+                '<div class="' + slotCls + '" data-slot-text>' + esc(slotText) + '</div>' +
+              '</div>' +
+              '<button class="' + ctaCls + '" type="button" ' +
+                'data-open-schedule="' + esc(doc.recordKey) + '" ' +
+                'data-doctor-id="' + esc(doc.doctorId || '') + '" ' +
+                'data-site-id="' + esc(site.siteId || '') + '" ' +
+                'data-institution-id="' + esc(site.institutionId || '') + '" ' +
+                'data-store-id="' + esc(site.storeId || '') + '" ' +
+                'aria-label="' + esc(ctaAria) + '">' + esc(ctaLabel) + '</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<div class="doc-card-hit" role="button" tabindex="0" data-open-detail="' + esc(doc.recordKey) + '" aria-label="查看' + esc(doc.name) + '医生详情">' +
+            '<div class="doc-top-row">' +
+              '<div class="doc-avatar">' + avatarHtml + '</div>' +
+              '<div class="doc-body">' +
+                '<div class="doc-name-line">' +
+                  '<h3 class="doc-name">' + esc(doc.name) + '</h3>' +
+                  '<span class="doc-title">' + esc(doc.title) + '</span>' +
+                  expBadgeHtml +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="doc-focus-box">' +
+              '<p class="doc-focus-line"><span class="doc-focus-label">接诊方向：</span>' + esc(focusText) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="doc-sites" aria-label="可预约执业机构">' + sitesRowsHtml + '</div>'
+        );
+      },
+
+      refreshSingleItem: function (recordKey, originalSiteId, queryPayload) {
+        return window.BYKYDataAdapter.refreshMedicalDoctorForCard(recordKey, originalSiteId, queryPayload);
+      },
+
+      onOpenDetail: function (doc, focusSchedule, ctx, targetSiteId) {
+        var matchedTarget = targetSiteId && (doc.allSites || []).find(function (s) { return s.siteId === targetSiteId; });
+        activeDetailSiteId = matchedTarget ? matchedTarget.siteId : (doc.primarySite && doc.primarySite.siteId);
+        renderDoctorDetailView(doc, ctx);
+      },
+
+      onSwitchDetailSite: function (siteId, ctx) {
+        activeDetailSiteId = siteId;
+        var doc = ctx.adapter.getSingleMedicalDoctor(ctx.getActiveDetailKey(), {
+          city: ctx.state.city,
+          district: '全部区域',
+          sortBy: ctx.state.sortBy
+        });
+        if (doc) renderDoctorDetailView(doc, ctx);
+      },
+
+      onBookSlot: function (slotId, rem, label, ctx) {
+        var esc = ctx.esc;
+        var doc = ctx.adapter.getSingleMedicalDoctor(ctx.getActiveDetailKey(), {
+          city: ctx.state.city,
+          district: '全部区域',
+          sortBy: ctx.state.sortBy
+        });
+        if (!doc) return;
+        var site = doc.allSites.find(function (s) { return s.siteId === activeDetailSiteId; }) || doc.primarySite;
+        var slotObj = (site.slots || []).find(function (sl) { return sl.slotId === slotId; });
+        var orgText = ctx.siteNameIncludesDistrict(site.institutionName, site.district)
+          ? site.institutionName
+          : (site.institutionName + '（' + site.district + '）');
+        var feeRowHtml = (slotObj && slotObj.resolvedFeeText)
+          ? '<div>费用说明：' + esc(slotObj.resolvedFeeText) + '（线上支付诊查费，不含药品与检查等其他费用）</div>'
+          : (site.onlinePaymentEnabled === false
+              ? '<div>费用说明：线下机构结算，诊查费以该执业点现场公示为准</div>'
+              : '<div>费用说明：诊查费以该执业点现场公示为准</div>');
+
+        ctx.openSheet(
+          '确认预约时段（原型演示）',
+          '<div class="loc-prompt-card">' +
+            '<strong>' + esc(doc.name + ' · ' + doc.title) + '</strong>' +
+            '<div>执业机构：' + esc(orgText) + '</div>' +
+            '<div>预约时段：' + esc(label) + '（余 ' + rem + ' 席）</div>' +
+            feeRowHtml +
+          '</div>' +
+          '<p class="sheet-subnote" style="margin-top:10px">正式版本将衔接现有预约确认与就诊人选择流程；此处仅更新本地演示号源，返回后仅局部刷新当前医师卡片。</p>' +
+          '<button class="btn-primary full" type="button" data-confirm-book="' + esc(slotId) + '" data-confirm-rem="' + rem + '">确认预约</button>'
+        );
+      },
+
+      onConfirmBooking: function (slotId, rem, ctx) {
+        var out = ctx.adapter.bookSlot('medical', slotId, rem);
+        if (out && typeof out.then === 'function') {
+          out.then(function (res) { handleBookingResult(res, ctx); });
+        } else {
+          handleBookingResult(out, ctx);
+        }
+      }
+    });
+  })();
+  </script>
+  <script src="../../assets/js/safe-area-demo.js"></script>
+</body>
+</html>

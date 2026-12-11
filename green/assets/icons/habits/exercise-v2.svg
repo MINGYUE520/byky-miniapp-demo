@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="hbExBody" x1="8" y1="7" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7ED8B2"/>
+      <stop offset="52%" stop-color="#349773"/>
+      <stop offset="100%" stop-color="#1E6049"/>
+    </linearGradient>
+    <linearGradient id="hbExSun" x1="30" y1="9" x2="39" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCE08F"/>
+      <stop offset="100%" stop-color="#E59836"/>
+    </linearGradient>
+  </defs>
+  <!-- 柔和落地投影 -->
+  <ellipse cx="24" cy="42.2" rx="14.5" ry="2.4" fill="#1E6049" fill-opacity=".13"/>
+  <!-- 活力松烟翠绿圆润主体（与体重秤同家族几何圆角） -->
+  <rect x="7.5" y="7.2" width="33" height="33" rx="12" fill="url(#hbExBody)"/>
+  <!-- 左上柔和光泽弧 -->
+  <path d="M13.5 9.4h21c1.7 0 3.1.7 4.1 1.75-3.4-1.1-7.7-1.35-14.6-1.35-6.9 0-11.2.25-14.6 1.35 1-1.05 2.4-1.75 4.1-1.75Z" fill="#FFFFFF" fill-opacity=".30"/>
+  <!-- 暖金晨光微点 -->
+  <circle cx="33.2" cy="14.6" r="2.5" fill="url(#hbExSun)"/>
+  <!-- 清晰白色舒展导引/活力小人镂空 -->
+  <circle cx="25.2" cy="15.2" r="3.1" fill="#FFFFFF"/>
+  <path d="M15.4 22.8c2.8-1.55 5.65-2.15 8.55-1.55 2.65.55 5.15.25 7.55-1.15" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23.6 21.4l-2.3 6.7" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M21.3 28.1l-4.6 4.8M21.3 28.1l5.6 2.35 2.1 4.65" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+

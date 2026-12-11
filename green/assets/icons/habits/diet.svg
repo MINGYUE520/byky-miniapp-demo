@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 饮食：中式素碗与袅袅轻烟（东方极简细线双色风） -->
+  <path d="M5.4 14.4h17.2c0 4.55-3.45 7.45-8.6 7.45s-8.6-2.9-8.6-7.45Z" fill="rgba(30,96,73,.12)" stroke="#4A5D54" stroke-width="1.65"/>
+  <path d="M4.6 14.4h18.8" stroke="#4A5D54" stroke-width="1.65"/>
+  <path d="M10.4 21.85l-.55 1.75h8.3l-.55-1.75" stroke="#4A5D54" stroke-width="1.65"/>
+  <path d="M10.1 10.6c-.45-1.15.45-2.15 0-3.3M14 10.2c-.5-1.35.5-2.55 0-3.9M17.9 10.6c-.45-1.15.45-2.15 0-3.3" stroke="#4A5D54" stroke-width="1.55"/>
+</svg>

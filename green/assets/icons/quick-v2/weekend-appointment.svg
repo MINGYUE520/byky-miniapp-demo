@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="qvCalBody2" x1="8" y1="12" x2="36" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E6F3ED"/>
+    </linearGradient>
+    <linearGradient id="qvCalTop2" x1="7" y1="9" x2="39" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5FC59D"/>
+      <stop offset="55%" stop-color="#2E8E6B"/>
+      <stop offset="100%" stop-color="#1E6049"/>
+    </linearGradient>
+    <linearGradient id="qvWeekBadge" x1="27" y1="24" x2="43" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFA587"/>
+      <stop offset="52%" stop-color="#F17E5C"/>
+      <stop offset="100%" stop-color="#DC5B3C"/>
+    </linearGradient>
+  </defs>
+  <!-- 柔和落地椭圆投影 -->
+  <ellipse cx="23.5" cy="42.4" rx="15.5" ry="2.3" fill="#1E6049" fill-opacity=".13"/>
+  <!-- 柔白圆润日历卡片主体 -->
+  <rect x="6.5" y="10.5" width="32.5" height="29.5" rx="8.5" fill="url(#qvCalBody2)" stroke="#CBE3D8" stroke-width="1"/>
+  <!-- 松烟青立体顶边栏 -->
+  <path d="M6.5 18.5c0-4.42 3.58-8 8-8h16.5c4.42 0 8 3.58 8 8v1.6H6.5v-1.6Z" fill="url(#qvCalTop2)"/>
+  <!-- 顶边左上高光条 -->
+  <path d="M12.5 12.1h20.5c1.5 0 2.7.55 3.6 1.45-3.1-.85-7.1-1.05-13.85-1.05-6.75 0-10.75.2-13.85 1.05.9-.9 2.1-1.45 3.6-1.45Z" fill="#FFFFFF" fill-opacity=".30"/>
+  <!-- 双装订圆环 -->
+  <rect x="13.8" y="6.2" width="3.8" height="7.6" rx="1.9" fill="#1E6049"/>
+  <rect x="14.7" y="7.1" width="1.3" height="4.2" rx=".65" fill="#8CDCB9" fill-opacity=".65"/>
+  <rect x="27.9" y="6.2" width="3.8" height="7.6" rx="1.9" fill="#1E6049"/>
+  <rect x="28.8" y="7.1" width="1.3" height="4.2" rx=".65" fill="#8CDCB9" fill-opacity=".65"/>
+  <!-- 清晰简约日历方格 -->
+  <rect x="12.2" y="24.2" width="5.4" height="4.4" rx="1.5" fill="#9BCBB7"/>
+  <rect x="20.1" y="24.2" width="5.4" height="4.4" rx="1.5" fill="#9BCBB7"/>
+  <rect x="12.2" y="31.0" width="5.4" height="4.4" rx="1.5" fill="#9BCBB7"/>
+  <rect x="20.1" y="31.0" width="5.4" height="4.4" rx="1.5" fill="#C4E1D5"/>
+  <!-- 右下柔珊瑚橘 2.5D 圆形太阳角标 -->
+  <circle cx="34.5" cy="33.2" r="9.4" fill="#FFFFFF"/>
+  <circle cx="34.5" cy="33.2" r="7.9" fill="url(#qvWeekBadge)"/>
+  <path d="M29.6 28.8c1.3-1.45 3.1-2.25 4.9-2.25 1.35 0 2.6.4 3.65 1.15-2.6-.35-5.4.55-7.4 2.55-.55.55-1.6-.95-1.15-1.45Z" fill="#FFFFFF" fill-opacity=".34"/>
+  <!-- 洁白太阳核心与柔和八向短芒 -->
+  <circle cx="34.5" cy="33.2" r="2.65" fill="#FFFFFF"/>
+  <path d="M34.5 28.2v1.25M34.5 36.95v1.25M29.5 33.2h1.25M38.25 33.2h1.25M31 29.7l.9.9M37.1 35.8l.9.9M38 29.7l-.9.9M31.9 35.8l-.9.9" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
+

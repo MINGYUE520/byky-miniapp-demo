@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="../../../shared/fonts.css">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F5">
+<title>百医可依 · 理疗推拿</title>
+<style>
+:root{--bg:#FAF9F5;--paper:#fff;--ink:#342c24;--sub:#746f65;--gold:#a77434;--green:#253a2e;--sage:#e9ede7;--line:#ebe7df;--safe-top:0px;--safe-bottom:0px;--safe-left:0px;--safe-right:0px;--demo-safe-top:0px;--demo-safe-bottom:0px;--eff-safe-top:max(var(--safe-top),var(--demo-safe-top));--eff-safe-bottom:max(var(--safe-bottom),var(--demo-safe-bottom))}
+@supports (padding-top:constant(safe-area-inset-top)){:root{--safe-top:constant(safe-area-inset-top);--safe-bottom:constant(safe-area-inset-bottom);--safe-left:constant(safe-area-inset-left);--safe-right:constant(safe-area-inset-right)}}
+@supports (padding-top:env(safe-area-inset-top)){:root{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px)}}
+@media(min-width:760px) and (any-pointer:fine){:root{--demo-safe-top:59px;--demo-safe-bottom:34px}}
+*{box-sizing:border-box}
+html{background:#e9e6df;color:var(--ink);font:15px/1.5 "Baiyi Sans SC",sans-serif}
+body{margin:0}
+@media(max-width:599px){html,body{background:var(--bg)}}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+button:active{opacity:.75}
+svg{width:22px;height:22px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.app{max-width:430px;width:100%;margin:auto;background:var(--bg);min-height:100dvh;padding-bottom:var(--eff-safe-bottom);position:relative}
+.header{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:var(--eff-safe-top)}
+.nav{height:54px;display:grid;grid-template-columns:88px 1fr 88px;align-items:center;padding:0 calc(13px + var(--safe-right)) 0 calc(13px + var(--safe-left))}
+.back{width:42px;height:44px;text-align:left}
+.back svg{transform:rotate(180deg)}
+.nav h1{font-size:17px;text-align:center;font-weight:650;white-space:nowrap}
+.capsule{height:32px;border:1px solid #e5ded4;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px}
+.capsule svg{width:18px;height:18px}
+.capsule i{height:16px;border-left:1px solid #e0dbd3}
+.searchbar{display:flex;gap:8px;padding:9px 13px 12px;align-items:center}
+.city{display:flex;align-items:center;gap:3px;min-height:44px;font-size:14px;color:#91642f;white-space:nowrap}
+.city svg{width:15px;height:15px}
+.search{display:flex;align-items:center;gap:7px;border:1px solid #e8e0d4;border-radius:25px;background:#fff;padding:3px 4px 3px 11px;min-width:0;flex:1;height:44px}
+.search svg{width:19px;color:#81796d}
+.search input{min-width:0;flex:1;border:0;outline:0;background:transparent;font-size:14px}
+.search input::placeholder{color:#8b857a}
+.search button{height:36px;min-width:55px;border-radius:20px;background:var(--gold);color:#fff;font-size:13px;font-weight:600}
+.clear{width:28px;height:32px;display:grid;place-items:center}
+.clear svg{width:16px}
+.search .clear{background:transparent;color:#746f65;min-width:26px;padding:0;height:30px}
+
+/* 顶部专区焦点图与常见诊疗项目九宫格容器 */
+.hero-banner{margin:1px 12px 13px;border-radius:13px;overflow:hidden}
+.hero-banner img{display:block;width:100%;height:auto;aspect-ratio:3/1}
+.panel{background:#fff;margin:0 12px 14px;border-radius:16px;overflow:hidden;border:1px solid #eee9e0}
+.category-head{padding:15px 14px 4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.category-head h2{font-size:16px;font-weight:700}
+.category-head span{font-size:12px;color:#746f65}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;padding:10px 12px 12px;gap:8px}
+.tile{min-height:94px;height:100%;border-radius:11px;background:#f8f7f3;border:1px solid #ebe8df;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 4px;font-size:14px;font-weight:500;line-height:1.35;text-align:center}
+.tile .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#627b67;background:#e9ede7;flex:none}
+.tile .ico svg{width:25px;height:25px}
+.tile:nth-child(3n+2) .ico{background:#f1e6d3;color:#9b7949}
+.tile:nth-child(3n) .ico{background:#e8edf0;color:#69838d}
+.tile.active{border-color:#819b87;background:#edf1ea;color:#253a2e;font-weight:600}
+.tile:focus-visible{outline:2px solid #58705e}
+.service-note{padding:0 14px 14px;font-size:12px;line-height:1.68;color:#706e63}
+
+/* 可预约项目列表与筛选结果 */
+.section{margin:16px 13px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.section h2{font-size:18px}
+.section button{font-size:13px;color:#91642f;min-height:40px;white-space:nowrap}
+.sample-banner{font-size:12px;color:#756953;background:#f4eee3;margin:0 12px 10px;padding:9px 12px;border-radius:8px}
+.preview-list{padding:0 12px 14px}
+.result{padding:0 12px 20px}
+.resultheading{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:12px 2px 12px}
+.resultheading h2{font-size:19px}
+.resultheading button{font-size:13px;color:#966b35;min-height:42px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.filter{border:1px solid #e6e1d7;border-radius:22px;min-height:40px;padding:6px 12px;font-size:13px;background:#fff;color:#635e54}
+.filter.active{background:#e9ede7;border-color:#c9d5cb;color:#253a2e;font-weight:600}
+.resultcount{font-size:12px;color:#847b6b;margin:8px 2px 10px}
+.card{padding:14px;background:#fff;border-radius:15px;border:1px solid #eae6de;margin-bottom:10px}
+.cardtop{display:flex;gap:10px;align-items:flex-start}
+.avatar{width:46px;height:46px;background:#e9ede7;border-radius:12px;color:#718775;display:grid;place-items:center;flex:none}
+.avatar svg{width:25px;height:25px}
+.info{flex:1;min-width:0}
+.info h3{font-size:16px;line-height:1.4}
+.info p{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.55}
+.info .tag{font-size:12px;color:#597361}
+.pill{display:inline-block;font-size:11px;color:#765f3e;background:#f6ecdc;padding:3px 7px;border-radius:5px}
+.summaryline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px}
+.meta{border-top:1px solid #eeeae3;margin-top:12px;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.meta .price{font-weight:650;color:#253a2e;font-size:17px}
+.meta small{font-size:12px;color:#746f65}
+.card .status{font-size:13px;color:#536b59;margin-top:5px}
+.action{min-height:42px;border-radius:22px;background:#e9ede7;color:#253a2e;border:1px solid #c9d5cb;padding:8px 13px;font-size:13px;font-weight:650;white-space:nowrap}
+.empty{background:#fff;text-align:center;padding:30px 18px;border-radius:14px;border:1px solid #eae6de;color:#766e61}
+.empty svg{width:36px;height:36px;color:#b2a48d;margin-bottom:8px}
+.empty h3{font-size:15px;color:var(--ink)}
+.empty p{font-size:12.5px;line-height:1.65;margin-top:6px;color:#746f65}
+.empty button{margin-top:14px}
+.footer-note{font-size:12px;color:#81796c;text-align:center;padding:4px 14px 24px;line-height:1.7}
+
+/* 弹层 */
+.overlay{position:fixed;inset:0;background:#241e1952;z-index:20;display:flex;justify-content:center;align-items:flex-end}
+.sheet{max-width:430px;width:100%;max-height:80dvh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:18px calc(18px + var(--safe-right)) calc(20px + var(--eff-safe-bottom)) calc(18px + var(--safe-left))}
+.sheethead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.sheethead h2{font-size:18px}
+.close{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#f3f1eb}
+.sheet p{font-size:14px;line-height:1.75;color:#6d675e;margin:8px 0}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.option{min-height:44px;border-radius:9px;background:#f5f3ee;text-align:left;padding:10px 12px}
+.option.selected{background:#e9ede7;color:#253a2e;font-weight:600}
+.sheet .details{display:grid;grid-template-columns:82px 1fr;gap:9px 8px;font-size:14px;margin:14px 0}
+.details dt{color:#82796c}
+.details dd{margin:0;color:#342c24}
+.slot{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eeeae3;padding:12px 0}
+.slot button{background:#f3ead7;color:#94652f;border-radius:20px;padding:8px 12px;min-height:44px}
+.slot button.selected{background:#253a2e;color:#fff}
+.primary{background:#253a2e;color:#fff;min-height:44px;width:100%;border-radius:11px;margin-top:14px;font-weight:600}
+.primary:disabled{opacity:.45;cursor:default}
+.notice{background:#f5f2eb;border-radius:10px;padding:10px 12px;font-size:12px;color:#7a6d59}
+.desktop{display:none}
+@media(min-width:600px){.app{box-shadow:0 8px 50px #322b2022}.desktop{position:fixed;display:block;top:24px;left:24px;font-size:12px;color:#81786b;line-height:1.7}}
+@media(max-width:360px){.nav{grid-template-columns:72px 1fr 72px;padding:0 10px}.capsule{gap:5px;padding:0 6px}.searchbar{padding-left:10px;padding-right:10px}.panel,.hero-banner{margin-left:9px;margin-right:9px}.tiles{gap:6px;padding:8px 10px 10px}.tile{font-size:13px;min-height:88px}.search input{font-size:12px}.search button{min-width:44px}.card{padding:11px}.action{padding:7px 10px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a8 8 0 0 0-8 8c0 5.2 8 12 8 12s8-6.8 8-12a8 8 0 0 0-8-8Zm0 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="ic-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><circle cx="4" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="20" cy="12" r="2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="mini" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="needle" viewBox="0 0 24 24"><path d="m6 21 12-12M13 21l7-7M4 13 13 4"/><path d="m16 11 4-4M18 16l4-4M11 6l4-4" stroke-width="3"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M8 12V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v7-3a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-3-5a1.7 1.7 0 0 1 3-1l2 2"/></symbol>
+<symbol id="moxa" viewBox="0 0 24 24"><path d="M13 2c1 5-4 6-3 10 1-2 3-2 4-4 3 3 5 5 5 8a7 7 0 0 1-14 0c0-3 2-6 4-8-1 4 1 5 1 5"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M5 20h14v-5c0-4-2-6-4-8V4H9v3c-2 2-4 4-4 8zM8 4h8M5 17h14"/></symbol>
+<symbol id="scrape" viewBox="0 0 24 24"><path d="M4 8c3-5 7-5 9-2 2 3 4 2 6 0 3 4 2 8-2 12-4 4-8 4-13-1-2-3-2-6 0-9Z"/></symbol>
+<symbol id="bath" viewBox="0 0 24 24"><path d="M2 12h20l-2 7H4zM5 12V5a3 3 0 0 1 6 0M7 19l-1 3m12-3 1 3M13 6v2m4-2v2"/></symbol>
+<symbol id="patch" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="3" transform="rotate(-35 12 12)"/><path d="m10 9 4 6m-5-2 6-4"/></symbol>
+<symbol id="micro" viewBox="0 0 24 24"><path d="M7.5 16.5 14.5 9.5"/><path d="m13.5 7.5 3 3 2.7-2.7a1.4 1.4 0 0 0 0-2l-1-1a1.4 1.4 0 0 0-2 0L13.5 7.5Z"/><circle cx="7.5" cy="16.5" r="3"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+</defs></svg>
+
+<div class="desktop">百医可依 · 居民端<br>理疗推拿 / 交互原型</div>
+<div class="app">
+  <header class="header">
+    <div class="nav">
+      <button class="back" id="back" aria-label="返回"><svg><use href="#chev"/></svg></button>
+      <h1 id="title">理疗推拿</h1>
+      <div class="capsule" data-proto-capsule="true" aria-label="小程序菜单"><svg><use href="#dots"/></svg><i></i><svg><use href="#mini"/></svg></div>
+    </div>
+    <div class="searchbar">
+      <button class="city" id="city"><svg><use href="#pin"/></svg><span>成都</span><svg><use href="#down"/></svg></button>
+      <form class="search" id="searchForm">
+        <svg><use href="#search"/></svg>
+        <input id="query" autocomplete="off" aria-label="搜索诊疗项目、机构" placeholder="搜索诊疗项目、机构">
+        <button class="clear" type="button" id="clear" hidden aria-label="清空搜索"><svg><use href="#ic-close"/></svg></button>
+        <button type="submit">搜索</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <div id="browse">
+      <div class="hero-banner"><img src="../../assets/images/physiotherapy/hero.webp" alt="正规医馆，安心针推康复：针灸 · 推拿 · 康复，持证医疗机构开展" width="1290" height="430"></div>
+
+      <section class="panel" aria-labelledby="catTitle">
+        <div class="category-head">
+          <h2 id="catTitle">常见诊疗项目</h2>
+          <span>按机构实际开放</span>
+        </div>
+        <div class="tiles" id="tiles"></div>
+        <p class="service-note">项目预约不等于适合接受该治疗；是否开展诊疗，由接诊医疗机构依法评估。</p>
+      </section>
+
+      <div class="section">
+        <h2 id="nearTitle">可预约项目</h2>
+        <button id="allResults" type="button">查看全部 ›</button>
+      </div>
+      <div class="sample-banner">原型演示 · 机构、项目、费用与号源均为示例</div>
+      <div class="preview-list" id="previewCards"></div>
+      <p class="footer-note">医疗服务由相应医疗机构提供</p>
+    </div>
+
+    <section class="result" id="result" hidden>
+      <div class="resultheading">
+        <h2 id="resultTitle"></h2>
+        <button id="change" type="button">重新选择 ›</button>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div id="resultCards"></div>
+    </section>
+  </main>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheethead">
+      <h2 id="sheetTitle"></h2>
+      <button class="close" id="close" aria-label="关闭"><svg><use href="#ic-close"/></svg></button>
+    </div>
+    <div id="sheetBody"></div>
+  </section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`;
+
+/* 完整 3x3 常见诊疗项目九宫格（正式环境由医疗机构按资质实际开放对应项目） */
+const projects=[
+  ['针灸','needle'],
+  ['推拿','hand'],
+  ['艾灸','moxa'],
+  ['拔罐','cup'],
+  ['刮痧','scrape'],
+  ['药浴','bath'],
+  ['穴位贴敷','patch'],
+  ['中医微创','micro'],
+  ['全部项目','grid']
+];
+
+/* 示例项目数据：仅保留已有演示条目，不虚构未开展项目、费用、号源或资质 */
+const records=[
+  {id:4,category:'推拿',title:'推拿',institution:'示例中医诊所 B',area:'金牛区',date:'今日',time:'16:30',duration:30,fee:80,assessment:true},
+  {id:5,category:'针灸',title:'针灸',institution:'示例中医门诊部 A',area:'青羊区',date:'周末',time:'10:00',duration:30,fee:100,assessment:true},
+  {id:6,category:'艾灸',title:'艾灸',institution:'示例中医门诊部 A',area:'青羊区',date:'今日',time:'15:30',duration:20,fee:60,assessment:true}
+];
+
+let city='成都', view='browse', activeCategory='全部项目', selected='', filter='全部', isSearch=false, lastFocus;
+
+function matching(q=''){
+  if(city!=='成都')return [];
+  const kw=String(q||'').trim();
+  return records.filter(r=>!kw||kw==='全部项目'||[r.category,r.title,r.institution,r.area].filter(Boolean).some(s=>s.includes(kw)));
+}
+
+function emptyStateHtml(cat){
+  const microTip=cat==='中医微创'
+    ? '中医微创项目由具备相应资质和诊疗条件的医疗机构依法开放，是否适宜需由接诊医师评估。'
+    : '可切换城市、选择其他诊疗项目或查看全部可预约项目。';
+  const resetBtn=(cat&&cat!=='全部项目')||view==='result'
+    ? '<button class="action" data-reset-projects="1" type="button">查看全部项目</button>'
+    : '';
+  return `<div class="empty">${icon('search')}<h3>当前暂无相关可预约项目</h3><p>${microTip}</p>${resetBtn}</div>`;
+}
+
+function cards(items,cat=''){
+  if(!items.length)return emptyStateHtml(cat);
+  return items.map(r=>`<article class="card">
+    <div class="cardtop">
+      <div class="avatar">${icon(projects.find(x=>x[0]===r.category)?.[1]||'grid')}</div>
+      <div class="info">
+        <h3>${esc(r.title)}</h3>
+        <p>${esc(r.institution)}</p>
+        <p>${esc(r.area)}${r.duration?' · 预计'+r.duration+'分钟':''}</p>
+        <div class="summaryline"><span class="pill">演示数据</span>${r.assessment?'<span class="tag">需机构评估</span>':''}</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div>
+        <span class="price">¥${r.fee}</span> <small>项目费示例</small>
+        <div class="status">${esc(r.date)} ${esc(r.time)} 可约（示例）</div>
+      </div>
+      <button class="action" data-detail="${r.id}" type="button">查看项目 ›</button>
+    </div>
+  </article>`).join('');
+}
+
+function renderBrowse(){
+  $('#tiles').innerHTML=projects.map(([name,ico])=>`<button class="tile ${activeCategory===name?'active':''}" aria-pressed="${activeCategory===name}" data-pick="${esc(name)}" type="button"><span class="ico">${icon(ico)}</span>${esc(name)}</button>`).join('');
+  $('#nearTitle').textContent=activeCategory==='全部项目'?'可预约项目':`可预约项目 · ${activeCategory}`;
+  const list=matching(activeCategory);
+  $('#previewCards').innerHTML=cards(list,activeCategory);
+}
+
+function showResults(q='',search=false){
+  selected=q;
+  isSearch=search;
+  filter='全部';
+  view='result';
+  $('#browse').hidden=true;
+  $('#result').hidden=false;
+  $('#title').textContent=search?'搜索结果':'项目预约';
+  $('#resultTitle').textContent=q||'全部项目';
+  renderResults();
+  window.scrollTo(0,0);
+}
+
+function renderResults(){
+  let rs=matching(selected);
+  if(filter!=='全部')rs=rs.filter(r=>filter.startsWith(r.date));
+  $('#filters').innerHTML=['全部','今日可约','周末可约'].map(f=>`<button class="filter ${filter===f?'active':''}" aria-pressed="${filter===f}" data-filter="${f}" type="button">${f}</button>`).join('');
+  $('#resultCards').innerHTML=`<div class="resultcount">${esc(city)} · ${rs.length} 条示例结果（非实时数据）</div>`+cards(rs,selected);
+}
+
+function goBrowse(){
+  view='browse';
+  $('#browse').hidden=false;
+  $('#result').hidden=true;
+  $('#title').textContent='理疗推拿';
+  $('#query').value='';
+  $('#clear').hidden=true;
+  renderBrowse();
+  window.scrollTo(0,0);
+}
+
+$('#tiles').addEventListener('click',e=>{
+  const b=e.target.closest('[data-pick]');
+  if(!b)return;
+  activeCategory=b.dataset.pick;
+  renderBrowse();
+});
+
+$('#allResults').onclick=()=>showResults(activeCategory==='全部项目'?'':activeCategory,false);
+$('#filters').onclick=e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;renderResults()}};
+$('#change').onclick=goBrowse;
+$('#back').onclick=()=>{if(view==='result')goBrowse();else location.href='../../index.html'};
+$('#query').oninput=()=>$('#clear').hidden=!$('#query').value;
+$('#clear').onclick=()=>{$('#query').value='';$('#clear').hidden=true;$('#query').focus()};
+$('#searchForm').onsubmit=e=>{
+  e.preventDefault();
+  const q=$('#query').value.trim();
+  if(q)showResults(q,true);
+};
+
+function openSheet(title,body){
+  lastFocus=document.activeElement;
+  $('#sheetTitle').textContent=title;
+  $('#sheetBody').innerHTML=body;
+  $('#overlay').hidden=false;
+  document.body.style.overflow='hidden';
+  $('#close').focus();
+}
+function closeSheet(){
+  $('#overlay').hidden=true;
+  document.body.style.overflow='';
+  lastFocus?.focus();
+}
+$('#close').onclick=closeSheet;
+$('#overlay').onclick=e=>{if(e.target===$('#overlay'))closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidden)closeSheet()});
+
+$('#city').onclick=()=>openSheet('选择城市',`<div class="options">${['成都','绵阳','德阳','重庆','其他地区'].map(c=>`<button class="option ${city===c?'selected':''}" data-city="${c}" type="button">${c}</button>`).join('')}</div><p>无需定位授权即可手动切换。演示数据仅在成都展示。</p>`);
+
+function detail(r){
+  if(!r)return;
+  openSheet('项目预约详情',`<div class="notice">本页仅为演示，不提供真实预约。</div><dl class="details"><dt>医疗机构</dt><dd>${esc(r.institution)}</dd><dt>服务项目</dt><dd>${esc(r.title)}</dd><dt>预计时长</dt><dd>${r.duration}分钟</dd><dt>预约条件</dt><dd>须由机构评估确认是否适宜；本例不承诺直接实施治疗。</dd><dt>项目费用</dt><dd>¥${r.fee}（示例）</dd></dl><p><strong>选择预约时段</strong></p><div class="slot"><span>${esc(r.date)} ${esc(r.time)}</span><button data-slot="1" aria-pressed="false" type="button">选择时段</button></div><button class="primary" id="continue" disabled type="button">下一步</button><p>正式版本按项目、服务人员、场地或设备等资源的实际可用时段确认预约；需先评估的项目进入相应机构流程。</p>`);
+}
+
+document.querySelector('main').addEventListener('click',e=>{
+  const reset=e.target.closest('[data-reset-projects]');
+  if(reset){
+    activeCategory='全部项目';
+    if(view==='result')goBrowse();
+    else renderBrowse();
+    return;
+  }
+  const b=e.target.closest('[data-detail]');
+  if(b)detail(records.find(r=>r.id===Number(b.dataset.detail)));
+});
+
+$('#sheetBody').onclick=e=>{
+  let b=e.target.closest('[data-city]');
+  if(b){
+    city=b.dataset.city;
+    $('#city span').textContent=city;
+    view==='result'?renderResults():renderBrowse();
+    closeSheet();
+    return;
+  }
+  b=e.target.closest('[data-slot]');
+  if(b){
+    const on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on);
+    b.classList.toggle('selected',on);
+    b.textContent=on?'已选择':'选择时段';
+    $('#continue').disabled=!on;
+    return;
+  }
+  if(e.target.closest('#continue')&&!$('#continue').disabled){
+    $('#sheetBody').innerHTML='<div class="notice">已完成时段选择演示</div><p>正式版本将进入现有预约确认或机构评估流程。本原型未提交预约、未收费，也未收集就诊人信息。</p><button class="primary" id="finish" type="button">返回</button>';
+    return;
+  }
+  if(e.target.closest('#finish'))closeSheet();
+};
+
+renderBrowse();
+</script>
+<script src="../../assets/js/safe-area-demo.js"></script>
+</body>
+</html>

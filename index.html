@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F2EB">
+  <title>百医可依 · 选择版本</title>
+  <link rel="stylesheet" href="./shared/fonts.css">
+  <style>
+    :root { background: #f4f2eb; color: #263b31; font-family: "Baiyi Sans SC", sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 22px; }
+    main { width: min(100%, 480px); }
+    h1 { font: 700 clamp(35px, 9vw, 54px)/1.15 "Baiyi Serif SC", serif; margin: 0 0 25px; }
+    nav { display: grid; gap: 10px; }
+    a { display: flex; min-height: 60px; padding: 14px 18px; justify-content: space-between; align-items: center; border-radius: 12px; border: 1px solid #cdd5c8; color: inherit; text-decoration: none; font-size: 17px; }
+    a:focus-visible, a:hover { outline: 2px solid #397359; outline-offset: 2px; }
+    .yellow { background: #f3e8ce; }
+    .green { background: #e5eee5; }
+    .meeting { background: #fffefa; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>百医可依</h1>
+    <nav aria-label="选择访问入口">
+      <a class="yellow" href="./yellow/">黄色版 <span aria-hidden="true">→</span></a>
+      <a class="green" href="./green/">绿色版 <span aria-hidden="true">→</span></a>
+      <a class="meeting" href="./meeting/">会议演示控制台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+</body>
+</html>
